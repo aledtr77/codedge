@@ -20,10 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
       formSelector: "#contact-form",
       feedbackSelector: "#feedback",
       honeypotFieldName: "website",
-      loadingMessage: "Invio in corso...",
       minimumFillMs: 3000,
       cooldownMs: 60000,
-      feedbackDuration: 4000,
     });
   }
 });

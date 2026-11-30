@@ -73,33 +73,42 @@
           <h2 id="contact-form-title" class="contact-card-title">
             <i class="fa-regular fa-envelope" aria-hidden="true"></i> Send a message
           </h2>
-          <form id="contact-form" class="contact-form">
-            <div class="form-group">
-              <input id="nome" name="name" autocomplete="name" required="" placeholder=" ">
-              <label for="nome">Name</label>
-            </div>
-            <div class="form-group">
-              <input type="email" id="email" name="email" autocomplete="email" required="" placeholder=" ">
-              <label for="email">Email</label>
-            </div>
-            <div class="form-group form-group-full">
-              <input id="oggetto" name="subject" autocomplete="off" required="" placeholder=" ">
-              <label for="oggetto">Subject</label>
-            </div>
-            <div class="form-group form-group-full">
-              <textarea id="messaggio" name="message" autocomplete="off" required="" placeholder=" "></textarea>
-              <label for="messaggio">Message</label>
-            </div>
-            <div class="form-group form-trap" aria-hidden="true">
-              <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" placeholder=" ">
-              <label for="website">Website</label>
-            </div>
-            <button type="submit" class="button-simple">
-              Send message
-              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-            </button>
+          <form id="contact-form" class="contact-form" method="post">
+            <p class="contact-form-email">
+              You can also email me at
+              <!--email_off--><a href="mailto:contatti.codedge@gmail.com">contatti.codedge@gmail.com</a><!--/email_off-->.
+            </p>
+            <fieldset class="contact-form-fields" disabled>
+              <div class="form-group">
+                <input id="nome" name="name" autocomplete="name" required="" placeholder=" ">
+                <label for="nome">Name</label>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" name="email" autocomplete="email" required="" placeholder=" ">
+                <label for="email">Email</label>
+              </div>
+              <div class="form-group form-group-full">
+                <input id="oggetto" name="subject" autocomplete="off" required="" placeholder=" ">
+                <label for="oggetto">Subject</label>
+              </div>
+              <div class="form-group form-group-full">
+                <textarea id="messaggio" name="message" autocomplete="off" required="" placeholder=" "></textarea>
+                <label for="messaggio">Message</label>
+              </div>
+              <div class="form-group form-trap" aria-hidden="true">
+                <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" placeholder=" ">
+                <label for="website">Website</label>
+              </div>
+              <button type="submit" class="button-simple">
+                Send message
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </fieldset>
+            <p id="feedback" class="contact-form-feedback" role="status" aria-atomic="true"></p>
+            <noscript><p>To use the form, enable JavaScript. You can contact me by email.</p></noscript>
             <p class="contact-form-note">
               No spam, no mailing lists: your email is only used to reply to you.
+              <a href="/privacy-policy/">Privacy policy</a>.
             </p>
           </form>
         </section>
@@ -146,7 +155,6 @@
         </section>
       </div>
     </main>
-    <div id="feedback" class="feedback-message"></div>
 
    <!-- ENTRY MODULE (the only one)
        This script is the page's JS entry point: it imports components, mounts the nav and the breadcrumb, and attaches event listeners.

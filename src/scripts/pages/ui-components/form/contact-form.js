@@ -2,7 +2,8 @@ import { t } from "@/i18n/ui.js";
 
 export function initValidatedContactForm(selector = "[data-contact-form]") {
   const form = document.querySelector(selector);
-  if (!form) return;
+  const fieldset = form?.querySelector("fieldset");
+  if (!fieldset) return;
 
   const fields = Array.from(form.querySelectorAll("[data-validate]"));
   const submitButton = form.querySelector("[data-submit-button]");
@@ -68,4 +69,6 @@ export function initValidatedContactForm(selector = "[data-contact-form]") {
       }
     }, 700);
   });
+
+  fieldset.disabled = false;
 }

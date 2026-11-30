@@ -1,6 +1,7 @@
 import '@/styles/components/main.css';
 import '@/styles/components/navbar.css';
 import '@/styles/components/footer.css';
+import '@/styles/components/button.css';
 import '@/styles/pages/index/index.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import homeHeroImageAvif from '@/assets/images/shop-template/home.jpg?w=480;800;1200&format=avif&as=srcset';

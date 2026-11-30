@@ -115,9 +115,7 @@ function alternateLinks(route, knownRoutes) {
   return [
     `    <xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${itRoute}"/>`,
     `    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${enRoute}"/>`,
-    // English answers for every locale neither version matches: it is what a
-    // reader without a stored language preference is served (see
-    // langPreferencePlugin in scripts/i18n-plugin.mjs).
+    // Use the English counterpart as the fallback for other locales.
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${enRoute}"/>`
   ];
 }

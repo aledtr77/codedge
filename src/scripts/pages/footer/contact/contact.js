@@ -3,10 +3,8 @@ import { t } from "@/i18n/ui.js";
 // (window.emailjs) or the npm package (@emailjs/browser).
 
 let _initialized = false;
-let _bound = false;
 let _submitHandler = null;
 let _emailjs = null;
-let _feedbackTimer = null;
 
 async function ensureEmailjs() {
   if (_emailjs) return _emailjs;
@@ -43,75 +41,39 @@ export async function initContactForm({
   minimumFillMs = 3000,
   cooldownMs = 60000,
   cooldownStorageKey = "codedge:contact-form:last-send",
-  loadingMessage = t("form.sending"),
-  feedbackDuration = 4000,
 } = {}) {
   if (_initialized) return;
+  const form = document.querySelector(formSelector);
+  const fields = form?.querySelector("fieldset");
+  const button = form?.querySelector(submitBtnSelector);
+  if (!fields || !button) return;
   _initialized = true;
 
-  if (!userId) {
-    console.warn("[contatti] userId mancante: passa userId a initContactForm()");
-    return;
+  const feedback = document.querySelector(feedbackSelector);
+  const initTime = performance.now();
+
+  let feedbackKey;
+  let feedbackParams;
+  function renderFeedback() {
+    if (feedback && feedbackKey) feedback.textContent = t(feedbackKey, feedbackParams);
   }
+
+  function showFeedback(key, params) {
+    feedbackKey = key;
+    feedbackParams = params;
+    renderFeedback();
+  }
+
+  window.addEventListener("codedge:lang-changed", renderFeedback);
 
   const emailjs = await ensureEmailjs();
-  if (!emailjs) {
-    console.error(
-      "[contatti] emailjs non disponibile. Aggiungi il CDN o installa @emailjs/browser."
-    );
-    return;
-  }
-
-  // emailjs.init is idempotent
   try {
-    if (typeof emailjs.init === "function") {
-      emailjs.init(userId);
-    }
-  } catch (err) {
-    console.warn("[contatti] impossibile inizializzare emailjs:", err);
-  }
-
-  const form = document.querySelector(formSelector);
-  const feedback = document.querySelector(feedbackSelector);
-  const initTime = typeof performance !== "undefined" ? performance.now() : Date.now();
-
-  if (!form) {
-    console.warn("[contatti] Form non trovato, skip init.");
+    if (!userId || !emailjs) throw new Error("Missing EmailJS configuration");
+    emailjs.init(userId);
+  } catch (error) {
+    console.warn("[contatti] EmailJS non disponibile.", error);
+    showFeedback("form.unavailable");
     return;
-  }
-
-  const button = form.querySelector(submitBtnSelector) || form.querySelector("button");
-
-  function hideFeedback() {
-    if (!feedback) return;
-    feedback.classList.remove("show", "is-loading");
-    feedback.textContent = "";
-  }
-
-  function showFeedback(message, { isLoading = false } = {}) {
-    if (!feedback) return;
-    if (_feedbackTimer) {
-      clearTimeout(_feedbackTimer);
-      _feedbackTimer = null;
-    }
-
-    feedback.textContent = message;
-    feedback.classList.add("show");
-    feedback.classList.toggle("is-loading", isLoading);
-
-    if (isLoading) return;
-
-    _feedbackTimer = window.setTimeout(() => {
-      hideFeedback();
-    }, feedbackDuration);
-  }
-
-  function resetForm() {
-    try {
-      form.reset();
-    } catch {
-      /* ignore */
-    }
   }
 
   function getCooldownRemaining() {
@@ -128,76 +90,54 @@ export async function initContactForm({
     try {
       localStorage.setItem(cooldownStorageKey, String(Date.now()));
     } catch {
-      // ignore localStorage failures
+      // The form still works when storage is disabled.
     }
   }
 
-  function validateForm() {
-    const required = Array.from(form.querySelectorAll("[required]"));
-    for (const el of required) {
-      if (!el.value || !String(el.value).trim()) {
-        el.focus();
-        return false;
-      }
+  _submitHandler = async function (event) {
+    event.preventDefault();
+    if (button.disabled) return;
 
-      if (typeof el.checkValidity === "function" && !el.checkValidity()) {
-        el.focus();
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function getSubmissionGuardMessage(formData) {
-    const honeypotValue = String(formData.get(honeypotFieldName) || "").trim();
-    if (honeypotValue) {
-      console.warn("[contatti] submit bloccato dal campo honeypot.");
-      return "Invio non consentito.";
-    }
-
-    const elapsedMs =
-      (typeof performance !== "undefined" ? performance.now() : Date.now()) - initTime;
-
-    if (elapsedMs < minimumFillMs) {
-      return t("form.tooFast");
-    }
-
-    const cooldownRemaining = getCooldownRemaining();
-    if (cooldownRemaining > 0) {
-      return t("form.cooldown", { seconds: Math.ceil(cooldownRemaining / 1000) });
-    }
-
-    return "";
-  }
-
-  _submitHandler = async function (ev) {
-    ev.preventDefault();
-
-    if (!validateForm()) {
-      showFeedback(t("form.requiredFields"));
+    const requiredFields = Array.from(form.querySelectorAll("[required]"));
+    const emptyField = requiredFields.find((field) => !field.value.trim());
+    if (emptyField) {
+      emptyField.focus();
+      showFeedback("form.requiredFields");
       return;
     }
 
     const data = new FormData(form);
-    const guardMessage = getSubmissionGuardMessage(data);
-    if (guardMessage) {
-      showFeedback(guardMessage);
+    if (String(data.get(honeypotFieldName) || "").trim()) {
+      showFeedback("form.sendError");
       return;
     }
 
-    if (button) button.disabled = true;
-    if (button) button.setAttribute("aria-busy", "true");
-    showFeedback(loadingMessage, { isLoading: true });
+    if (performance.now() - initTime < minimumFillMs) {
+      showFeedback("form.tooFast");
+      return;
+    }
 
-    const formEntries = Object.fromEntries(
-      Array.from(data.entries()).filter(([key]) => key !== honeypotFieldName)
-    );
+    const cooldownRemaining = getCooldownRemaining();
+    if (cooldownRemaining > 0) {
+      showFeedback("form.cooldown", { seconds: Math.ceil(cooldownRemaining / 1000) });
+      return;
+    }
+
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    showFeedback("form.sending");
+
+    const formEntries = Object.fromEntries(data);
+    delete formEntries[honeypotFieldName];
+
+    const name = data.get("nome") || data.get("name") || "";
+    const subject = data.get("oggetto") || data.get("subject") || "";
     const templateParams = {
-      contatto: data.get("nome") || data.get("name") || "",
-      name: data.get("nome") || data.get("name") || "",
+      contatto: name,
+      name,
       email: data.get("email") || "",
-      oggetto: data.get("oggetto") || data.get("subject") || "",
-      subject: data.get("oggetto") || data.get("subject") || "",
+      oggetto: subject,
+      subject,
       message: data.get("messaggio") || data.get("message") || "",
       form: formEntries,
     };
@@ -205,31 +145,28 @@ export async function initContactForm({
     try {
       await emailjs.send(serviceId, templateId, templateParams);
       setCooldown();
-      showFeedback(t("form.sent"));
-      resetForm();
-    } catch (err) {
-      console.error("[contatti] send error:", err);
-      showFeedback(t("form.sendError"));
+      form.reset();
+      showFeedback("form.sent");
+    } catch (error) {
+      console.error("[contatti] send error:", error);
+      showFeedback("form.sendError");
     } finally {
-      if (button) button.disabled = false;
-      if (button) button.removeAttribute("aria-busy");
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
     }
   };
 
-  if (!_bound) {
-    form.addEventListener("submit", _submitHandler);
-    _bound = true;
-  }
+  form.addEventListener("submit", _submitHandler);
+  fields.disabled = false;
 
   // Return a destroyer so the binding can be torn down (useful under HMR)
   return {
     destroy() {
-      if (_bound && _submitHandler) {
-        form.removeEventListener("submit", _submitHandler);
-        _bound = false;
-        _submitHandler = null;
-      }
-      hideFeedback();
+      fields.disabled = true;
+      form.removeEventListener("submit", _submitHandler);
+      window.removeEventListener("codedge:lang-changed", renderFeedback);
+      _submitHandler = null;
+      if (feedback) feedback.textContent = "";
       _initialized = false;
     },
   };

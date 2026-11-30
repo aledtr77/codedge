@@ -2,12 +2,6 @@
    chrome and stretch to the same height: info rail on the left, form on the
    right (50/50 on desktop). On mobile they stack with the form first. */
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .contact-page {
   max-width: 1240px;
   margin: 0 auto 4.5rem;
@@ -179,16 +173,22 @@
 
 .contact-form {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.contact-form-fields {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   /* The message row soaks up any extra height so the twin cards end flush. */
-  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: 1.05rem;
 }
 
 .form-group-full,
-.contact-form .button-simple,
-.contact-form-note {
+.contact-form .button-simple {
   grid-column: 1 / -1;
 }
 
@@ -301,47 +301,21 @@
   pointer-events: none;
 }
 
-/* ---------- Feedback toast ---------- */
+/* ---------- Submission status ---------- */
 
-.feedback-message {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  max-width: min(420px, calc(100vw - 2rem));
-  padding: 0.95rem 1.15rem;
-  border: 1px solid rgba(0, 132, 255, 0.35);
-  border-radius: var(--radius-lg);
-  background: rgba(22, 27, 38, 0.97);
-  color: #f7fbff;
-  font-size: 0.96rem;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(14px);
-  transition:
-    opacity 0.25s ease,
-    visibility 0.25s ease,
-    transform 0.25s ease;
-  z-index: 9999;
+.contact-form-feedback:empty {
+  position: absolute;
 }
 
-.feedback-message.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+.contact-form .contact-form-feedback {
+  margin: 0;
+  color: var(--text-color);
+  font-weight: 600;
 }
 
-.feedback-message.is-loading::after {
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-left: 8px;
-  vertical-align: middle;
-  border: 3px solid rgba(255, 255, 255, 0.22);
-  border-top-color: var(--site-link-color);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+.contact-form-email {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Responsive ---------- */
@@ -378,15 +352,14 @@
     font-size: 1.3rem;
   }
 
-  .contact-form {
+  .contact-form-fields {
     grid-template-columns: 1fr;
     grid-template-rows: none;
     gap: 0.95rem;
   }
 
   .form-group-full,
-  .contact-form .button-simple,
-  .contact-form-note {
+  .contact-form .button-simple {
     grid-column: auto;
   }
 
@@ -424,17 +397,6 @@
     padding-left: var(--mobile-page-gutter);
     padding-right: var(--mobile-page-gutter);
     margin-bottom: 2.75rem;
-  }
-
-  .feedback-message {
-    right: 50%;
-    bottom: 1rem;
-    transform: translate(50%, 14px);
-    text-align: center;
-  }
-
-  .feedback-message.show {
-    transform: translate(50%, 0);
   }
 }
 

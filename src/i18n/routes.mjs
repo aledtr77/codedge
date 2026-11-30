@@ -13,8 +13,7 @@
 // and published routes are answered by a 301 in public/_redirects. Suspended
 // routes stay mapped for restoration but are omitted from the build and sitemap.
 
-// The language served from the site root: the one a reader gets without asking
-// for anything (see langPreferencePlugin in scripts/i18n-plugin.mjs).
+// The language served from the site root.
 export const ROOT_LANG = 'en';
 export const LANGS = ['it', 'en'];
 export const IT_PREFIX = '/it';

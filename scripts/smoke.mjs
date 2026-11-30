@@ -48,7 +48,6 @@ const PROBE = `
   if (window === window.top) {
     window.__navigations = Number(sessionStorage.getItem('codedge:smoke:navigations') || 0) + 1;
     sessionStorage.setItem('codedge:smoke:navigations', window.__navigations);
-    localStorage.setItem('codedge:lang', location.pathname.startsWith('/it/') ? 'it' : 'en');
   }
 `;
 
@@ -175,6 +174,40 @@ await withPage(async (page) => {
       : `lang ${after.lang}, path ${after.path}, ${after.navigations} navigation(s)`,
   );
 });
+
+// A saved preference from an older release must not override a shared URL.
+await withPage(async (page) => {
+  await page.addInitScript(() => localStorage.setItem('codedge:lang', 'en'));
+  const route = '/it/contatti/?source=smoke#contact-form';
+  await page.goto(BASE + route, { waitUntil: 'load' });
+  const lang = await page.locator('html').getAttribute('lang');
+  record(
+    'the Italian contact link overrides a legacy English preference',
+    page.url() === BASE + route && lang === 'it' ? null : `${page.url()} (${lang})`,
+  );
+});
+
+for (const [route, selector] of [
+  ['/contact/', '#contact-form'],
+  ['/it/contatti/', '#contact-form'],
+  ['/ui-components/form/', '[data-contact-form]'],
+  ['/it/componenti-ui/form/', '[data-contact-form]'],
+]) {
+  await withPage(async (page) => {
+    await page.goto(BASE + route, { waitUntil: 'load' });
+    const form = page.locator(selector);
+    const protectedFields = await form.evaluate((element) => {
+      const controls = [...element.querySelectorAll('input, select, textarea, button')];
+      return controls.length > 0 && controls.every((control) => control.matches(':disabled'))
+        && [...new FormData(element)].length === 0;
+    });
+    const fallback = selector === '#contact-form' ? form.locator('a[href^="mailto:"]') : form.locator('noscript');
+    record(
+      `${route} — safe fallback with JavaScript disabled`,
+      protectedFields && await fallback.count() === 1 ? null : 'active fields or missing fallback',
+    );
+  }, { javaScriptEnabled: false });
+}
 
 // 6. The tool has to do its arithmetic in the browser, on an image, with no
 // network anywhere in the path. Its own Demo button is the reproducible input.

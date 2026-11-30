@@ -5,7 +5,7 @@ import crypto from 'crypto';
 import { minify } from 'html-minifier-terser';
 import { imagetools } from 'vite-imagetools';
 import seoJsonLdPlugin from './scripts/seo-jsonld-plugin.mjs';
-import { chromeI18nPlugin, hreflangPlugin, langPreferencePlugin } from './scripts/i18n-plugin.mjs';
+import { chromeI18nPlugin, hreflangPlugin } from './scripts/i18n-plugin.mjs';
 import {
   isPublishedRoute,
   LANG_DIR,
@@ -44,6 +44,8 @@ function scanEntries(dir) {
 const htmlMinifyOptions = {
   collapseWhitespace: true,
   removeComments: true,
+  // Keep the contact fallback clickable even when Cloudflare obfuscation is enabled.
+  ignoreCustomComments: [/^email_off$/, /^\/email_off$/],
   removeRedundantAttributes: true,
   removeEmptyAttributes: true,
   collapseBooleanAttributes: true,
@@ -386,7 +388,7 @@ function movePagesToRootPlugin(outDir) {
 // every inline script the build actually emitted.
 //
 // The site needs a handful of inline scripts that must run before the first
-// paint (language preference, the anti-FOUC flag, the CSS-ready fade), so they
+// paint (the anti-FOUC flag and the CSS-ready fade), so they
 // cannot move to a file. 'unsafe-inline' bought that at the price of also
 // authorising any script an attacker managed to inject — which matters here
 // because the playground, the palette extractor and the image compressor all
@@ -509,7 +511,6 @@ export default defineConfig(({ command }) => {
   plugins.push(imagetools());
   plugins.push(chromeI18nPlugin());
   plugins.push(hreflangPlugin());
-  plugins.push(langPreferencePlugin());
   plugins.push(seoJsonLdPlugin());
   plugins.push(guideTocPlaceholderPlugin());
   plugins.push(antiFoucHtmlPlugin(command === 'serve'));

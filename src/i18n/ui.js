@@ -71,6 +71,7 @@ const STRINGS = {
     'breadcrumb.ariaLabel': 'Percorso di navigazione',
 
     'form.sending': 'Invio in corso...',
+    'form.unavailable': 'Il modulo non è disponibile. Puoi contattarmi via email.',
     'form.requiredFields': 'Compila i campi obbligatori.',
     'form.tooFast': 'Attendi qualche secondo prima di inviare il messaggio.',
     'form.cooldown': 'Attendi {seconds} secondi prima di inviare un altro messaggio.',
@@ -252,6 +253,7 @@ const STRINGS = {
     'breadcrumb.ariaLabel': 'Breadcrumbs',
 
     'form.sending': 'Sending...',
+    'form.unavailable': 'The form is unavailable. You can contact me by email.',
     'form.requiredFields': 'Please fill in the required fields.',
     'form.tooFast': 'Hold on a few seconds before sending the message.',
     'form.cooldown': 'Wait {seconds} seconds before sending another message.',
