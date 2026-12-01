@@ -1,7 +1,7 @@
 # CODEDGE
 
 [![lint · tests · build · browser](https://img.shields.io/github/actions/workflow/status/aledtr77/codedge/deploy.yml?branch=main&label=lint%20%C2%B7%20tests%20%C2%B7%20build%20%C2%B7%20browser)](https://github.com/aledtr77/codedge/actions/workflows/deploy.yml)
-[![320 tests](https://img.shields.io/badge/tests-320%20(Vitest)-3fb950)](tests/)
+[![324 tests](https://img.shields.io/badge/tests-324%20(Vitest)-3fb950)](tests/)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-0969da)](LICENSE)
 
 Source of **[codedge.it](https://codedge.it)** — a bilingual front-end learning
@@ -50,6 +50,8 @@ A few things worth pointing at, because they show what the project currently ver
   when it changes on one side only. English lives at the root, Italian under `/it/`.
   The language switch preserves compatible pages in place; when authored block
   structures differ, it loads the complete translated document.
+  A browser-language suggestion offers the translated page without redirecting;
+  choosing either language is remembered and takes priority over the browser.
 - **The logic that runs without a DOM is tested, and the tests block the deploy.**
   Colour conversion and quantisation, the route map the hreflang tags and the 301s
   come out of, the Italian-in-English detector, the runtime UI strings.
@@ -88,6 +90,7 @@ npm run build       # static output in dist/
 npm run test:smoke  # drives a headless Chrome over dist/ — needs the build first
 npm run test:security # CSP, sandbox, AVIF, refreshed images and offline pages
 npm run test:css-labs # interactive lessons in both languages
+npm run test:language # browser-language suggestions, saved choices and responsive layout
 npm run test:a11y   # all published paired pages, pinned to the requested language
 npm run i18n:swap   # every language switch, compared with the target document
 npm audit           # runtime and development dependencies

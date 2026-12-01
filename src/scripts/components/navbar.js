@@ -81,6 +81,8 @@ if (header) {
       document.documentElement.style.setProperty("--header-height", `${totalHeight}px`);
     };
     updateNavbarHeightVar();
+    // Breadcrumbs and the language suggestion can change the header after load.
+    new ResizeObserver(updateNavbarHeightVar).observe(header);
     window.addEventListener("resize", updateNavbarHeightVar);
     window.addEventListener("orientationchange", updateNavbarHeightVar);
     document.addEventListener("DOMContentLoaded", updateNavbarHeightVar);
