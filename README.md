@@ -106,6 +106,25 @@ The Services pages are temporarily suspended through `SUSPENDED_ROUTES` in
 exclude them and their URLs redirect to Contact with a 302. To restore them,
 remove the suspension entries and restore their navigation and internal links.
 
+## Codebase knowledge graph
+
+Graphify indexes the code locally for architecture and dependency queries. Install
+the CLI separately from the site's npm dependencies:
+
+```bash
+uv tool install graphifyy
+graphify extract . --code-only
+graphify cluster-only . --no-label
+graphify query "How does the language switch work?"
+graphify update .     # refresh after code changes
+graphify export html # generate graphify-out/graph.html
+```
+
+The initial index covers code through AST extraction; documents and images are
+excluded by `--code-only`. No API key is needed. Generated files in `graphify-out/`
+are ignored by Git. Codex follows the graph instructions in `AGENTS.md` alongside
+the existing project rules in `.agents/AGENTS.md`.
+
 ## Licence
 
 **The code is MIT** — see [LICENSE](LICENSE). HTML structure, CSS, JavaScript, build
