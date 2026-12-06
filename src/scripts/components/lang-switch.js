@@ -27,7 +27,6 @@
 // the result against the real page; run it after touching anything here.
 
 import { t } from "@/i18n/ui.js";
-import showLanguageSuggestion, { rememberLanguage } from './language-suggestion.js';
 
 const SELECTOR = "a.lang-switch";
 
@@ -328,7 +327,6 @@ export default function initLangSwitch() {
   const control = document.querySelector(SELECTOR);
   if (!control || control.dataset.langSwitchReady === "true") return;
   control.dataset.langSwitchReady = "true";
-  showLanguageSuggestion(control);
 
   const warm = () => {
     const href = control.getAttribute("href");
@@ -340,7 +338,6 @@ export default function initLangSwitch() {
   control.addEventListener("touchstart", warm, { once: true, passive: true });
 
   control.addEventListener("click", async (event) => {
-    if (!event.defaultPrevented && event.button === 0) rememberLanguage(control.hreflang);
     // Let modified clicks (new tab, download, middle click) behave normally.
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
       return;
