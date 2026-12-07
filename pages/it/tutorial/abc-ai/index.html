@@ -286,6 +286,25 @@
 <h3 id="inference-engines">13. Engine di inferenza</h3>
 <p>Hai scelto un modello che entra in memoria. Ora serve un programma che lo carichi e lo esegua: un <strong>motore di inferenza</strong>, o <em>inference engine</em>.</p>
 <p>Il motore legge i pesi e svolge i calcoli che producono la risposta. Alcune applicazioni includono questo motore e aggiungono una chat, la ricerca dei modelli e il download. Per iniziare, puoi occuparti dell’applicazione senza configurare ogni componente.</p>
+<!-- Adapted from 00-codedge-social/instagram/ai-in-plain-english-02-inference-engine/source/carousel.html: prompt-to-reply and piece-by-piece examples. -->
+<div class="ai-explainer" role="group" aria-labelledby="inference-flow-title">
+<h4 id="inference-flow-title">Dalla richiesta alla risposta</h4>
+<ol class="ai-explainer-flow" role="list">
+<li><strong>Tu chiedi</strong><span>«Quando arriva la bozza?»<br>Negli appunti: «La bozza arriva giovedì.»</span></li>
+<li><strong>Il motore esegue il modello</strong><span>Carica i pesi e usa la domanda e gli appunti per calcolare il seguito della risposta.</span></li>
+<li><strong>Tu ricevi</strong><span>«La bozza arriva giovedì.»</span></li>
+</ol>
+<p>Il modello usa ciò che ha imparato durante l’addestramento e le informazioni nel contesto. Per rispondere, non deve addestrarsi di nuovo.</p>
+<h4 id="inference-build-title">La risposta cresce un pezzo alla volta</h4>
+<p>Il motore esegue il modello, viene scelto un token e il testo si allunga. Il processo si ripete usando anche ciò che è già stato scritto. Qui il nuovo pezzo è evidenziato:</p>
+<ol class="ai-explainer-build" aria-labelledby="inference-build-title" role="list">
+<li><mark>La bozza</mark></li>
+<li>La bozza <mark>arriva</mark></li>
+<li>La bozza arriva <mark>giovedì.</mark></li>
+</ol>
+<p>Per rendere leggibile il meccanismo, ogni riga raggruppa più token: non è una suddivisione esatta. La schermata del <a href="#tokens">capitolo sui token</a> mostra i pezzi reali della stessa frase.</p>
+</div>
+<p><strong>Generare una frase non significa verificarla.</strong> «La bozza arriva giovedì» è utile perché la data compare negli appunti. Se chiedi quando si pubblica, il modello non dovrebbe inventare una data: deve segnalare che manca. Per consultare altre fonti servono <a href="#tool-use">strumenti collegati all’app</a>.</p>
 <p>I nomi che incontrerai più spesso in questo percorso hanno ruoli diversi:</p>
 <div class="table-wrapper"><table aria-label="13. Engine di inferenza" class="guide-table">
 <thead>
@@ -410,14 +429,32 @@
 <p><strong>Da ricordare.</strong> Un agente può svolgere più passaggi, ma ha comunque bisogno di limiti chiari e risultati verificabili.</p>
 <h3 id="mcp">20. MCP</h3>
 <p>Per cercare nelle note, l’harness deve sapere come comunicare con il programma che le gestisce. Ripetere questo collegamento per ogni app e ogni servizio richiede molto lavoro.</p>
-<p><strong>MCP</strong>, abbreviazione di <em>Model Context Protocol</em>, definisce un modo condiviso per realizzare questi collegamenti. È un protocollo aperto: descrive come i programmi si scambiano richieste e risultati.</p>
-<p>Per seguire il percorso, bastano due ruoli:</p>
-<ul>
-<li>Il server MCP espone alcune capacità ("leggi questa cartella", "crea un evento", "cerca nei ticket").</li>
-<li>Il client MCP, dentro l'harness, le scopre e le offre al modello.</li>
-<li>Un server può essere riutilizzato con più harness compatibili, verificando funzioni supportate e autorizzazioni.</li>
-</ul>
-<p>Un server MCP per le note può offrire funzioni di ricerca e lettura. Dopo averlo configurato in un’app compatibile, puoi renderle disponibili al modello. Le capacità effettive dipendono dal server e dai permessi concessi.</p>
+<p><strong>MCP</strong>, abbreviazione di <em>Model Context Protocol</em>, è uno standard aperto che dà alle app AI un modo comune per collegarsi a strumenti e dati esterni.</p>
+<p><strong>Pensa a USB-C.</strong> Dispositivi compatibili usano lo stesso tipo di collegamento. MCP porta un’idea simile nel software: app e server compatibili seguono regole comuni per scambiarsi richieste e risultati.</p>
+<!-- Adapted from 00-codedge-social/instagram/ai-in-plain-english-01-mcp-usb/carosello-4-slide and carosello-mcp-architettura: USB-C analogy, calendar example and host/client/server roles. -->
+<div class="ai-explainer" role="group" aria-label="L’analogia tra USB-C e MCP">
+<div class="ai-explainer-connection"><span>Computer</span><strong>USB-C</strong><span>Disco esterno</span></div>
+<div class="ai-explainer-connection"><span>App AI</span><strong>MCP</strong><span>Strumento calendario</span></div>
+</div>
+<p>L’analogia riguarda lo standard del collegamento: MCP non è un cavo e non dà accesso automatico ai tuoi dati. Servono un server compatibile, la configurazione nell’app e i permessi necessari.</p>
+<h4>Chi comunica con chi</h4>
+<p>I nomi descrivono tre ruoli. L’app è l’<strong>host</strong>; al suo interno, un <strong>client MCP</strong> comunica con un <strong>server MCP</strong>. Il server può rendere disponibili strumenti, dati da leggere e modelli di prompt riutilizzabili.</p>
+<div class="ai-explainer" role="group" aria-label="App AI, client MCP e server MCP">
+<div class="ai-explainer-connection ai-explainer-architecture">
+<div class="ai-explainer-host"><strong>App AI · host</strong><span>Gestisce la chat e i permessi</span><span class="ai-explainer-client">Client MCP</span></div>
+<span class="ai-explainer-exchange"><span aria-hidden="true">↔</span>Richieste e risultati</span>
+<div><strong>Server MCP</strong><span>Rende disponibili strumenti e dati, per esempio il calendario</span></div>
+</div>
+</div>
+<h4>Un esempio: «Martedì alle 15 sono libero?»</h4>
+<p>Questo esempio è inventato. L’app ha già un collegamento MCP al calendario e il permesso di leggerlo.</p>
+<ol>
+<li>Il modello richiede lo strumento che legge gli impegni di martedì.</li>
+<li>Il client dell’app invia la richiesta al server MCP, che consulta il calendario.</li>
+<li>Il risultato torna all’app: dalle 15 alle 15:30 non risultano eventi.</li>
+<li>Il modello usa quel risultato per rispondere: «Sei libero dalle 15 alle 15:30».</li>
+</ol>
+<p>Non hai dovuto copiare il calendario nella chat. Per i nostri appunti il percorso è lo stesso: un server può offrire la ricerca nelle note, l’app recupera i passaggi e il modello li usa per il riepilogo.</p>
 <p>La configurazione conta: collegare un server non rende sicura ogni sua azione. Controlla chi lo fornisce e a quali cartelle o servizi può accedere.</p>
 <p><strong>Da ricordare.</strong> MCP serve a collegare programmi e strumenti. Una chat può essere usata anche senza collegamenti MCP. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">Approfondisci l’architettura MCP</a>.</p>
 <figure class="ai-literacy-screenshot"><a aria-label="Apri la schermata a grandezza piena" href="/images/tutorials/ai-literacy/install-mcp.webp" rel="noopener noreferrer" target="_blank"><img alt="Pannello per aggiungere un server MCP a LM Studio" decoding="async" height="504" loading="lazy" src="/images/tutorials/ai-literacy/install-mcp.webp" width="1386"/></a><figcaption>Un esempio concreto di collegamento: LM Studio offre un pannello per aggiungere server MCP. Il collegamento va configurato; non compare automaticamente solo perché hai scaricato un modello. <a href="https://lmstudio.ai/docs/app/mcp" rel="noopener noreferrer" target="_blank">Istruzioni ufficiali</a>.</figcaption></figure>

@@ -153,3 +153,135 @@
 .ai-literacy-guide .table-wrapper th:first-child {
   width: 30%;
 }
+
+.ai-explainer {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #43576b;
+  border-radius: 8px;
+  background: #0d1723;
+}
+
+.ai-literacy-guide .ai-explainer h4:first-child {
+  margin-top: 0;
+}
+
+.ai-literacy-guide .ai-explainer > :last-child {
+  margin-bottom: 0;
+}
+
+.ai-literacy-guide .ai-explainer-flow,
+.ai-literacy-guide .ai-explainer-build {
+  list-style: none;
+  padding: 0;
+  margin-block: 1rem;
+}
+
+.ai-literacy-guide .ai-explainer-flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1rem;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #43576b;
+  background: #162737;
+}
+
+.ai-literacy-guide .ai-explainer-flow li + li {
+  margin-top: 1.75rem;
+}
+
+.ai-explainer-flow li + li::before {
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  left: 1.5rem;
+  width: 0.6rem;
+  height: 1rem;
+  background: #80cfff;
+  clip-path: polygon(35% 0, 65% 0, 65% 60%, 100% 60%, 50% 100%, 0 60%, 35% 60%);
+}
+
+.ai-explainer-flow strong,
+.ai-explainer-connection strong {
+  color: #b8dfff;
+}
+
+.ai-literacy-guide .ai-explainer-build li {
+  max-width: none;
+  margin: 0;
+  padding-block: 0.75rem;
+  border-top: 1px solid #43576b;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.ai-explainer-build mark {
+  padding: 0.15rem 0.3rem;
+  color: #0d1723;
+  background: #b8dfff;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ai-explainer-connection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, 0.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.ai-explainer-connection + .ai-explainer-connection {
+  margin-top: 1.5rem;
+}
+
+.ai-explainer-connection > strong {
+  padding-block: 0.4rem;
+  border-block: 1px solid #80cfff;
+}
+
+.ai-explainer-architecture > div {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #43576b;
+  background: #162737;
+}
+
+.ai-explainer-client {
+  padding: 0.4rem;
+  color: #0d1723;
+  background: #b8dfff;
+  font-weight: 600;
+}
+
+.ai-explainer-exchange {
+  color: #b8dfff;
+  font-size: 0.9375rem;
+}
+
+.ai-explainer-exchange > span {
+  display: block;
+  font-size: 1.75rem;
+}
+
+@media (max-width: 600px) {
+  .ai-literacy-guide .ai-explainer-flow li,
+  .ai-explainer-connection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .ai-explainer-connection > strong {
+    justify-self: center;
+    min-width: 5rem;
+  }
+
+  .ai-explainer-exchange > span {
+    transform: rotate(90deg);
+  }
+}
