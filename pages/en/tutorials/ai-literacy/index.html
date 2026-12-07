@@ -287,16 +287,13 @@
 <p>You have chosen a model that fits in memory. Now you need a program to load and run it: an <strong>inference engine</strong>.</p>
 <p>The engine reads the weights and performs the calculations that produce an answer. Some applications include this engine and add a chat, model search and downloads. To get started, you can use the application without configuring every component.</p>
 <!-- Adapted from 00-codedge-social/instagram/ai-in-plain-english-02-inference-engine/source/carousel.html: prompt-to-reply and piece-by-piece examples. -->
-<div class="ai-explainer" role="group" aria-labelledby="inference-flow-title">
 <h4 id="inference-flow-title">From prompt to reply</h4>
-<ol class="ai-explainer-flow" role="list">
-<li><strong>You ask</strong><span>“When will the draft arrive?”<br>The notes say: “The draft arrives on Thursday.”</span></li>
-<li><strong>The engine runs the model</strong><span>It loads the weights and uses the question and notes to calculate what comes next in the reply.</span></li>
-<li><strong>You get</strong><span>“The draft arrives on Thursday.”</span></li>
-</ol>
+<p>In the graphic, you ask: “Make up a weather report for Rome.” The engine runs the model and you get: “It’s cloudy in Rome.” This is fictional text for the example, not a check of the actual weather.</p>
+<figure class="ai-literacy-screenshot"><a aria-label="Open the full size image" href="/images/tutorials/ai-literacy/inference-prompt-to-reply.png" rel="noopener noreferrer" target="_blank"><img alt="Original graphic: a request to make up Rome’s weather, the engine running the model and the fictional reply “It’s cloudy in Rome”" decoding="async" height="449" loading="lazy" src="/images/tutorials/ai-literacy/inference-prompt-to-reply.png" width="916"/></a></figure>
 <p>The model uses what it learned during training and the information in context. It does not need to train again to answer.</p>
+<div class="ai-explainer" role="group" aria-labelledby="inference-build-title">
 <h4 id="inference-build-title">The reply grows piece by piece</h4>
-<p>The engine runs the model, a token is selected and the text grows. The process repeats using what has already been written too. The new piece is highlighted here:</p>
+<p>Let’s return to our notes. The engine runs the model, a token is selected and the text grows. The process repeats using what has already been written too. The new piece is highlighted here:</p>
 <ol class="ai-explainer-build" aria-labelledby="inference-build-title" role="list">
 <li><mark>The draft</mark></li>
 <li>The draft <mark>arrives</mark></li>
@@ -432,20 +429,11 @@
 <p><strong>MCP</strong>, short for <em>Model Context Protocol</em>, is an open standard giving AI apps a common way to connect to external tools and data.</p>
 <p><strong>Think USB-C.</strong> Compatible devices use the same kind of connection. MCP brings a similar idea to software: compatible apps and servers follow shared rules to exchange requests and results.</p>
 <!-- Adapted from 00-codedge-social/instagram/ai-in-plain-english-01-mcp-usb/carosello-4-slide and carosello-mcp-architettura: USB-C analogy, calendar example and host/client/server roles. -->
-<div class="ai-explainer" role="group" aria-label="The analogy between USB-C and MCP">
-<div class="ai-explainer-connection"><span>Computer</span><strong>USB-C</strong><span>External drive</span></div>
-<div class="ai-explainer-connection"><span>AI app</span><strong>MCP</strong><span>Calendar tool</span></div>
-</div>
+<figure class="ai-literacy-screenshot"><a aria-label="Open the full size image" href="/images/tutorials/ai-literacy/mcp-usb-c.png" rel="noopener noreferrer" target="_blank"><img alt="Original graphic: a laptop connects to an external drive via USB-C; an AI assistant connects to a calendar tool via MCP" decoding="async" height="299" loading="lazy" src="/images/tutorials/ai-literacy/mcp-usb-c.png" width="916"/></a></figure>
 <p>The analogy is about a shared connection standard. MCP is not a cable and does not automatically grant access to your data. You need a compatible server, configuration in the app and the necessary permissions.</p>
 <h4>Who talks to whom</h4>
 <p>The names describe three roles. The app is the <strong>host</strong>; an <strong>MCP client</strong> inside it communicates with an <strong>MCP server</strong>. The server can expose tools, data to read and reusable prompt templates.</p>
-<div class="ai-explainer" role="group" aria-label="AI app, MCP client and MCP server">
-<div class="ai-explainer-connection ai-explainer-architecture">
-<div class="ai-explainer-host"><strong>AI app · host</strong><span>Manages the chat and permissions</span><span class="ai-explainer-client">MCP client</span></div>
-<span class="ai-explainer-exchange"><span aria-hidden="true">↔</span>Requests and results</span>
-<div><strong>MCP server</strong><span>Exposes tools and data, such as the calendar</span></div>
-</div>
-</div>
+<figure class="ai-literacy-screenshot"><a aria-label="Open the full size image" href="/images/tutorials/ai-literacy/mcp-host-client-server.png" rel="noopener noreferrer" target="_blank"><img alt="Original graphic: the host app contains an MCP client communicating with a server that exposes tools, resources and prompt templates" decoding="async" height="457" loading="lazy" src="/images/tutorials/ai-literacy/mcp-host-client-server.png" width="916"/></a></figure>
 <h4>An example: “Am I free at 3 on Tuesday?”</h4>
 <p>This example is fictional. The app already has an MCP calendar connection and permission to read it.</p>
 <ol>
@@ -454,6 +442,7 @@
 <li>The result returns to the app: there are no events from 3 to 3:30.</li>
 <li>The model uses that result to reply: “You’re free from 3 to 3:30”.</li>
 </ol>
+<figure class="ai-literacy-screenshot"><a aria-label="Open the full size image" href="/images/tutorials/ai-literacy/mcp-calendar.png" rel="noopener noreferrer" target="_blank"><img alt="Fictional Tuesday calendar: design review from 2:30 to 3, no events from 3 to 3:30, team catch-up from 3:30 to 4. The assistant replies that you are free from 3 to 3:30" decoding="async" height="369" loading="lazy" src="/images/tutorials/ai-literacy/mcp-calendar.png" width="916"/></a></figure>
 <p>You did not have to copy your calendar into the chat. Our notes follow the same path: a server can offer note search, the app retrieves passages and the model uses them for the summary.</p>
 <p>Configuration matters: connecting a server does not make every action safe. Check who provides it and which folders or services it can access.</p>
 <p><strong>Remember.</strong> MCP connects programs and tools. A chat can also be used without MCP connections. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">Read about MCP architecture</a>.</p>

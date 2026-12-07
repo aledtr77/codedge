@@ -19,3 +19,17 @@ with Llama 3 selected and `La bozza arriva giovedì.` entered in the input.
 The playground reports 9 tokens and 24 characters. It performs tokenization,
 not model inference. The interface was not redrawn or altered.
 Source project: https://huggingface.co/spaces/Xenova/the-tokenizer-playground
+
+## Original Instagram illustrations
+
+The following PNGs are byte-for-byte copies of the existing artwork exports in
+`../00-codedge-social/instagram/`, relative to the repository root. They retain
+the original English labels. Both tutorial languages provide localised
+explanations and alt text; the weather and calendar examples are fictional.
+
+| Tutorial file | Original file under `instagram/` |
+| --- | --- |
+| `inference-prompt-to-reply.png` | `ai-in-plain-english-02-inference-engine/qa/art-02-from-prompt-to-reply.png` |
+| `mcp-usb-c.png` | `ai-in-plain-english-01-mcp-usb/carosello-4-slide/qa/art-03-think-usb-c.png` |
+| `mcp-host-client-server.png` | `ai-in-plain-english-01-mcp-usb/carosello-mcp-architettura/qa/art-02-host-client-server.png` |
+| `mcp-calendar.png` | `ai-in-plain-english-01-mcp-usb/carosello-4-slide/qa/art-04-check-the-calendar.png` |

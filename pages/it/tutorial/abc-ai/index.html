@@ -287,16 +287,13 @@
 <p>Hai scelto un modello che entra in memoria. Ora serve un programma che lo carichi e lo esegua: un <strong>motore di inferenza</strong>, o <em>inference engine</em>.</p>
 <p>Il motore legge i pesi e svolge i calcoli che producono la risposta. Alcune applicazioni includono questo motore e aggiungono una chat, la ricerca dei modelli e il download. Per iniziare, puoi occuparti dell’applicazione senza configurare ogni componente.</p>
 <!-- Adapted from 00-codedge-social/instagram/ai-in-plain-english-02-inference-engine/source/carousel.html: prompt-to-reply and piece-by-piece examples. -->
-<div class="ai-explainer" role="group" aria-labelledby="inference-flow-title">
 <h4 id="inference-flow-title">Dalla richiesta alla risposta</h4>
-<ol class="ai-explainer-flow" role="list">
-<li><strong>Tu chiedi</strong><span>«Quando arriva la bozza?»<br>Negli appunti: «La bozza arriva giovedì.»</span></li>
-<li><strong>Il motore esegue il modello</strong><span>Carica i pesi e usa la domanda e gli appunti per calcolare il seguito della risposta.</span></li>
-<li><strong>Tu ricevi</strong><span>«La bozza arriva giovedì.»</span></li>
-</ol>
+<p>Nella grafica chiedi: «Inventa un bollettino meteo per Roma». Il motore esegue il modello e ottieni: «A Roma è nuvoloso». È un testo inventato per l’esempio: non è una verifica del meteo reale.</p>
+<figure class="ai-literacy-screenshot"><a aria-label="Apri l’immagine a grandezza piena" href="/images/tutorials/ai-literacy/inference-prompt-to-reply.png" rel="noopener noreferrer" target="_blank"><img alt="Grafica originale: richiesta di inventare il meteo di Roma, motore che esegue il modello, risposta fittizia «A Roma è nuvoloso»" decoding="async" height="449" loading="lazy" src="/images/tutorials/ai-literacy/inference-prompt-to-reply.png" width="916"/></a></figure>
 <p>Il modello usa ciò che ha imparato durante l’addestramento e le informazioni nel contesto. Per rispondere, non deve addestrarsi di nuovo.</p>
+<div class="ai-explainer" role="group" aria-labelledby="inference-build-title">
 <h4 id="inference-build-title">La risposta cresce un pezzo alla volta</h4>
-<p>Il motore esegue il modello, viene scelto un token e il testo si allunga. Il processo si ripete usando anche ciò che è già stato scritto. Qui il nuovo pezzo è evidenziato:</p>
+<p>Torniamo ai nostri appunti. Il motore esegue il modello, viene scelto un token e il testo si allunga. Il processo si ripete usando anche ciò che è già stato scritto. Qui il nuovo pezzo è evidenziato:</p>
 <ol class="ai-explainer-build" aria-labelledby="inference-build-title" role="list">
 <li><mark>La bozza</mark></li>
 <li>La bozza <mark>arriva</mark></li>
@@ -432,20 +429,11 @@
 <p><strong>MCP</strong>, abbreviazione di <em>Model Context Protocol</em>, è uno standard aperto che dà alle app AI un modo comune per collegarsi a strumenti e dati esterni.</p>
 <p><strong>Pensa a USB-C.</strong> Dispositivi compatibili usano lo stesso tipo di collegamento. MCP porta un’idea simile nel software: app e server compatibili seguono regole comuni per scambiarsi richieste e risultati.</p>
 <!-- Adapted from 00-codedge-social/instagram/ai-in-plain-english-01-mcp-usb/carosello-4-slide and carosello-mcp-architettura: USB-C analogy, calendar example and host/client/server roles. -->
-<div class="ai-explainer" role="group" aria-label="L’analogia tra USB-C e MCP">
-<div class="ai-explainer-connection"><span>Computer</span><strong>USB-C</strong><span>Disco esterno</span></div>
-<div class="ai-explainer-connection"><span>App AI</span><strong>MCP</strong><span>Strumento calendario</span></div>
-</div>
+<figure class="ai-literacy-screenshot"><a aria-label="Apri l’immagine a grandezza piena" href="/images/tutorials/ai-literacy/mcp-usb-c.png" rel="noopener noreferrer" target="_blank"><img alt="Grafica originale: un computer si collega a un disco esterno via USB-C; un assistente AI si collega al calendario via MCP" decoding="async" height="299" loading="lazy" src="/images/tutorials/ai-literacy/mcp-usb-c.png" width="916"/></a></figure>
 <p>L’analogia riguarda lo standard del collegamento: MCP non è un cavo e non dà accesso automatico ai tuoi dati. Servono un server compatibile, la configurazione nell’app e i permessi necessari.</p>
 <h4>Chi comunica con chi</h4>
 <p>I nomi descrivono tre ruoli. L’app è l’<strong>host</strong>; al suo interno, un <strong>client MCP</strong> comunica con un <strong>server MCP</strong>. Il server può rendere disponibili strumenti, dati da leggere e modelli di prompt riutilizzabili.</p>
-<div class="ai-explainer" role="group" aria-label="App AI, client MCP e server MCP">
-<div class="ai-explainer-connection ai-explainer-architecture">
-<div class="ai-explainer-host"><strong>App AI · host</strong><span>Gestisce la chat e i permessi</span><span class="ai-explainer-client">Client MCP</span></div>
-<span class="ai-explainer-exchange"><span aria-hidden="true">↔</span>Richieste e risultati</span>
-<div><strong>Server MCP</strong><span>Rende disponibili strumenti e dati, per esempio il calendario</span></div>
-</div>
-</div>
+<figure class="ai-literacy-screenshot"><a aria-label="Apri l’immagine a grandezza piena" href="/images/tutorials/ai-literacy/mcp-host-client-server.png" rel="noopener noreferrer" target="_blank"><img alt="Grafica originale: l’app host contiene il client MCP, che comunica con un server capace di offrire strumenti, dati e modelli di prompt" decoding="async" height="457" loading="lazy" src="/images/tutorials/ai-literacy/mcp-host-client-server.png" width="916"/></a></figure>
 <h4>Un esempio: «Martedì alle 15 sono libero?»</h4>
 <p>Questo esempio è inventato. L’app ha già un collegamento MCP al calendario e il permesso di leggerlo.</p>
 <ol>
@@ -454,6 +442,7 @@
 <li>Il risultato torna all’app: dalle 15 alle 15:30 non risultano eventi.</li>
 <li>Il modello usa quel risultato per rispondere: «Sei libero dalle 15 alle 15:30».</li>
 </ol>
+<figure class="ai-literacy-screenshot"><a aria-label="Apri l’immagine a grandezza piena" href="/images/tutorials/ai-literacy/mcp-calendar.png" rel="noopener noreferrer" target="_blank"><img alt="Calendario fittizio di martedì: revisione dalle 14:30 alle 15, nessun evento dalle 15 alle 15:30, riunione dalle 15:30 alle 16. L’assistente risponde che sei libero dalle 15 alle 15:30" decoding="async" height="369" loading="lazy" src="/images/tutorials/ai-literacy/mcp-calendar.png" width="916"/></a></figure>
 <p>Non hai dovuto copiare il calendario nella chat. Per i nostri appunti il percorso è lo stesso: un server può offrire la ricerca nelle note, l’app recupera i passaggi e il modello li usa per il riepilogo.</p>
 <p>La configurazione conta: collegare un server non rende sicura ogni sua azione. Controlla chi lo fornisce e a quali cartelle o servizi può accedere.</p>
 <p><strong>Da ricordare.</strong> MCP serve a collegare programmi e strumenti. Una chat può essere usata anche senza collegamenti MCP. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">Approfondisci l’architettura MCP</a>.</p>
