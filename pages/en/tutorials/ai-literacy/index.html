@@ -421,6 +421,7 @@
 <h3 id="mcp">20. MCP</h3>
 <p>To search your notes, the harness needs to communicate with the program that manages them. Building that connection again for every app and service takes work.</p>
 <p><strong>MCP</strong>, short for <em>Model Context Protocol</em>, is an open standard giving AI apps a common way to connect to external tools and data.</p>
+<p>It was created at <strong>Anthropic</strong>, the company behind Claude, by David Soria Parra and Justin Spahr-Summers, and introduced on <strong>25 November 2024</strong>. Credit therefore belongs to the company and its developers. As an open standard, it can also be adopted by other compatible AI apps. <a href="https://www.anthropic.com/news/model-context-protocol" rel="noopener noreferrer" target="_blank">Anthropic’s original announcement</a>.</p>
 <p><strong>Think of a USB port.</strong> Compatible devices use the same kind of connection. MCP brings a similar idea to software: compatible apps and servers follow shared rules to exchange requests and results.</p>
 <figure class="ai-literacy-slide"><img alt="Complete “Think of a USB port for AI” slide with an illustrated USB plug and port: different devices share a connection standard, just as compatible AI apps and tools can use MCP." decoding="async" height="1350" loading="lazy" src="/images/tutorials/ai-literacy/mcp-usb-analogy.png" width="1080"/></figure>
 <p>The analogy is about a shared connection standard. MCP is not a cable and does not automatically grant access to your data. You need a compatible server, configuration in the app and the necessary permissions.</p>
@@ -441,6 +442,11 @@
 <p><strong>Remember.</strong> MCP connects programs and tools. A chat can also be used without MCP connections. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">Read about MCP architecture</a>.</p>
 <figure class="ai-literacy-screenshot"><img alt="The panel for adding an MCP server to LM Studio" decoding="async" height="504" loading="lazy" src="/images/tutorials/ai-literacy/install-mcp.webp" width="1386"/><figcaption>A concrete connection example: LM Studio has a panel for adding MCP servers. A connection needs configuration; downloading a model does not automatically create it. <a href="https://lmstudio.ai/docs/app/mcp" rel="noopener noreferrer" target="_blank">Official instructions</a>.</figcaption></figure>
 
+<h4 id="cli-anything">CLIs and CLI-Anything</h4>
+<p>An agent can also use a <strong>CLI</strong>, short for <em>Command Line Interface</em>: an interface where you give a program text commands. For example, a command might ask it to convert a document to PDF. If the harness provides a terminal tool, the agent can run that command and read its result.</p>
+<p><strong>CLI-Anything</strong> is an open-source project by <strong>HKUDS</strong> that generates command-line interfaces for existing software so agents can use it through commands. It integrates with Claude Code and supports other agents too. Using it with Claude Code does not make it an Anthropic project. <a href="https://github.com/HKUDS/CLI-Anything" rel="noopener noreferrer" target="_blank">CLI-Anything repository and instructions</a>.</p>
+<p>For example, an image editor’s CLI might let an agent open a file, resize it and export it. The program must support those operations and the agent needs permission to run them.</p>
+<p><strong>How does this relate to MCP?</strong> A CLI exposes commands; MCP defines how an AI app communicates with a server exposing tools and data. Both make operations available to the software around the model, and they can coexist in the same system.</p>
 <h4>Part 4 recap</h4>
 <div class="table-wrapper"><table aria-label="Part 4 recap" class="guide-table">
 <thead>
@@ -465,6 +471,10 @@
 <tr>
 <th scope="row">MCP</th>
 <td>A standard for connecting tools and data to harnesses</td>
+</tr>
+<tr>
+<th scope="row">CLI</th>
+<td>An interface for using a program through text commands</td>
 </tr>
 </tbody>
 </table></div>
@@ -617,6 +627,10 @@
 <tr>
 <th scope="row">Chunk</th>
 <td>A piece into which a document is split for RAG</td>
+</tr>
+<tr>
+<th scope="row">CLI</th>
+<td>Command-line interface: lets you use a program through text commands</td>
 </tr>
 <tr>
 <th scope="row">Cloud</th>

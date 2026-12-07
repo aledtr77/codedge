@@ -421,6 +421,7 @@
 <h3 id="mcp">20. MCP</h3>
 <p>Per cercare nelle note, l’harness deve sapere come comunicare con il programma che le gestisce. Ripetere questo collegamento per ogni app e ogni servizio richiede molto lavoro.</p>
 <p><strong>MCP</strong>, abbreviazione di <em>Model Context Protocol</em>, è uno standard aperto che dà alle app AI un modo comune per collegarsi a strumenti e dati esterni.</p>
+<p>È stato creato in <strong>Anthropic</strong>, l’azienda che sviluppa Claude, da David Soria Parra e Justin Spahr-Summers, e presentato il <strong>25 novembre 2024</strong>. L’attribuzione va quindi all’azienda e ai suoi sviluppatori. Essendo uno standard aperto, può essere adottato anche da altre app AI compatibili. <a href="https://www.anthropic.com/news/model-context-protocol" rel="noopener noreferrer" target="_blank">L’annuncio originale di Anthropic</a>.</p>
 <p><strong>Pensa a una porta USB.</strong> Dispositivi compatibili usano lo stesso tipo di collegamento. MCP porta un’idea simile nel software: app e server compatibili seguono regole comuni per scambiarsi richieste e risultati.</p>
 <figure class="ai-literacy-slide"><img alt="Slide completa «Think of a USB port for AI», con illustrazione di una spina USB e della sua presa: dispositivi diversi usano lo stesso tipo di collegamento, come app AI e strumenti compatibili con MCP." decoding="async" height="1350" loading="lazy" src="/images/tutorials/ai-literacy/mcp-usb-analogy.png" width="1080"/></figure>
 <p>L’analogia riguarda lo standard del collegamento: MCP non è un cavo e non dà accesso automatico ai tuoi dati. Servono un server compatibile, la configurazione nell’app e i permessi necessari.</p>
@@ -441,6 +442,11 @@
 <p><strong>Da ricordare.</strong> MCP serve a collegare programmi e strumenti. Una chat può essere usata anche senza collegamenti MCP. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">Approfondisci l’architettura MCP</a>.</p>
 <figure class="ai-literacy-screenshot"><img alt="Pannello per aggiungere un server MCP a LM Studio" decoding="async" height="504" loading="lazy" src="/images/tutorials/ai-literacy/install-mcp.webp" width="1386"/><figcaption>Un esempio concreto di collegamento: LM Studio offre un pannello per aggiungere server MCP. Il collegamento va configurato; non compare automaticamente solo perché hai scaricato un modello. <a href="https://lmstudio.ai/docs/app/mcp" rel="noopener noreferrer" target="_blank">Istruzioni ufficiali</a>.</figcaption></figure>
 
+<h4 id="cli-anything">CLI e CLI-Anything</h4>
+<p>Un agente può usare anche una <strong>CLI</strong>, abbreviazione di <em>Command Line Interface</em>: un’interfaccia in cui dai comandi testuali a un programma. Per esempio, un comando può chiedere di convertire un documento in PDF. Se l’harness offre uno strumento terminale, l’agente può eseguire quel comando e leggerne il risultato.</p>
+<p><strong>CLI-Anything</strong> è un progetto open source di <strong>HKUDS</strong> che genera interfacce a riga di comando per software esistenti, così gli agenti possono usarli tramite comandi. Offre un’integrazione con Claude Code e supporta anche altri agenti. Usarlo con Claude Code non lo rende un progetto di Anthropic. <a href="https://github.com/HKUDS/CLI-Anything" rel="noopener noreferrer" target="_blank">Repository e istruzioni di CLI-Anything</a>.</p>
+<p>Per esempio, una CLI per un editor di immagini può permettere all’agente di aprire un file, ridimensionarlo ed esportarlo. Il programma deve supportare quelle operazioni e l’agente deve avere i permessi per eseguirle.</p>
+<p><strong>Come si collega a MCP?</strong> Una CLI espone comandi; MCP definisce come un’app AI comunica con un server che espone strumenti e dati. Sono due modi di rendere disponibili operazioni al software attorno al modello e possono convivere nello stesso sistema.</p>
 <h4>Mappa della Parte 4</h4>
 <div class="table-wrapper"><table aria-label="Mappa della Parte 4" class="guide-table">
 <thead>
@@ -465,6 +471,10 @@
 <tr>
 <th scope="row">MCP</th>
 <td>Standard per collegare strumenti e dati agli harness</td>
+</tr>
+<tr>
+<th scope="row">CLI</th>
+<td>Interfaccia per usare un programma tramite comandi testuali</td>
 </tr>
 </tbody>
 </table></div>
@@ -629,6 +639,10 @@
 <tr>
 <th scope="row">Chunk</th>
 <td>Pezzo di documento in cui si divide il testo per il RAG</td>
+</tr>
+<tr>
+<th scope="row">CLI</th>
+<td>Interfaccia a riga di comando: permette di usare un programma tramite comandi testuali</td>
 </tr>
 <tr>
 <th scope="row">Cloud</th>
