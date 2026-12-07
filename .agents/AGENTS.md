@@ -17,6 +17,8 @@ another language: a second copy is a second thing to keep in sync, and the two d
 - **Images stay in the page.** Do not add image enlargement, lightboxes, or links
   that open the image file, including separate full-size links. Images used to
   navigate to a page (such as the logo) can remain normal navigation links.
+  Reuse supplied carousel artwork as complete slides with their original titles,
+  illustrations and context; do not substitute QA crops or reconstructed diagrams.
 - **No decorative numbering.** Do not add section counters, leading-zero badges, numbered kickers or ornamental indexes to pages, diagrams or images. Keep normal chapter numbering in headings and the table of contents. Also keep numbers that carry information, such as quantities, prices, measurements and calculations.
 - **No `!important`.** If a rule needs it, the specificity underneath it is wrong — fix
   that instead.
