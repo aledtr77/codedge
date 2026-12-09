@@ -12,4 +12,16 @@ import '@/scripts/components/button.js';
 import '@/scripts/components/footer.js';
 import initGuideToc from '@/scripts/components/guide-toc.js';
 
-document.addEventListener('DOMContentLoaded', initGuideToc);
+function syncLearningDiagramLanguage() {
+  const diagram = document.querySelector('[data-ai-learning-diagram]');
+  if (!diagram) return;
+  const filename = document.documentElement.lang === 'it' ? 'cos-e-ai' : 'what-is-ai';
+  diagram.setAttribute('src', `/images/tutorials/ai-literacy/${filename}.svg`);
+}
+
+window.addEventListener('codedge:lang-changed', syncLearningDiagramLanguage);
+
+document.addEventListener('DOMContentLoaded', () => {
+  initGuideToc();
+  syncLearningDiagramLanguage();
+});
