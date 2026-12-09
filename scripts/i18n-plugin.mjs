@@ -154,6 +154,7 @@ function footerTokens(lang) {
     FOOTER_COPYRIGHT: s['footer.copyright'],
     FOOTER_PRIVACY: s['footer.privacy'],
     FOOTER_TERMS: s['footer.terms'],
+    FOOTER_AI: s['footer.ai'],
     FOOTER_CONTACT: s['footer.contact'],
     FOOTER_ABOUT: s['footer.about'],
     FOOTER_BUG: s['footer.reportBug'],
