@@ -95,7 +95,7 @@ function prefetch(href) {
 
 /**
  * Copies text and translatable attributes from `src` onto `live`, in place.
- * Structure is never modified: only nodeValue and a fixed set of attributes.
+ * Replaces prose markup when its inline structure differs between languages.
  */
 function applyTranslation(live, src) {
   for (const attr of TEXT_ATTRS) {
@@ -112,19 +112,18 @@ function applyTranslation(live, src) {
   for (const node of live.childNodes) if (node.nodeType === Node.TEXT_NODE) liveText.push(node);
   for (const node of src.childNodes) if (node.nodeType === Node.TEXT_NODE) srcText.push(node);
 
-  if (liveText.length === srcText.length) {
-    for (let i = 0; i < srcText.length; i += 1) liveText[i].nodeValue = srcText[i].nodeValue;
-  } else if (isReplaceableProse(live) && isReplaceableProse(src)) {
-    // A different count usually means JavaScript rewrote this element, and
-    // then its text must be left alone. But a translation that moves an inline
-    // <code> or <strong> also changes how the sentence splits into text nodes
-    // — "the <code>x</code> flag does…" against "<code>x</code> serve a…" —
-    // and positional copying would leave the whole sentence untranslated.
-    // Inside a prose container nothing is component-generated, so replacing
-    // the markup outright is safe and translates the sentence whatever shape
-    // the two languages gave it.
+  const sameChildStructure = live.childNodes.length === src.childNodes.length
+    && Array.from(live.childNodes).every((node, index) => node.nodeName === src.childNodes[index].nodeName);
+
+  if (!sameChildStructure && isReplaceableProse(live) && isReplaceableProse(src)) {
+    // Equal text counts can still hide different inline tags or positions.
+    // Only prose may be replaced; component markup keeps its live listeners.
     live.innerHTML = src.innerHTML;
     return;
+  }
+
+  if (liveText.length === srcText.length) {
+    for (let i = 0; i < srcText.length; i += 1) liveText[i].nodeValue = srcText[i].nodeValue;
   }
 
   alignChildren(live.children, src.children);
