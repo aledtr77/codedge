@@ -39,76 +39,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Audit all dependencies
-        run: npm audit --audit-level=low
-
-      - name: Lint
-        run: npm run lint
-
-      # The tests cover the logic that runs without a DOM: the extractor's
-      # colour conversions, the route map (which hreflang, the sitemap and the
-      # 301s all come out of), the split of pages into units that i18n-drift
-      # works on, the Italian detector below, and the components' runtime
-      # strings. They block: if one of these gives way the site still builds,
-      # and the damage gets found by a reader or a crawler rather than by the
-      # build.
-      - name: Test
-        run: npm test
-
-      # The test count the README advertises. Typed by hand it is right once and
-      # wrong from the next commit on, so this fails the build when the badge
-      # and the suite disagree.
-      - name: Test-count badge
-        run: npm run badge:check
-
-      # Italian left in the English pages: blocks, because it lands in front of
-      # a reader and a crawler.
-      - name: Language of the English pages
-        run: npm run i18n:lint
-
-      # English left behind its Italian counterpart: warning only. The defect is
-      # real, but so is the forgotten changelog, and a deploy held up by a
-      # missing `i18n:sync` helps nobody.
-      - name: Translations lagging behind
-        continue-on-error: true
-        run: npm run i18n:drift
-
-      - name: Build
-        run: npm run build
-
-      # Everything above this line runs without a browser, and the site is a
-      # browser. These checks drive a real Chrome over dist/ — what ships, not
-      # the dev server — and block: a page that never produces a contentful
-      # paint, a module that throws on load, a tool that stops extracting, a
-      # guide that only lays out once JavaScript has run. Each of those has
-      # reached the live site at least once while the build stayed green.
-      #
-      # Chrome comes with the runner image. If it ever stops coming, this step
-      # fails loudly naming the paths it tried, which is the right outcome:
-      # deploying without having opened the site is the thing to avoid.
-      - name: Smoke test in a browser
-        run: npm run test:smoke
-
-      - name: Security and offline behaviour in a browser
-        run: npm run test:security
-
-      - name: CSS labs in both languages
-        run: npm run test:css-labs
-
-      - name: Language switching on every page pair
-        run: npm run i18n:swap
-
-      - name: Browser language suggestions and saved preferences
-        run: npm run test:language
-
-      # The README says accessibility is written in rather than bolted on, and
-      # until today nothing checked it. The first run found a search box with no
-      # label on all three glossaries, three unnamed inputs on the compressor,
-      # seven active elements painting white at 3.66:1, and a quiz component
-      # emitting an h4 under an h2 on all twelve guides. Every one of them had
-      # survived every visual review, because they all look fine.
-      - name: Accessibility on every page
-        run: npm run test:a11y
+      # This same sequence runs in the pre-push hook against the outgoing commit.
+      - name: Verify (audit, lint, tests, build and browser checks)
+        run: npm run verify
 
       # The real 404 (with noindex) already arrives from public/ through Vite:
       # no more copying index.html over 404.html, which served the whole
