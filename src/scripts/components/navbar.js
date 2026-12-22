@@ -46,11 +46,22 @@ if (menuIcon && navMenu) {
     menuIcon.setAttribute("aria-label", t("nav.menuAria"));
   });
 
+  const closeMenu = () => {
+    navMenu.classList.remove("active");
+    menuIcon.classList.remove("active");
+    menuIcon.setAttribute("aria-expanded", "false");
+  };
+
   document.addEventListener("click", (e) => {
     if (!navMenu.contains(e.target) && !menuIcon.contains(e.target) && navMenu.classList.contains("active")) {
-      navMenu.classList.remove("active");
-      menuIcon.classList.remove("active");
-      menuIcon.setAttribute("aria-expanded", "false");
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu.classList.contains("active")) {
+      closeMenu();
+      menuIcon.focus();
     }
   });
 }
