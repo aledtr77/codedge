@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com; form-action 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com; form-action 'self'; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), xr-spatial-tracking=()
@@ -15,6 +15,20 @@
   ! X-Frame-Options
   Content-Security-Policy: sandbox allow-scripts allow-forms; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+
+# Firefox treats a download from a frame as a navigation of that frame, so the
+# site policy above allows blob: in frame-src: files made in the browser itself.
+
+# Holds the reader's private document (src/document-cover). connect-src 'none'
+# closes the network, the sandbox gives an opaque origin with no storage, and
+# scripts can only come from this site: nothing opened here can be sent anywhere.
+/document-cover/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: sandbox allow-scripts allow-downloads; default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; font-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
+  Access-Control-Allow-Origin: *
+  Referrer-Policy: no-referrer
   X-Robots-Tag: noindex
 
 # No Cache-Control rules here: Pages serves the static files with its own

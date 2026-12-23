@@ -55,6 +55,7 @@ export const ROUTE_MAP = {
   // Tools
   '/it/strumenti/': '/tools/',
   '/it/strumenti/compressore-immagini/': '/tools/image-compressor/',
+  '/it/strumenti/copri-dati-personali/': '/tools/cover-personal-data/',
   '/it/strumenti/estrattore-palette/': '/tools/palette-extractor/',
   '/it/strumenti/generatore-colori/': '/tools/color-generator/',
   '/it/strumenti/generatore-gradienti/': '/tools/gradient-generator/',

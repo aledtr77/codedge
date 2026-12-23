@@ -16,6 +16,7 @@ import {
 import { CRAWLER_UA_PATTERN } from './scripts/crawler-ua.mjs';
 import serviceWorkerVersionPlugin from './scripts/service-worker-plugin.mjs';
 import pageStructurePlugin from './scripts/page-structure-plugin.mjs';
+import documentCoverPlugin from './scripts/document-cover-plugin.mjs';
 
 const ENTRY_DIR = 'pages';
 
@@ -457,7 +458,8 @@ function cspHashesPlugin(outDir) {
       const rewritten = fs
         .readFileSync(headersFile, 'utf8')
         .replace(/^(\s*Content-Security-Policy:\s*)(.+)$/gim, (line, label, policy) => {
-          // /js-runner/ exists to run inline reader code in an opaque origin.
+          // /js-runner/ and /document-cover/ have a policy of their own: neither
+          // receives the site's inline scripts.
           const sandboxed = /^sandbox\s/.test(policy);
           const directives = policy.split(';').map((part) => {
             if (sandboxed || !/^\s*script-src\s/i.test(part)) return part;
@@ -524,6 +526,7 @@ export default defineConfig(({ command }) => {
   plugins.push(seoJsonLdPlugin());
   plugins.push(guideTocPlaceholderPlugin());
   plugins.push(antiFoucHtmlPlugin(command === 'serve'));
+  plugins.push(documentCoverPlugin(outDir));
   if (command === 'serve') {
     plugins.push(devPagesRewrite());
   }

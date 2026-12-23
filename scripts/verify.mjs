@@ -11,6 +11,7 @@ const checks = [
   ['Build', ['run', 'build']],
   ['Browser smoke test', ['run', 'test:smoke']],
   ['Security and offline behaviour', ['run', 'test:security']],
+  ['Document cover: nothing leaves the page', ['run', 'test:document-cover']],
   ['CSS labs', ['run', 'test:css-labs']],
   ['JavaScript labs', ['run', 'test:js-labs']],
   ['DevTools, Git and GitHub labs', ['run', 'test:tool-labs']],

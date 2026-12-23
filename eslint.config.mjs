@@ -13,7 +13,7 @@ export default [
 
   // The site: everything under src/scripts ships to the browser.
   {
-    files: ['src/scripts/**/*.js'],
+    files: ['src/scripts/**/*.js', 'src/document-cover/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -51,7 +51,7 @@ export default [
   // page.evaluate() are executed in the page, so they legitimately reach for
   // document, location and NodeFilter from inside a Node file.
   {
-    files: ['scripts/i18n-swap.mjs', 'scripts/smoke.mjs', 'scripts/a11y.mjs', 'scripts/css-labs-check.mjs', 'scripts/js-labs-check.mjs', 'scripts/tool-labs-check.mjs', 'scripts/security-check.mjs', 'scripts/language-switch-check.mjs', 'scripts/render-indie-marketing-images.mjs'],
+    files: ['scripts/i18n-swap.mjs', 'scripts/smoke.mjs', 'scripts/a11y.mjs', 'scripts/css-labs-check.mjs', 'scripts/js-labs-check.mjs', 'scripts/tool-labs-check.mjs', 'scripts/security-check.mjs', 'scripts/document-cover-check.mjs', 'scripts/language-switch-check.mjs', 'scripts/render-indie-marketing-images.mjs'],
     languageOptions: {
       globals: { ...globals.node, ...globals.browser },
     },

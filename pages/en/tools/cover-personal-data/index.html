@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-page-ready="false">
+
+<head>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-v12-latin.woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="/critical.css" />
+  <title>Cover personal data in PDF and Word files | Codedge</title>
+  <meta name="description"
+    content="Cover names, addresses, codes and IBANs in a PDF, a Word file or a text. The document stays on your computer: it is not uploaded anywhere.">
+  <link rel="canonical" href="https://codedge.it/tools/cover-personal-data/">
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CODEDGE" />
+  <meta property="og:title" content="Cover personal data in PDF and Word files | Codedge" />
+  <meta property="og:description"
+    content="Cover names, addresses, codes and IBANs in a PDF, a Word file or a text. The document stays on your computer: it is not uploaded anywhere." />
+  <meta property="og:url" content="https://codedge.it/tools/cover-personal-data/" />
+  <meta property="og:image" content="https://codedge.it/og/opengraph-en-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CODEDGE, personal software and AI lab" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cover personal data in PDF and Word files | Codedge" />
+  <meta name="twitter:description"
+    content="Cover names, addresses, codes and IBANs in a PDF, a Word file or a text. The document stays on your computer: it is not uploaded anywhere." />
+  <meta name="twitter:image" content="https://codedge.it/og/opengraph-en-1200x630.jpg" />
+
+  <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/favicon-16.png?v=4" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-512.png" sizes="512x512" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/icons/favicon-mask.svg?v=2" color="#00A8FF" />
+  <meta name="theme-color" content="#00A8FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <!-- Stub: the navbar served here is replaced wholesale by src/partials/navbar.html
+           (chromeI18nPlugin, scripts/i18n-plugin.mjs). Only the title is taken from this. -->
+      <span class="navbar-title resize-text">Cover personal data</span>
+    </nav>
+  </header>
+
+  <main class="document-cover-page">
+    <a href="/tools/" class="back-link"><i class="fas fa-chevron-left" aria-hidden="true"></i> All tools</a>
+    <section class="section document-cover" data-document-cover aria-labelledby="document-cover-title"
+      data-frame-title="Isolated area where you open the document"
+      data-downloading="Downloading the engine. Your document is not needed yet."
+      data-starting="Starting the engine…"
+      data-failed="I could not start the engine. Check your connection and try again, preferably on a computer."
+      data-forgotten="Engine deleted">
+      <div class="page-intro">
+        <h1 id="document-cover-title">Cover personal data</h1>
+        <p>Open a PDF, a Word file or a text: names, addresses and codes are covered, you correct them with a click and download a copy. The document never leaves your computer.</p>
+      </div>
+      <div class="document-cover__setup">
+        <button type="button" class="button-simple" data-prepare>Prepare the tool</button>
+        <p>It downloads 153 MB from Codedge, the first time only. After that they stay in your browser.</p>
+        <progress max="1" value="0" aria-label="Engine download" hidden></progress>
+        <p role="status"></p>
+        <noscript>This tool needs JavaScript.</noscript>
+      </div>
+    </section>
+
+    <section class="section document-cover-notes" aria-labelledby="document-cover-privacy">
+      <h2 id="document-cover-privacy">Where your document goes</h2>
+      <p>Nowhere. It opens in an isolated area of the page, where the browser forbids any connection to the internet. Codedge does not receive it, see it or save it.</p>
+      <p>You can check this yourself: prepare the tool, <strong>disconnect from the internet</strong>, then open the document. It still works. When you close the page, the document is gone from there too.</p>
+
+      <h2>What the copy contains</h2>
+      <ul>
+        <li><strong>PDF:</strong> every page becomes a picture. No text is left to copy under the covers, and the author, attachments and earlier versions are gone.</li>
+        <li><strong>Word:</strong> text and formatting stay. Comments, tracked changes, author, links and pictures are not copied.</li>
+        <li><strong>Text:</strong> a label takes the place of each detail, for example <code>[PERSON 1]</code>.</li>
+      </ul>
+
+      <h2>What it can miss</h2>
+      <p>Codes are recognised by their shape. A small AI model looks for names and places, and it can be wrong.</p>
+      <ul>
+        <li>A name that is rare, misspelled or split across two lines.</li>
+        <li>Anything visible only in a picture: signatures, photos, stamps, scans. In a PDF you can cover those by drawing a box.</li>
+        <li>People who are recognisable without a name, like "the village teacher".</li>
+      </ul>
+      <p><strong>Always reread the copy before you send it.</strong> Covering names does not necessarily make a document anonymous: if the rest shows who it is about, the law still treats it as personal data.</p>
+
+      <h2>Before you use it</h2>
+      <p>The tool is free and it helps you, but it does not guarantee that it finds everything. Only use documents you have the right to handle. You decide what to cover and who receives the copy. The conditions are in the <a href="/terms-of-service/#document-cover">Terms</a> and the details about data in the <a href="/privacy-policy/#ai-and-data">Privacy Policy</a>.</p>
+      <p>If you no longer need it, you can remove the engine from your browser. <button type="button" class="document-cover__forget" data-forget>Delete the 153 MB</button></p>
+    </section>
+
+    <nav class="related-links" aria-labelledby="related-links-title">
+      <h2 id="related-links-title">Related to this tool</h2>
+      <ul>
+        <li><a href="/ai-lab/local-anonymisation/">How I built and tested it</a><span>The AI Lab guide, with what it finds and what it misses.</span></li>
+        <li><a href="/tutorials/ai-literacy/#privacy-security">Privacy and security with AI</a><span>What to check before giving data to a model.</span></li>
+        <li><a href="https://github.com/aledtr77/codedge/tree/main/src/document-cover" target="_blank" rel="noopener noreferrer">Code on GitHub</a><span>Everything that touches your document, ready to read. <a href="/document-cover/LICENSES.txt">Component licences</a>.</span></li>
+      </ul>
+    </nav>
+
+    <script type="module" src="/src/scripts/pages/tools/document-cover/main.js"></script>
+  </main>
+</body>
+
+</html>

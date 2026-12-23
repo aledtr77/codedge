@@ -8,15 +8,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="/critical.css" />
-<title>Anonimizzazione dei dati in locale | AI Lab | Codedge</title>
+<title>Coprire i dati personali nei documenti | AI Lab | Codedge</title>
   <meta name="description"
-    content="Coprire nomi, indirizzi e codici in un testo con un piccolo script e un modello locale. Guida passo per passo, con gli errori che ho trovato.">
+    content="Coprire nomi, indirizzi e codici in PDF, Word e testi con un piccolo modello AI che lavora nel browser. Come si usa, come funziona e dove sbaglia.">
   <link rel="canonical" href="https://codedge.it/it/ai-lab/anonimizzazione-locale/">
   <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
-  <meta property="og:title" content="Anonimizzazione dei dati in locale | AI Lab | Codedge" />
-  <meta property="og:description" content="Coprire nomi, indirizzi e codici in un testo con un piccolo script e un modello locale. Guida passo per passo, con gli errori che ho trovato." />
+  <meta property="og:title" content="Coprire i dati personali nei documenti | AI Lab | Codedge" />
+  <meta property="og:description" content="Coprire nomi, indirizzi e codici in PDF, Word e testi con un piccolo modello AI che lavora nel browser. Come si usa, come funziona e dove sbaglia." />
   <meta property="og:url" content="https://codedge.it/it/ai-lab/anonimizzazione-locale/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="CODEDGE, laboratorio personale di software e AI" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Anonimizzazione dei dati in locale | AI Lab | Codedge" />
-  <meta name="twitter:description" content="Coprire nomi, indirizzi e codici in un testo con un piccolo script e un modello locale. Guida passo per passo, con gli errori che ho trovato." />
+  <meta name="twitter:title" content="Coprire i dati personali nei documenti | AI Lab | Codedge" />
+  <meta name="twitter:description" content="Coprire nomi, indirizzi e codici in PDF, Word e testi con un piccolo modello AI che lavora nel browser. Come si usa, come funziona e dove sbaglia." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -47,7 +47,7 @@
     <nav class="navbar" aria-label="Navigazione principale">
       <!-- Stub: la navbar servita viene interamente sostituita da src/partials/navbar.html
            (staticNavbarHtmlPlugin, vite.config.js). Da qui viene estratto solo il titolo. -->
-      <span class="navbar-title resize-text">Anonimizzazione dei dati in locale</span>
+      <span class="navbar-title resize-text">Coprire i dati personali nei documenti</span>
     </nav>
   </header>
 
@@ -56,8 +56,8 @@
       <div class="page-intro-layout">
         <div class="page-intro">
           <p class="section-kicker"><a href="/it/ai-lab/">AI Lab</a></p>
-          <h1 id="ai-lab-title">Anonimizzazione dei dati in locale</h1>
-          <p class="shop-lead">Uno script copre nomi, indirizzi e codici prima che tu condivida un testo. Ti racconto anche che cosa gli è sfuggito, perché è la parte più utile.</p>
+          <h1 id="ai-lab-title">Coprire i dati personali nei documenti</h1>
+          <p class="shop-lead">Apri un PDF, un file Word o un testo e scarichi una copia con nomi, indirizzi e codici coperti. Non installi niente e il documento resta sul tuo computer.</p>
           <p>È la mia piccola esperienza, non la soluzione migliore in assoluto. Funziona, è semplice e puoi rifarla.</p>
         </div>
         <figure class="lab-figure">
@@ -69,9 +69,9 @@
 <aside class="lab-aside" aria-labelledby="brief-title">
 <h2 id="brief-title">In breve</h2>
 <dl class="project-record project-record--stacked">
-  <div><dt>Alla fine avrai</dt><dd>Una copia del testo con i dati personali coperti</dd></div>
-  <div><dt>Programmi</dt><dd>Python e un modello locale</dd></div>
-  <div><dt>Prima</dt><dd>Segui la guida <a href="/it/ai-lab/ai-locale/">AI locale</a></dd></div>
+  <div><dt>Alla fine avrai</dt><dd>Una copia del documento con i dati personali coperti</dd></div>
+  <div><dt>Programmi</dt><dd>Solo il browser</dd></div>
+  <div><dt>Tempo</dt><dd>Pochi minuti</dd></div>
   <div><dt>Costo</dt><dd>Nessuno</dd></div>
 </dl>
 <nav aria-labelledby="toc-title">
@@ -87,160 +87,88 @@
 </nav>
 </aside>
 <div class="lab-body">
-<p class="lab-warning"><strong>È un esperimento.</strong> Ti risparmia una parte del lavoro, ma qualcosa può sfuggirgli. Rileggi sempre il risultato prima di condividerlo.</p>
+<p class="lab-warning"><strong>Rileggi sempre la copia.</strong> Lo strumento ti risparmia gran parte del lavoro, ma qualcosa può sfuggirgli.</p>
 <section class="lab-section" id="problem" aria-labelledby="problem-title">
 <h2 id="problem-title">Il problema</h2>
-<p>Vuoi mostrare una lettera a qualcuno, o farla riassumere a una chat online. Dentro però ci sono nomi, indirizzo, codice fiscale e IBAN.</p>
-<p>Coprirli a mano è noioso, e alla terza pagina ne salti uno. Qui il lavoro si divide in due. Una regola trova i dati con una forma fissa, come l’IBAN. Il modello cerca nomi e indirizzi, che una forma fissa non ce l’hanno.</p>
+<p>Vuoi far riassumere una lettera a una chat AI, o mandare un contratto a qualcuno per un parere. Dentro però ci sono nomi, indirizzo, codice fiscale e IBAN.</p>
+<p>Coprirli a mano è noioso, e alla terza pagina ne salti uno. In più, un rettangolo nero sopra un PDF spesso non basta: il testo sotto c’è ancora e si può copiare.</p>
+<p>La prima versione di questa guida usava uno script, il terminale e solo file di testo. Troppa fatica per coprire quattro nomi, così l’ho rifatta da capo.</p>
 </section>
 <section class="lab-section" id="needs" aria-labelledby="needs-title">
 <h2 id="needs-title">Che cosa serve</h2>
 <ul>
-  <li>Memoria: lo script non pesa quasi nulla, il modello sì. Vale quanto scritto in <a href="/it/ai-lab/ai-locale/#needs">AI locale</a>: almeno 16 GB, meglio 32.</li>
-  <li>Il modello della guida <a href="/it/ai-lab/ai-locale/">AI locale</a>, già avviato, e la sua chiave.</li>
-  <li>Python 3, il programma che esegue lo script.</li>
-  <li>Un testo di prova inventato. Non partire da un documento vero.</li>
+  <li>Un browser aggiornato, meglio su un computer.</li>
+  <li>Una connessione per la prima volta: si scaricano 153 MB, poi restano nel browser.</li>
+  <li>Un PDF, un .docx o un file di testo. Per provare, usane uno inventato.</li>
 </ul>
-<h3>Ambiente di implementazione utilizzato</h3>
+<h3>Che cosa c’è dentro</h3>
 <dl class="project-record">
-  <div><dt>Sistema</dt><dd>Linux Mint 22.3</dd></div>
-  <div><dt>Computer</dt><dd>Portatile con Intel Core Ultra 5 225H, 32 GB di memoria, grafica integrata</dd></div>
-  <div><dt>Programmi</dt><dd>Python 3.12.3</dd></div>
-  <div><dt>Modello</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
+  <div><dt>Modello per nomi e luoghi</dt><dd><a href="https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl" target="_blank" rel="noopener noreferrer">DistilBERT multilingue</a>, licenza AFL 3.0</dd></div>
+  <div><dt>Codici, telefoni, IBAN</dt><dd>Regole fisse</dd></div>
+  <div><dt>Lettura dei PDF</dt><dd><a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a></dd></div>
+  <div><dt>Motore del modello</dt><dd><a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime Web</a></dd></div>
 </dl>
-<p>Non è un requisito: è dove ho provato i passaggi. Questi programmi esistono anche per Windows e macOS, dove cambiano i comandi di installazione. Per quelli segui le istruzioni ufficiali di <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a>.</p>
+
 </section>
 <section class="lab-section" id="steps" aria-labelledby="steps-title">
 <h2 id="steps-title">I passaggi</h2>
 <ol class="lab-steps">
 <li>
 <div>
-<h3>Prepara un testo inventato</h3>
-<p>Salvalo come <code>prova.txt</code> nella cartella Scaricati. Mettici dentro i casi scomodi, per esempio un cognome da solo.</p>
-</div>
-<div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Gentile dott.ssa Marini,
-le scrivo per mio padre, Osvaldo Bertelli, residente in via dei Tigli 14, 40100 Bologna.
-Il suo codice fiscale è BRTSLD50A01A944X.
-Il signor Bertelli ha già parlato con il vostro collega Tommaso.
-La nostra vicina, la maestra della scuola di Borgo Panigale, può confermare.</code></pre></div>
+<h3>Prepara lo strumento</h3>
+<p>Apri <a href="/it/strumenti/copri-dati-personali/">Copri i dati personali</a> e premi «Prepara lo strumento». La volta dopo parte da solo.</p>
 </div>
 </li>
 <li>
 <div>
-<h3>Scarica lo script</h3>
-<p>Prima usa le regole, poi chiede al modello un elenco di nomi e indirizzi. A coprirli è lo script, non il modello: così il resto del testo resta identico.</p>
-</div>
-<div>
-<p><a class="lab-download" href="/downloads/ai-lab/copri.py" download>Scarica copri.py</a></p>
-<details class="lab-script"><summary>Guarda il codice dello script</summary><div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>import json, os, re, sys, urllib.request
-
-SERVER = os.environ.get("AI_SERVER", "http://localhost:8888/v1")
-CHIAVE = os.environ.get("AI_KEY", "")
-
-def chiama(percorso, dati=None):
-    richiesta = urllib.request.Request(
-        SERVER + percorso,
-        data=json.dumps(dati).encode() if dati else None,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {CHIAVE}"},
-    )
-    return json.load(urllib.request.urlopen(richiesta, timeout=600))
-
-testo = open(sys.argv[1], encoding="utf-8").read()
-
-# 1. I dati con una forma fissa si trovano con una regola, senza AI.
-regole = {
-    "EMAIL": r"[\w.+-]+@[\w-]+\.[\w.-]+\w",
-    "CODICE_FISCALE": r"\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b",
-    "IBAN": r"\bIT\d{2} ?[A-Z](?: ?\d){10}(?: ?[A-Z0-9]){12}\b",
-    "TELEFONO": r"(?:\+39 ?)?\b3\d{2}[ .-]?\d{3}[ .-]?\d{3,4}\b",
-}
-for etichetta, regola in regole.items():
-    testo = re.sub(regola, f"[{etichetta}]", testo)
-
-# 2. Nomi e indirizzi li cerca il modello, che deve solo copiarli in un elenco.
-domanda = (
-    "Elenca tutti i nomi di persona e gli indirizzi presenti nel testo. "
-    "Scrivine uno per riga, copiato esattamente com'è, senza aggiungere altro.\n\n" + testo
-)
-risposta = chiama("/chat/completions", {
-    "model": chiama("/models")["data"][0]["id"],
-    "messages": [{"role": "user", "content": domanda}],
-    "temperature": 0,
-    "chat_template_kwargs": {"enable_thinking": False},
-})["choices"][0]["message"]["content"]
-
-# 3. La sostituzione la fa lo script, così il resto del testo non cambia.
-trovati = {riga.strip(" -*•\t") for riga in risposta.splitlines() if "[" not in riga}
-# Copre anche il solo cognome: «Osvaldo Bertelli» più avanti può diventare «Bertelli».
-trovati |= {parola for dato in trovati for parola in re.findall(r"[A-Z]\w{3,}", dato)}
-for dato in sorted(trovati, key=len, reverse=True):
-    if len(dato) &gt; 2 and dato in testo:
-        testo = testo.replace(dato, "[NASCOSTO]")
-        print("Coperto:", dato, file=sys.stderr)
-
-print(testo)</code></pre></div></details>
+<h3>Se vuoi, stacca internet</h3>
+<p>Non è obbligatorio. È il modo più semplice per vedere con i tuoi occhi che il documento non va da nessuna parte.</p>
 </div>
 </li>
 <li>
 <div>
-<h3>Lancialo</h3>
-<p>Il file originale non cambia. Il risultato finisce in <code>coperto.txt</code>, mentre nel terminale vedi l’elenco di quello che ha coperto.</p>
-</div>
-<div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~/Scaricati
-python3 copri.py prova.txt &gt; coperto.txt</code></pre></div>
+<h3>Trascina il documento</h3>
+<p>I dati trovati appaiono già coperti, con un elenco a lato.</p>
 </div>
 </li>
 <li>
 <div>
-<h3>Rileggi, cercando quello che manca</h3>
-<p>Non guardare le parti coperte. Leggi il resto e chiediti: da qui si capisce ancora chi è? Quello che resta coprilo a mano.</p>
-</div>
-<div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Gentile [NASCOSTO],
-le scrivo per mio padre, [NASCOSTO], residente in [NASCOSTO].
-Il suo codice fiscale è [CODICE_FISCALE].
-Il signor [NASCOSTO] ha già parlato con il vostro collega [NASCOSTO].
-La nostra vicina, [NASCOSTO] della scuola di Borgo Panigale, può confermare.</code></pre></div>
+<h3>Correggi con un clic</h3>
+<p>Clicca una parola per coprirla ovunque, o una copertura per toglierla. In un PDF puoi anche disegnare un riquadro sopra una firma o una foto.</p>
 </div>
 </li>
 <li>
 <div>
-<h3>Con un PDF, estrai prima il testo</h3>
-<p>Lo script legge solo file di testo. Condividi il testo coperto, non il PDF con sopra dei rettangoli neri: spesso sotto le parole ci sono ancora e si possono copiare.</p>
-</div>
-<div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>sudo apt install poppler-utils
-pdftotext documento.pdf documento.txt</code></pre></div>
+<h3>Rileggi e scarica</h3>
+<p>Non guardare le parti coperte. Leggi il resto e chiediti: da qui si capisce ancora chi è? Poi scarica la copia.</p>
 </div>
 </li>
 </ol>
 </section>
 <section class="lab-section" id="experience" aria-labelledby="experience-title">
 <h2 id="experience-title">Com’è andata a me</h2>
-<p>Ho provato lo script con una lettera inventata di nove righe, sul mio portatile, con Qwen3.5 4B. Ci mette circa 6 secondi.</p>
+<p>La prova è su dieci documenti finti, in italiano e in inglese: lettere, una bolletta, un verbale di condominio, un contratto, un referto, un curriculum e qualche messaggio. Sul mio portatile ognuno richiede meno di mezzo secondo.</p>
 <dl class="project-record">
-  <div><dt>Codice fiscale, IBAN, telefono, email</dt><dd>Coperti tutti dalle regole</dd></div>
-  <div><dt>Nomi completi e indirizzo</dt><dd>Trovati tutti dal modello</dd></div>
-  <div><dt>«Il signor Bertelli»</dt><dd>Sfuggito al primo tentativo</dd></div>
-  <div><dt>«La maestra della scuola di Borgo Panigale»</dt><dd>Rimasta in chiaro</dd></div>
+  <div><dt>Nomi di persona</dt><dd>Trovati tutti, dopo aver aggiunto una regola per i cognomi che seguono «dott.» o «sig.»</dd></div>
+  <div><dt>Codici, IBAN, telefoni, email</dt><dd>Trovati tutti, dopo aver aggiunto una regola per i codici bancari inglesi</dd></div>
+  <div><dt>Parole coperte di troppo</dt><dd>Qualcuna, come «Bolletta» o «Locazione»</dd></div>
+  <div><dt>Richieste a internet con un documento aperto</dt><dd>Zero</dd></div>
 </dl>
-<p>Il primo errore l’ho corretto. Il modello aveva trovato «Osvaldo Bertelli», ma non il cognome da solo qualche riga più sotto. Ora lo script copre anche quello.</p>
-<p>Il secondo è più difficile. Lì non c’è nessun nome, eppure in paese tutti sanno chi è. Per questo la rilettura non è un consiglio: fa parte della guida.</p>
+<p>Sono prove piccole: con i tuoi documenti può andare peggio.</p>
+<p>La parte su cui ho lavorato di più è l’isolamento. Il documento si apre in una zona della pagina a cui il browser vieta ogni collegamento. Un controllo automatico prova a farlo uscire in tutti i modi che conosco, a ogni pubblicazione del sito. Se uno funziona, la pubblicazione si ferma.</p>
 </section>
 <section class="lab-section" id="limits" aria-labelledby="limits-title">
 <h2 id="limits-title">Dove sbaglia</h2>
 <ul>
-  <li>Non è costante. Nella lettera lunga ha lasciato «la maestra», in quella breve di questa guida ha coperto «la maestra» e lasciato la scuola. Con testi lunghi o disordinati può sfuggire di più.</li>
-  <li>Le regole sono pensate per dati italiani. Targhe, numeri di pratica e telefoni fissi non li cerca.</li>
-  <li>A volte copre troppo, per esempio una parola uguale a un cognome.</li>
+  <li>Può perdere nomi rari, scritti male o spezzati a fine riga.</li>
+  <li>Non legge immagini, firme, timbri e scansioni. In un PDF li copri tu con il riquadro.</li>
+  <li>Non capisce il contesto. «La maestra della scuola di Borgo Panigale» non ha un nome, eppure in paese tutti sanno chi è.</li>
+  <li>Coprire i nomi non rende per forza anonimo un documento. Se dal resto si risale alla persona, per il GDPR quel testo contiene ancora dati personali.</li>
 </ul>
 </section>
 <section class="lab-section" id="next" aria-labelledby="next-title">
 <h2 id="next-title">Da qui in avanti</h2>
-<p>Prova con cinque testi inventati simili ai tuoi e segna ogni volta che cosa è sfuggito. Se manca sempre lo stesso tipo di dato, aggiungi una regola nello script, accanto a quella dell’IBAN.</p>
-<p>Il prossimo passo per me è proprio questo: più testi e un conteggio degli errori, invece di una prova sola.</p>
+<p>Il prossimo passo è leggere anche le scansioni. Se un tipo di dato gli sfugge sempre, <a href="/it/contatti/">scrivimi quale</a>, senza mandarmi il documento.</p>
 </section>
 </div>
       </div>
