@@ -53,6 +53,18 @@ async function checkGuide(route) {
     assert.ok(before.includes(from), `${key}: "${from}" is not in the code`);
     await editor(key).fill(before.replace(from, to));
   };
+  // The browser applies :hover with the next frame, not when the mouse moves.
+  const hovered = async (key, property, expected) => {
+    const deadline = Date.now() + 5000;
+    let value;
+    do {
+      await (await frame(key)).locator('button').hover();
+      value = await css(key, 'button', property);
+      if (value[0] === expected) return;
+      await page.waitForTimeout(50);
+    } while (Date.now() < deadline);
+    assert.deepEqual(value, [expected], `${key}: ${property} on hover`);
+  };
   const measured = (key) => explorer(key).locator('.code-explorer__measure output').textContent();
   const resize = (key, width) => explorer(key).locator('input[type="range"]').fill(String(width));
   const columns = async (key) => (await css(key, shop, 'gridTemplateColumns'))[0].split(' ').length;
@@ -139,9 +151,7 @@ async function checkGuide(route) {
   await view('text', 2);
   assert.ok((await rects('text', 'p'))[0].width < loose);
 
-  const button = (await frame('states')).locator('button');
-  await button.hover();
-  assert.deepEqual(await css('states', 'button', 'backgroundColor'), [orange]);
+  await hovered('states', 'backgroundColor', orange);
   await view('states', 3);
   await (await frame('states')).locator('button').click();
   await page.keyboard.press('Tab');
@@ -206,8 +216,7 @@ async function checkGuide(route) {
 
   await view('motion', 4);
   assert.deepEqual(await css('motion', 'button', 'transitionDuration'), ['0s']);
-  await (await frame('motion')).locator('button').hover();
-  assert.deepEqual(await css('motion', 'button', 'transitionDuration'), ['0.3s']);
+  await hovered('motion', 'transitionDuration', '0.3s');
 
   // Each view shows one code sample and one explanation, and nothing is cut off.
   for (const width of [1440, 768, 390, 320]) {

@@ -36,6 +36,9 @@
   for (const level of ["log", "info", "debug", "warn", "error"]) {
     const original = console[level].bind(console);
     console[level] = (...values) => {
+      // An endless loop can log on every turn: past the limit nobody sees the
+      // lines, and writing them would delay the message that stops the loop.
+      if (lines >= MAX_LOG_LINES) return;
       original(...values);
       log(level, values.map((value) => inspect(value)).join(" "));
     };
