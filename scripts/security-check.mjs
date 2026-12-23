@@ -113,7 +113,8 @@ try {
     console.log('PASS saved quiz values cannot become markup; valid badges work in both languages');
   });
 
-  for (const slug of ['html-fundamentals', 'css-fundamentals']) {
+  // Pages with the same structure are translated in place; the others reload.
+  for (const [slug, loads] of [['html-fundamentals', '2'], ['css-fundamentals', '1']]) {
     await withPage(async (page) => {
       await page.addInitScript(() => {
         if (window === window.top) sessionStorage.setItem('security:loads', Number(sessionStorage.getItem('security:loads') || 0) + 1);
@@ -122,11 +123,11 @@ try {
       const target = await page.locator('.lang-switch').getAttribute('href');
       await page.locator('.lang-switch').click();
       await page.waitForURL((url) => url.pathname === target);
-      assert.equal(await page.locator('html').getAttribute('lang'), 'it');
-      assert.equal(await page.evaluate(() => sessionStorage.getItem('security:loads')), '2');
+      await page.waitForFunction(() => document.documentElement.lang === 'it');
+      assert.equal(await page.evaluate(() => sessionStorage.getItem('security:loads')), loads);
       assert.equal(new URL(page.url()).search, '?source=security-check');
       assert.equal(new URL(page.url()).hash, '#chapter-01');
-      console.log(`PASS ${slug} loads the complete translation when authored structures differ`);
+      console.log(`PASS ${slug} shows the complete translation after ${loads} page load(s)`);
     }, { serviceWorkers: 'block' });
   }
 

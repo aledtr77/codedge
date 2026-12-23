@@ -11,13 +11,13 @@
   <title>CSS: concetti fondamentali | Codedge</title>
   <meta
     name="description"
-    content="Impara i concetti fondamentali del CSS: selettori, cascata, ereditarietà, display, Box Model, unità, Flexbox, Grid e media query. Esempi brevi con risultati spiegati.">
+    content="Impara il CSS costruendo una pagina vera: il sito di un piccolo forno. Colori, selettori, spazi, Flexbox, Grid e media query, un passo alla volta, con esempi da provare.">
   <link rel="canonical" href="https://codedge.it/it/tutorial/css-fondamentali/">
   <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
   <meta property="og:title" content="CSS: concetti fondamentali | Codedge" />
-  <meta property="og:description" content="Impara i concetti fondamentali del CSS: selettori, cascata, ereditarietà, display, Box Model, unità, Flexbox, Grid e media query. Esempi brevi con risultati spiegati." />
+  <meta property="og:description" content="Impara il CSS costruendo una pagina vera: il sito di un piccolo forno. Colori, selettori, spazi, Flexbox, Grid e media query, un passo alla volta, con esempi da provare." />
   <meta property="og:url" content="https://codedge.it/it/tutorial/css-fondamentali/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Anteprima guida CSS fondamentali" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="CSS: concetti fondamentali | Codedge" />
-  <meta name="twitter:description" content="Impara i concetti fondamentali del CSS: selettori, cascata, ereditarietà, display, Box Model, unità, Flexbox, Grid e media query. Esempi brevi con risultati spiegati." />
+  <meta name="twitter:description" content="Impara il CSS costruendo una pagina vera: il sito di un piccolo forno. Colori, selettori, spazi, Flexbox, Grid e media query, un passo alla volta, con esempi da provare." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -82,502 +82,642 @@
       <div class="guide-layout">
         <aside class="guide-toc" aria-label="Indice navigabile guida CSS: concetti fondamentali">
           <h2>Indice guida</h2>
-          <p class="guide-toc-group">Percorso essenziale</p><ol class="guide-toc-list">
-<li><a href="#chapter-01">Prima di iniziare</a></li>
-<li><a href="#chapter-goal">Cosa puoi sperimentare</a></li>
-<li><a href="#chapter-02">1. Creare la pagina HTML e collegare il CSS</a></li>
-<li><a href="#chapter-03">2. Leggere la regola CSS appena aggiunta</a></li>
-<li><a href="#chapter-comments">3. Commenti nel CSS</a></li>
-<li><a href="#chapter-04">4. Scegliere quali elementi modificare: selettori</a></li>
-<li><a href="#chapter-05">5. Capire quale regola prevale: cascata</a></li>
-<li><a href="#chapter-inheritance">6. Capire da dove arriva un valore: ereditarietà</a></li>
-<li><a href="#chapter-flow">7. Capire come gli elementi si dispongono: flusso</a></li>
-<li><a href="#chapter-06">8. Capire lo spazio occupato: Box Model</a></li>
-<li><a href="#chapter-units">9. Adattare misure e contenuti: unità e overflow</a></li>
-<li><a href="#chapter-07">10. Rendere leggibili testo e colori</a></li>
-<li><a href="#chapter-states">11. Verificare gli stati dei controlli</a></li>
-<li><a href="#chapter-08">12. Disporre elementi in una direzione: Flexbox</a></li>
-<li><a href="#chapter-09">13. Disporre elementi in righe e colonne con Grid</a></li>
-<li><a href="#chapter-12">14. Adattare la pagina allo spazio: media query</a></li>
-<li><a href="#chapter-debug">15. Capire perché una regola non funziona</a></li>
-<li><a href="#chapter-cheatsheet">16. Riepilogo dei concetti</a></li>
-<li><a href="#chapter-challenge">17. Mettere insieme gli esempi: tre riquadri</a></li>
-<li><a href="#chapter-quiz">18. Verifica dei fondamentali</a></li>
+          <p class="guide-toc-group">La pagina di Marta</p><ol class="guide-toc-list">
+<li><a href="#chapter-01">Una pagina da vestire</a></li>
 </ol>
-<p class="guide-toc-group">Approfondimenti</p><ol class="guide-toc-list">
-<li><a href="#chapter-11">19. Posizionare elementi e gestire sovrapposizioni</a></li>
-<li><a href="#chapter-13">20. Mantenere coerenti i valori: variabili CSS</a></li>
-<li><a href="#chapter-14">21. Valutare il movimento: transform e transition</a></li>
-<li><a href="#chapter-15">Fonti e approfondimenti</a></li>
+<p class="guide-toc-group">Le prime regole</p><ol class="guide-toc-list">
+<li><a href="#chapter-02">1. Collega il primo foglio di stile</a></li>
+<li><a href="#chapter-03">2. Leggi la regola ad alta voce</a></li>
+<li><a href="#chapter-04">3. Scegli a chi parlare: i selettori</a></li>
+<li><a href="#chapter-05">4. Quando due regole litigano: la cascata</a></li>
+<li><a href="#chapter-inheritance">5. Un colore che passa di mano: l’ereditarietà</a></li>
+</ol>
+<p class="guide-toc-group">Spazio e leggibilità</p><ol class="guide-toc-list">
+<li><a href="#chapter-flow">6. Come si mettono in fila gli elementi: il flusso</a></li>
+<li><a href="#chapter-06">7. Dai aria ai prodotti: il box model</a></li>
+<li><a href="#chapter-units">8. Misure che si adattano: rem, % e max-width</a></li>
+<li><a href="#chapter-07">9. Un testo che si legge volentieri</a></li>
+<li><a href="#chapter-states">10. Quando qualcuno tocca la pagina: gli stati</a></li>
+</ol>
+<p class="guide-toc-group">Disporre gli elementi</p><ol class="guide-toc-list">
+<li><a href="#chapter-08">11. Il menu su una riga: Flexbox</a></li>
+<li><a href="#chapter-09">12. I prodotti in vetrina: Grid</a></li>
+<li><a href="#chapter-12">13. Dal telefono al computer: le media query</a></li>
+</ol>
+<p class="guide-toc-group">Mettere tutto insieme</p><ol class="guide-toc-list">
+<li><a href="#chapter-debug">14. «Non funziona!»: trova l’errore</a></li>
+<li><a href="#chapter-challenge">15. Il sito del forno, finito</a></li>
+<li><a href="#chapter-cheatsheet">16. Tutto in una tabella</a></li>
+<li><a href="#chapter-quiz">17. Mettiti alla prova</a></li>
+</ol>
+<p class="guide-toc-group">Qualche tocco in più</p><ol class="guide-toc-list">
+<li><a href="#chapter-11">18. Un’etichetta nell’angolo: position</a></li>
+<li><a href="#chapter-13">19. Un colore, un solo posto: le variabili</a></li>
+<li><a href="#chapter-14">20. Un movimento appena accennato: transition</a></li>
+<li><a href="#chapter-15">Dove andare adesso</a></li>
 </ol>
         </aside>
 
         <article class="guide-content" aria-label="Contenuto guida CSS: concetti fondamentali">
 
 <details class="guide-mobile-toc"><summary>Apri l’indice della guida</summary><nav aria-label="Apri l’indice della guida"><ol>
-<li><a href="#chapter-01">Prima di iniziare</a></li>
-<li><a href="#chapter-goal">Cosa puoi sperimentare</a></li>
-<li><a href="#chapter-02">1. Creare la pagina HTML e collegare il CSS</a></li>
-<li><a href="#chapter-03">2. Leggere la regola CSS appena aggiunta</a></li>
-<li><a href="#chapter-comments">3. Commenti nel CSS</a></li>
-<li><a href="#chapter-04">4. Scegliere quali elementi modificare: selettori</a></li>
-<li><a href="#chapter-05">5. Capire quale regola prevale: cascata</a></li>
-<li><a href="#chapter-inheritance">6. Capire da dove arriva un valore: ereditarietà</a></li>
-<li><a href="#chapter-flow">7. Capire come gli elementi si dispongono: flusso</a></li>
-<li><a href="#chapter-06">8. Capire lo spazio occupato: Box Model</a></li>
-<li><a href="#chapter-units">9. Adattare misure e contenuti: unità e overflow</a></li>
-<li><a href="#chapter-07">10. Rendere leggibili testo e colori</a></li>
-<li><a href="#chapter-states">11. Verificare gli stati dei controlli</a></li>
-<li><a href="#chapter-08">12. Disporre elementi in una direzione: Flexbox</a></li>
-<li><a href="#chapter-09">13. Disporre elementi in righe e colonne con Grid</a></li>
-<li><a href="#chapter-12">14. Adattare la pagina allo spazio: media query</a></li>
-<li><a href="#chapter-debug">15. Capire perché una regola non funziona</a></li>
-<li><a href="#chapter-cheatsheet">16. Riepilogo dei concetti</a></li>
-<li><a href="#chapter-challenge">17. Mettere insieme gli esempi: tre riquadri</a></li>
-<li><a href="#chapter-quiz">18. Verifica dei fondamentali</a></li>
-<li><a href="#chapter-11">19. Posizionare elementi e gestire sovrapposizioni</a></li>
-<li><a href="#chapter-13">20. Mantenere coerenti i valori: variabili CSS</a></li>
-<li><a href="#chapter-14">21. Valutare il movimento: transform e transition</a></li>
-<li><a href="#chapter-15">Fonti e approfondimenti</a></li>
+<li><a href="#chapter-01">Una pagina da vestire</a></li>
+<li><a href="#chapter-02">1. Collega il primo foglio di stile</a></li>
+<li><a href="#chapter-03">2. Leggi la regola ad alta voce</a></li>
+<li><a href="#chapter-04">3. Scegli a chi parlare: i selettori</a></li>
+<li><a href="#chapter-05">4. Quando due regole litigano: la cascata</a></li>
+<li><a href="#chapter-inheritance">5. Un colore che passa di mano: l’ereditarietà</a></li>
+<li><a href="#chapter-flow">6. Come si mettono in fila gli elementi: il flusso</a></li>
+<li><a href="#chapter-06">7. Dai aria ai prodotti: il box model</a></li>
+<li><a href="#chapter-units">8. Misure che si adattano: rem, % e max-width</a></li>
+<li><a href="#chapter-07">9. Un testo che si legge volentieri</a></li>
+<li><a href="#chapter-states">10. Quando qualcuno tocca la pagina: gli stati</a></li>
+<li><a href="#chapter-08">11. Il menu su una riga: Flexbox</a></li>
+<li><a href="#chapter-09">12. I prodotti in vetrina: Grid</a></li>
+<li><a href="#chapter-12">13. Dal telefono al computer: le media query</a></li>
+<li><a href="#chapter-debug">14. «Non funziona!»: trova l’errore</a></li>
+<li><a href="#chapter-challenge">15. Il sito del forno, finito</a></li>
+<li><a href="#chapter-cheatsheet">16. Tutto in una tabella</a></li>
+<li><a href="#chapter-quiz">17. Mettiti alla prova</a></li>
+<li><a href="#chapter-11">18. Un’etichetta nell’angolo: position</a></li>
+<li><a href="#chapter-13">19. Un colore, un solo posto: le variabili</a></li>
+<li><a href="#chapter-14">20. Un movimento appena accennato: transition</a></li>
+<li><a href="#chapter-15">Dove andare adesso</a></li>
 </ol></nav></details>
 <section id="chapter-01" class="guide-block guide-chapter">
 <div class="guide-intro-layout">
 <div class="guide-intro-copy">
-<h2>Prima di iniziare</h2>
-<section class="guide-subchapter"><p>Questa guida segue una sola pagina HTML: la creerai, la collegherai a un foglio CSS e la modificherai un passaggio alla volta. Gli esempi brevi isolano una regola; alla fine userai i concetti insieme nella pagina dei servizi.</p>
-<p>Ti servono un browser e un editor di codice, per esempio <a href="/it/tutorial/vscode-essenziale/">Visual Studio Code</a>. Nell’editor modifichi i file; nel browser vedi la pagina. Se non conosci ancora tag, classi ed elementi dentro altri elementi, puoi consultare prima la <a href="/it/tutorial/html-fondamentali/">guida HTML</a>.</p>
-<p>Ogni esempio mostra una regola CSS e il suo effetto nel browser. In fondo trovi link per approfondire.</p>
-<div class="guide-quick-path"><strong>Il percorso breve</strong><p>Per seguire una prova dall’inizio alla fine, leggi <a href="#chapter-02">creare la pagina e collegare i file</a>, <a href="#chapter-03">leggere la prima regola</a>, <a href="#chapter-04">i selettori</a>, <a href="#chapter-06">lo spazio attorno agli elementi</a>, <a href="#chapter-09">Grid</a>, <a href="#chapter-12">le media query</a> e <a href="#chapter-challenge">l’esercizio finale</a>. Negli altri capitoli trovi ulteriori dettagli.</p></div></section>
+<h2>Una pagina da vestire</h2>
+<section class="guide-subchapter">
+<p>Marta ha aperto un forno e ti manda la pagina che ha scritto per il suo sito. C’è tutto: il menu, i prodotti, l’avviso che il lunedì è chiuso. La apri e sembra un documento dimenticato in una stampante.</p>
+<p>Quello che manca è il CSS, il linguaggio che decide l’aspetto di una pagina. L’HTML dice «questo è un titolo». Il CSS dice di che colore è, quanto è grande e dove si mette.</p>
+<p>In questa guida vestirai la pagina di Marta un pezzo alla volta. Copierai l’HTML una volta sola, all’inizio. Da lì in poi scriverai soltanto CSS.</p>
+<p>Ti bastano un browser e un editor, per esempio <a href="/it/tutorial/vscode-essenziale/">Visual Studio Code</a>. Se tag e classi ti sono nuovi, passa prima dalla <a href="/it/tutorial/html-fondamentali/">guida HTML</a>.</p>
+</section>
 </div>
 <figure class="guide-figure guide-figure--editorial">
 <img src="/images/percorsi-apprendimento/css-fondamentali/cascata-editoriale.webp" alt="Illustrazione di livelli di regole CSS che convergono verso una pagina web." decoding="async" width="864" height="1080">
 </figure>
 </div>
+<section class="css-lab" data-css-lab="journey" aria-labelledby="css-lab-journey-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-journey-title">Dalla pagina spoglia al sito finito</h3><p class="css-lab__task">Premi i quattro passaggi uno dopo l’altro. Il codice accanto si allunga; non serve capirlo adesso, lo scriverai tu nei prossimi capitoli.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
 </section>
 
-<section id="chapter-goal" class="guide-block guide-chapter"><h2>Cosa puoi sperimentare</h2><section class="guide-subchapter"><p>Puoi provare le regole CSS su una pagina HTML e vedere nel browser l’effetto di ogni modifica. Per iniziare, crea una cartella e aprila nell’editor di codice che preferisci: nel capitolo seguente aggiungerai una pagina con un titolo e un paragrafo, poi collegherai un file CSS.</p><p>La prima prova sarà cambiare il colore del paragrafo da blu a rosso. Nei capitoli successivi continuerai a modificare gli stessi file, aggiungendo una regola alla volta.</p></section></section>
-
-
-
 <section id="chapter-02" class="guide-block guide-chapter">
-<h2>1. Creare la pagina HTML e collegare il CSS</h2>
-<section class="guide-subchapter"><p>Per fare la prima prova serve una pagina da modificare. Crea <code>index.html</code> con un titolo e un paragrafo, poi aggiungi <code>stile.css</code> e collegalo alla pagina. Il browser potrà così applicare la regola CSS che scriverai qui sotto.</p>
-<h3>1. Crea due file nella stessa cartella</h3><p>Crea una cartella chiamata <code>prova-css</code>. Nell’editor apri questa cartella e crea al suo interno <code>index.html</code> e <code>stile.css</code>. Copia questo contenuto in <code>index.html</code>:</p>
+<h2>1. Collega il primo foglio di stile</h2>
+<section class="guide-subchapter">
+<p>Crea una cartella, chiamala <code>forno</code> e aprila nell’editor. Dentro metti due file: <code>index.html</code> per i contenuti e <code>stile.css</code> per l’aspetto. Questa è la pagina di Marta, da incollare in <code>index.html</code>:</p>
 <pre><code class="language-markup"><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">doctype</span> <span class="token name">html</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>it<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>utf-8<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width=device-width, initial-scale=1<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Pagina di prova CSS<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Forno Marta<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stile.css<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">></span></span>Consulenza<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Ti aiutiamo a definire le priorità.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>header</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">></span></span>Forno Marta<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nav</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>menu<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#prodotti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Prodotti<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#orari<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Orari<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#contatti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Contatti<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nav</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>header</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>main</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Pane e dolci, sfornati ogni mattina.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>avviso<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Lunedì il forno è chiuso.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>prodotti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Prodotti<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>schede<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Pane di casa<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Crosta spessa, lievito madre.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Focaccia<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Olio buono e sale grosso.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Crostata<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Marmellata di albicocche.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Biscotti<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Al burro, da inzuppare.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>orari<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Orari<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Da martedì a domenica, dalle 7 alle 13.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>contatti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Contatti<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Scrivi a <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mailto:forno@example.com<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>forno@example.com<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>main</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">></span></span></code></pre>
-<h3>2. Scrivi la regola CSS</h3><p>Nel file <code>stile.css</code> scrivi:</p><pre><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span>
+<p>La riga con <code>&lt;link&gt;</code> è il ponte tra i due file. Dice al browser di andare a leggere anche <code>stile.css</code>, che per ora è vuoto. Scrivici la tua prima regola:</p>
+<pre><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">sienna</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<h3>3. Guarda il risultato</h3><p>Salva entrambi i file e apri <code>index.html</code> nel browser. Sotto il titolo “Consulenza” trovi il paragrafo blu. Nell’HTML, <code>&lt;link&gt;</code> collega la pagina a <code>stile.css</code>; nel CSS, <code>p</code> indica i paragrafi e <code>color</code> ne imposta il colore. Cambia <code>royalblue</code> in <code>tomato</code>, salva <code>stile.css</code> e ricarica la pagina: il testo diventa rosso. Se non cambia, verifica che i due file siano nella stessa cartella e che il nome scritto in <code>href</code> sia <code>stile.css</code>.</p>
-<details class="guide-deeper"><summary>Gli altri due modi di scrivere CSS</summary><p>Per una sola pagina puoi mettere una regola in <code>&lt;style&gt;</code> dentro <code>&lt;head&gt;</code>:</p><pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style"><span class="token language-css">
-  <span class="token selector">p</span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre><p>Per un singolo elemento puoi usare l’attributo <code>style</code>:</p><pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">></span></span>Testo blu<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre><p>Entrambi rendono blu il testo. Quando le regole si ripetono su più pagine, il file esterno è più facile da mantenere. Uno stile inline può prevalere su altre regole: lo vedrai nel capitolo sulla cascata.</p></details>
-</section></section>
+<p>Salva entrambi i file e apri <code>index.html</code> nel browser. I paragrafi sono diventati marroni, come la crosta del pane.</p>
+<p>È rimasto tutto nero? Quasi sempre è una di queste due cose: i file stanno in cartelle diverse, oppure il nome dentro <code>href</code> non è scritto esattamente come quello del file.</p>
+<details class="guide-deeper"><summary>Altri due posti dove scrivere CSS</summary>
+<p>Una regola può stare anche dentro la pagina, in un tag <code>&lt;style&gt;</code> nella <code>&lt;head&gt;</code>:</p>
+<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style"><span class="token language-css">
+  <span class="token selector">p</span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">sienna</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+<p>Oppure su un solo elemento, con l’attributo <code>style</code>:</p>
+<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">sienna</span><span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">></span></span>Pane e dolci<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
+<p>Funzionano entrambi. Quando Marta avrà cinque pagine, però, con un file separato cambierai il colore in un posto solo.</p>
+</details>
+</section>
+</section>
 
 <section id="chapter-03" class="guide-block guide-chapter">
-<h2>2. Leggere la regola CSS appena aggiunta</h2>
-<section class="guide-subchapter"><p>La pagina che hai appena creato mostra un paragrafo blu. Vediamo la regola che produce questo risultato e leggiamone le parti: selettore, proprietà e valore.</p><p>Una <strong>regola CSS</strong> ha un selettore e un blocco tra parentesi graffe. Il selettore indica a quali elementi si applicano le dichiarazioni nel blocco.</p><pre><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><ul class="guide-list"><li><code>p</code> è il selettore: trova tutti i paragrafi.</li><li><code>color: royalblue;</code> è una dichiarazione: proprietà <code>color</code>, valore <code>royalblue</code>.</li></ul><p>I due punti separano proprietà e valore. Il punto e virgola chiude la dichiarazione. Gli spazi e gli a capo servono a leggere meglio il codice.</p><p>Il browser ignora una dichiarazione con un valore non valido: <code>color: 20px;</code> non assegna un colore. Le altre dichiarazioni valide della regola continuano ad applicarsi.</p><section class="css-lab" data-css-lab="rule" aria-labelledby="css-lab-rule-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-rule-title">Cambiare il colore di un paragrafo</h3><p class="css-lab__task">Il paragrafo ha sempre lo stesso testo. Con <code>color: #8bc9ef</code> il testo è azzurro; con <code>color: #efb38b</code> è arancione.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
-</section><section id="chapter-comments" class="guide-block guide-chapter">
-<h2>3. Commenti nel CSS</h2>
-<section class="guide-subchapter"><p>Ora il file CSS contiene una regola per il paragrafo. Puoi aggiungere un commento accanto alla regola per ricordare a cosa serve; il browser lo ignora quando mostra la pagina.</p>
-<p>Un commento è una nota per chi legge il codice. Il browser lo ignora quando applica gli stili, quindi il commento non cambia l'aspetto della pagina.</p>
-<h3>Un commento su una riga</h3>
-<p>Scrivi il testo tra <code>/*</code> e <code>*/</code>:</p>
-<pre><code class="language-css"><span class="token comment">/* Colore del testo dei paragrafi */</span>
-<span class="token selector">p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span>
+<h2>2. Leggi la regola ad alta voce</h2>
+<section class="guide-subchapter">
+<p>Hai scritto tre righe e metà della pagina ha cambiato colore. Prova a leggerle come una frase: «prendi i paragrafi e colorali di marrone».</p>
+<pre><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">sienna</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<p>Il commento descrive la regola. È la dichiarazione <code>color: royalblue;</code> a rendere blu il testo dei paragrafi.</p>
-<h3>Un commento su più righe</h3>
-<p>Gli stessi simboli racchiudono anche un commento più lungo:</p>
-<pre><code class="language-css"><span class="token comment">/* Il paragrafo deve restare leggibile
-   sullo sfondo chiaro. */</span>
+<p>La prima parte, <code>p</code>, dice a chi ti rivolgi e si chiama <strong>selettore</strong>. Dentro le graffe c’è l’ordine da eseguire. <code>color</code> è la <strong>proprietà</strong>, cioè la cosa da cambiare, e <code>sienna</code> è il suo <strong>valore</strong>.</p>
+<p>I due punti stanno in mezzo, il punto e virgola chiude. Se scrivi qualcosa che non ha senso, come <code>color: 20px</code>, il browser salta quella riga in silenzio e va avanti con le altre.</p>
+<section class="css-lab" data-css-lab="rule" aria-labelledby="css-lab-rule-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-rule-title">Cambia una parola sola</h3><p class="css-lab__task">Tieni d’occhio la riga evidenziata nel codice mentre cambi colore al benvenuto del forno.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<h3>Un biglietto per chi legge</h3>
+<p>Tra un mese ti ricorderai perché avevi scelto proprio quel marrone? Puoi lasciarti un biglietto. Il browser salta tutto quello che sta fra <code>/*</code> e <code>*/</code>.</p>
+<pre><code class="language-css"><span class="token comment">/* Il marrone dell’insegna del forno */</span>
 <span class="token selector">p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">darkblue</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">sienna</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<p>La nota spiega la scelta del colore; la regola <code>p</code> applica <code>darkblue</code> al testo del paragrafo. Chiudi sempre il commento con <code>*/</code>, altrimenti anche il codice successivo può essere ignorato.</p>
+<p>Ricordati di chiuderlo. Senza <code>*/</code> anche le regole che vengono dopo finiscono nel biglietto, e smettono di funzionare.</p>
 </section>
 </section>
 
 <section id="chapter-04" class="guide-block guide-chapter">
-<h2>4. Scegliere quali elementi modificare: selettori</h2>
+<h2>3. Scegli a chi parlare: i selettori</h2>
 <section class="guide-subchapter">
-<p>La regola <code>p</code> cambia il colore di tutti i paragrafi. Ora vediamo come scegliere gli elementi a cui applicare una regola, prima usando il tag e poi una classe.</p>
-<h3>Selezionare tutti gli elementi di un tipo</h3>
-<p>Questo HTML contiene due paragrafi:</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Primo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Secondo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
-<p>Questa regola seleziona gli elementi <code>p</code>:</p>
-<pre><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<p><strong>Risultato:</strong> entrambi i paragrafi sono blu, perché entrambi sono elementi <code>p</code>.</p>
-<h3>Selezionare gli elementi con una classe</h3>
-<p>Se vuoi cambiare solo alcuni paragrafi, puoi assegnare loro una classe. Qui solo il primo ha la classe <code>avviso</code>:</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>avviso<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Primo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Secondo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
-<p>Nel CSS il punto prima del nome indica una classe:</p>
-<pre><code class="language-css"><span class="token selector">.avviso</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<p><strong>Risultato:</strong> il primo paragrafo è blu. Il secondo non cambia, perché non ha la classe <code>avviso</code>. Se aggiungi <code>class="avviso"</code> anche al secondo, entrambi diventano blu: una classe può essere usata su più elementi.</p>
-<details class="guide-deeper"><summary>Altri selettori: ID</summary><h3>Selezionare un elemento con un ID</h3>
-<p>Un <code>id</code> identifica un singolo elemento nella pagina. Qui l'ID è assegnato solo al primo paragrafo:</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>introduzione<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Primo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Secondo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
-<p>Nel CSS il simbolo <code>#</code> prima del nome indica un ID:</p>
-<pre><code class="language-css"><span class="token selector">#introduzione</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<p><strong>Risultato:</strong> solo il primo paragrafo è blu. Non assegnare lo stesso ID a più elementi della pagina.</p>
-</details><h3>Selezionare in base alla posizione nell'HTML</h3>
-<p>Qui <code>&lt;div class="scheda"&gt;</code> racchiude un paragrafo. <code>scheda</code> è il nome della classe scritto nell’HTML; nel CSS, <code>.scheda</code> seleziona quell’elemento. Il secondo paragrafo è dopo il div, quindi non è al suo interno:</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Testo dentro la scheda<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Testo fuori dalla scheda<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
+<p>Marta guarda la pagina e storce il naso. L’avviso «Lunedì il forno è chiuso» è marrone come tutto il resto e nessuno lo noterà. Con <code>p</code>, però, parli a tutti i paragrafi insieme.</p>
+<p>Riapri l’HTML e guarda bene quella riga. Ha un’etichetta che gli altri paragrafi non hanno:</p>
+<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>avviso<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Lunedì il forno è chiuso.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
+<p>Quell’etichetta è una <strong>classe</strong>. Nel CSS la chiami per nome mettendo un punto davanti, <code>.avviso</code>. Puoi dare la stessa classe a tutti gli elementi che vuoi.</p>
+<section class="css-lab" data-css-lab="selectors" aria-labelledby="css-lab-selectors-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-selectors-title">Tutti oppure uno solo</h3><p class="css-lab__task">Prima di premere, prova a indovinare quali frasi diventeranno verdi.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<h3>Solo i paragrafi dentro le schede</h3>
+<p>Ogni prodotto sta in un riquadro con la classe <code>scheda</code>. Se vuoi parlare solo alle descrizioni dei prodotti, scrivi prima il riquadro e poi quello che cerchi al suo interno:</p>
 <pre><code class="language-css"><span class="token selector">.scheda p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
+  <span class="token property">font-style</span><span class="token punctuation">:</span> <span class="token value">italic</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<p><strong>Risultato:</strong> il testo dentro la scheda è blu; quello fuori non cambia. Lo spazio in <code>.scheda p</code> significa: seleziona i paragrafi che si trovano dentro un elemento con classe <code>scheda</code>, anche se sono annidati più in profondità.</p>
-<details class="guide-deeper"><summary>Altri selettori: figli, classi combinate e gruppi</summary><h3>Figlio diretto o elemento più interno?</h3>
-<p>Qui entrambi i paragrafi sono dentro il div con classe <code>scheda</code>. Il primo è scritto direttamente al suo interno; il secondo è dentro un elemento <code>section</code>.</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Figlio diretto<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>section</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Dentro la section<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>section</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
-<pre><code class="language-css"><span class="token selector">.scheda > p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
+<p>Lo spazio si legge «dentro». Le descrizioni vanno in corsivo, mentre il benvenuto e l’avviso restano come sono.</p>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>In <code>stile.css</code>, sotto la regola dei paragrafi, dai all’avviso il suo colore:</p>
+<pre><code class="language-css"><span class="token selector">.avviso</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">darkgreen</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<p><strong>Risultato:</strong> solo «Figlio diretto» è blu. Il simbolo <code>&gt;</code> seleziona qui i paragrafi direttamente dentro la scheda. Se al suo posto usi uno spazio, <code>.scheda p</code>, diventano blu entrambi.</p>
-<h3>Altri due modi di combinare i selettori</h3>
-<p>Un elemento può avere più classi. Qui il primo paragrafo ha sia <code>avviso</code> sia <code>urgente</code>; il secondo ha solo <code>avviso</code>:</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>avviso urgente<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Primo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>avviso<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Secondo paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
-<pre><code class="language-css"><span class="token selector">.avviso.urgente</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<p><strong>Risultato:</strong> solo il primo paragrafo è blu. Senza spazio, <code>.avviso.urgente</code> cerca un elemento che abbia <strong>entrambe</strong> le classi. Lo spazio nell'attributo HTML separa i nomi delle classi; lo spazio nel selettore CSS ha invece il significato visto sopra: «dentro».</p>
-<p>Una virgola serve invece a elencare selezioni diverse. Con l'HTML e il CSS seguenti, sia il titolo sia il paragrafo diventano blu:</p>
-<pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">></span></span>Titolo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Paragrafo<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
-<pre><code class="language-css"><span class="token selector">h2, p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">blue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<p>La virgola applica la stessa dichiarazione a tutti gli <code>h2</code> e a tutti i <code>p</code>; non richiede che siano uno dentro l'altro.</p>
-</details><h3>Controlla una modifica proposta dall'AI</h3>
-<p>Prima di scegliere un selettore, controlla quali elementi vuoi modificare: <code>p</code> seleziona tutti i paragrafi; <code>.scheda p</code> seleziona solo i paragrafi dentro un elemento che ha <code>class="scheda"</code>. Se nell’HTML non c’è quella classe, la regola non trova elementi.</p>
-<div class="guide-project-step"><strong>Scegli quali paragrafi cambiare</strong><p>Nella prima prova <code>p</code> cambiava tutti i paragrafi. Se vuoi cambiare solo quelli dentro una scheda, usa il selettore discendente:</p><pre><code class="language-css"><span class="token selector">.scheda p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre></div><section class="css-lab" data-css-lab="selectors" aria-labelledby="css-lab-selectors-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-selectors-title">Colora tutti i paragrafi oppure uno solo</h3><p class="css-lab__task">Ci sono due messaggi. Il primo ha la classe <code>avviso</code>; il secondo non ce l’ha. Con <code>p</code> diventano azzurri entrambi. Con <code>.avviso</code> diventa azzurro solo il primo. Scegli un selettore e confronta il risultato con l’HTML.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+</div>
+<details class="guide-deeper"><summary>Altri modi di chiamare un elemento</summary>
+<ul class="guide-list"><li><code>h1, h2</code> — la virgola fa un elenco: tutti i titoli di primo e di secondo livello.</li><li><code>.scheda &gt; p</code> — solo i paragrafi scritti direttamente nella scheda, non quelli racchiusi in un altro elemento.</li><li><code>.scheda.avviso</code>, senza spazio — chi ha entrambe le classi.</li><li><code>#orari</code> — l’elemento con <code>id="orari"</code>. In una pagina ogni id si usa una volta sola.</li></ul>
+</details>
+</section>
 </section>
 
 <section id="chapter-05" class="guide-block guide-chapter">
-<h2>5. Capire quale regola prevale: cascata</h2>
-<section class="guide-subchapter"><p>Ora sai scegliere gli elementi da modificare. Se due regole assegnano colori diversi allo stesso elemento, il browser deve decidere quale applicare: questa scelta si chiama cascata.</p><p>La cascata decide quale valore usare per ogni proprietà. Per esempio, una regola può impostare il colore e un’altra la dimensione del testo.</p><p>Partiamo da dichiarazioni normali, senza <code>!important</code>, nello stesso foglio e senza <code>@layer</code>. In queste condizioni:</p><ol class="guide-list"><li>Prevale il selettore con specificità maggiore.</li><li>A parità di specificità, prevale la dichiarazione scritta dopo.</li></ol><pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>note<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Testo / Text<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre><pre><code class="language-css"><span class="token selector">.note</span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">orange</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector">p</span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre><p>Il testo è arancione. <code>.note</code> ha una classe e prevale su <code>p</code>, anche se <code>p</code> è scritto dopo.</p><details class="guide-deeper"><summary>Approfondimento: come si confronta la specificità</summary><h3>Come confrontare la specificità</h3><p>Conta tre gruppi e confrontali da sinistra: <strong>ID; classi, attributi e pseudo-classi; tipi e pseudo-elementi</strong>. <code>#intro</code> vale (1,0,0), <code>.note</code> (0,1,0), <code>p</code> (0,0,1), <code>.group p</code> (0,1,1). Decide il primo gruppo diverso. Spazi e <code>&gt;</code> non aggiungono specificità.</p><p>La cascata completa considera anche origine degli stili, importanza e livelli <code>@layer</code> prima della specificità. Gli stili inline normali prevalgono sulle regole normali dei fogli dell'autore. <code>!important</code> cambia la precedenza della dichiarazione, non la specificità del selettore. Non aggiungerlo senza aver individuato il conflitto.</p></details><section class="css-lab" data-css-lab="cascade" aria-labelledby="css-lab-cascade-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-cascade-title">Specificità e ordine sono due criteri diversi</h3><p class="css-lab__task">La classe <code>.note</code> prevale su <code>p</code>. Se entrambe le regole usano <code>.note</code>, prevale quella scritta dopo. I controlli mostrano i tre casi; la dichiarazione che perde è barrata.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<h2>4. Quando due regole litigano: la cascata</h2>
+<section class="guide-subchapter">
+<p>C’è qualcosa di strano. L’avviso è un paragrafo, quindi la regola <code>p</code> lo vuole marrone. Ha anche la classe <code>avviso</code>, che lo vuole verde. Il browser ha scelto il verde. Perché?</p>
+<p>Immagina di gridare in una stanza «ehi, voi!» e poi «Marta!». Il richiamo per nome è più preciso, e vince. Nel CSS una classe è più precisa di un tag.</p>
+<p>E se due regole sono precise allo stesso modo? Allora conta l’ordine e vince quella scritta per ultima. Questo modo di decidere si chiama <strong>cascata</strong>, e la precisione di un selettore si chiama <strong>specificità</strong>.</p>
+<section class="css-lab" data-css-lab="cascade" aria-labelledby="css-lab-cascade-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-cascade-title">Chi vince?</h3><p class="css-lab__task">Nel codice la regola che perde è barrata. La ritroverai uguale negli strumenti del browser.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<details class="guide-deeper"><summary>Come si calcola la precisione</summary>
+<p>Il browser conta quanti ID, quante classi e quanti tag ci sono nel selettore, in quest’ordine. <code>#orari</code> vale (1,0,0), <code>.avviso</code> vale (0,1,0), <code>.scheda p</code> vale (0,1,1) e <code>p</code> vale (0,0,1). Si confrontano da sinistra e decide il primo numero diverso.</p>
+<p>Attributi come <code>[type="email"]</code> e stati come <code>:hover</code> contano come classi. Uno stile scritto nell’attributo <code>style</code> passa davanti a tutte le regole normali del foglio.</p>
+<p>Prima ancora della specificità contano <code>!important</code> e i livelli creati con <code>@layer</code>. <code>!important</code> sembra una scorciatoia, ma la volta dopo te ne servirà un altro per superarlo. Cerca prima quale regola sta vincendo.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-inheritance" class="guide-block guide-chapter">
-<h2>6. Capire da dove arriva un valore: ereditarietà</h2>
-<section class="guide-subchapter"><p>La cascata confronta le regole che si applicano allo stesso elemento. Un valore può arrivare anche dall’elemento HTML che lo contiene: vediamo quando il colore passa dal genitore al paragrafo.</p><p>Se il paragrafo non ha una regola per il colore, può usare il colore del div che lo contiene. Questo passaggio di alcuni valori si chiama <strong>ereditarietà</strong>.</p><pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>parent<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Testo / Text<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre><pre><code class="language-css"><span class="token selector">.parent</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">orange</span><span class="token punctuation">;</span>
-  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">2px solid orange</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p>Il paragrafo eredita <code>color</code>: il testo è arancione. Non eredita <code>border</code>: il bordo compare solo attorno al genitore. Anche <code>font-family</code> e <code>line-height</code> si ereditano normalmente; <code>width</code>, <code>margin</code> e <code>padding</code> no.</p><p>Se scrivi <code>p { color: royalblue; }</code>, il paragrafo diventa blu. Un valore assegnato al figlio viene prima del valore ereditato, anche se il selettore del genitore è più specifico. Non c'è un confronto di specificità fra elementi diversi.</p><details class="guide-deeper"><summary>Approfondimento: inherit, initial e unset</summary><p><code>inherit</code> richiede il valore del genitore; <code>initial</code> usa il valore iniziale della proprietà; <code>unset</code> eredita le proprietà ereditabili e usa il valore iniziale per le altre. <code>initial</code> non significa «ripristina gli stili del browser».</p></details><section class="css-lab" data-css-lab="inheritance" aria-labelledby="css-lab-inheritance-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-inheritance-title">Il colore si eredita, il bordo no</h3><p class="css-lab__task">Il genitore ha testo arancione e un bordo. Senza una regola propria, il paragrafo prende il colore del genitore. Assegnando un colore al paragrafo cambia solo il suo testo; il bordo resta sul genitore.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<h2>5. Un colore che passa di mano: l’ereditarietà</h2>
+<section class="guide-subchapter">
+<p>I paragrafi sono marroni, ma il titolo e i nomi dei prodotti sono rimasti neri. Devi scrivere una regola per ogni tag? Per fortuna no.</p>
+<p>Alcuni valori passano da un elemento a quelli che contiene, un po’ come il cognome in famiglia. Si chiama <strong>ereditarietà</strong>. Se dai il colore al <code>body</code>, che contiene tutta la pagina, lo prenderanno anche titoli e paragrafi.</p>
+<p>Passano il colore e quasi tutto ciò che riguarda il testo. Bordi, margini e larghezze restano a chi li ha ricevuti. Sarebbe un bel pasticcio se ogni parola si disegnasse intorno la propria cornice!</p>
+<section class="css-lab" data-css-lab="inheritance" aria-labelledby="css-lab-inheritance-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-inheritance-title">Il colore passa, il bordo no</h3><p class="css-lab__task">Dai al paragrafo una regola tutta sua e guarda che cosa smette di ereditare.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<div class="guide-project-step"><strong>Aggiorna la pagina</strong>
+<p>Cancella la regola <code>p</code> e scrivi questa in cima al file. Un marrone più scuro si legge meglio:</p>
+<pre><code class="language-css"><span class="token selector">body</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#3b2a20</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Ora tutta la pagina è marrone scuro. L’avviso resta verde, perché ha un colore suo. I link sono ancora blu: il browser ha già una regola per loro.</p>
+</div>
+<details class="guide-deeper"><summary>Chiedere l’eredità: inherit, initial e unset</summary>
+<p><code>inherit</code> chiede il valore dell’elemento che contiene. Con <code>a { color: inherit; }</code>, per esempio, i link prendono il colore del testo intorno.</p>
+<p><code>initial</code> torna al valore di partenza previsto dal CSS, che non è per forza quello del browser. <code>unset</code> eredita se la proprietà lo permette, altrimenti torna al valore di partenza.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-flow" class="guide-block guide-chapter">
-<h2>7. Capire come gli elementi si dispongono: flusso</h2>
-<section class="guide-subchapter"><p>Finora abbiamo cambiato lo stile degli elementi, non il loro ordine. Senza Flexbox o Grid, il browser mostra titolo e paragrafo seguendo l’ordine in cui compaiono nell’HTML.</p><p>Il <strong>flusso normale</strong> è il modo in cui il browser dispone gli elementi prima di usare Flexbox, Grid o posizionamento. Negli esempi usiamo testo orizzontale da sinistra a destra.</p><ul class="guide-list"><li><code>display: block</code>: l'elemento inizia su una nuova riga e, con larghezza automatica, occupa lo spazio orizzontale disponibile. Paragrafi e <code>div</code> hanno normalmente questo comportamento.</li><li><code>display: inline</code>: l'elemento partecipa alla riga di testo. Su un normale <code>span</code>, <code>width</code> e <code>height</code> non impostano le dimensioni.</li><li><code>display: inline-block</code>: resta nella riga, ma accetta <code>width</code> e <code>height</code>.</li><li><code>display: none</code>: l'elemento e i suoi discendenti non generano scatole e non occupano spazio nel layout. Normalmente scompaiono anche dall'albero di accessibilità.</li></ul><pre><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>item<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>A<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>item<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>B<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span></code></pre><p>Con <code>.item { display: block; }</code>, A e B occupano due righe. Con <code>inline</code> partecipano alla stessa riga, se c'è spazio. Cambia il comportamento della scatola; l'ordine nell'HTML resta lo stesso.</p><p><code>visibility: hidden</code> nasconde l'elemento mantenendo lo spazio occupato. <code>opacity: 0</code> lo rende trasparente, ma può lasciarlo cliccabile e raggiungibile da tastiera: non è un sostituto di <code>display: none</code>.</p><section class="css-lab" data-css-lab="flow" aria-labelledby="css-lab-flow-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-flow-title">display cambia il comportamento della scatola</h3><p class="css-lab__task">Ogni elemento ha <code>width: 80px</code>. Con <code>inline</code> questa larghezza non si applica agli span. Con <code>block</code> si applica e ogni elemento inizia su una riga. Con <code>inline-block</code> si applica senza imporre una nuova riga.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<h2>6. Come si mettono in fila gli elementi: il flusso</h2>
+<section class="guide-subchapter">
+<p>I colori ci sono. Passiamo alle posizioni, partendo da una domanda: perché ogni paragrafo sta su una riga nuova, mentre le voci del menu stanno una accanto all’altra? Tu non l’hai chiesto.</p>
+<p>Il browser dispone gli elementi nell’ordine in cui li trova nell’HTML. È il <strong>flusso normale</strong>. Alcuni si comportano come paragrafi, e prendono una riga tutta per loro. Altri si comportano come parole, e scorrono nella riga insieme al resto.</p>
+<p>I primi sono <code>block</code>, i secondi <code>inline</code>. La proprietà <code>display</code> ti permette di cambiare idea.</p>
+<section class="css-lab" data-css-lab="flow" aria-labelledby="css-lab-flow-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-flow-title">Parola o paragrafo?</h3><p class="css-lab__task">Tutte e due le etichette chiedono di essere larghe 110px. Guarda quando vengono ascoltate.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<details class="guide-deeper"><summary>Tre modi di nascondere qualcosa</summary>
+<p><code>display: none</code> toglie l’elemento dalla pagina, e di norma anche dagli screen reader. <code>visibility: hidden</code> lo nasconde ma gli tiene il posto.</p>
+<p><code>opacity: 0</code> lo rende soltanto trasparente. Un pulsante invisibile si può ancora premere, magari per sbaglio, e si raggiunge con la tastiera.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-06" class="guide-block guide-chapter">
-<h2>8. Capire lo spazio occupato: Box Model</h2>
-<section class="guide-subchapter"><p>Il browser ha disposto titolo e paragrafo e ha assegnato spazio a entrambi. Il Box Model descrive da quali parti è composto lo spazio occupato da ciascun elemento.</p><p>Dal centro verso l’esterno, le quattro aree sono:</p><ol class="guide-list"><li><strong>Contenuto:</strong> testo, immagine o elementi figli.</li><li><strong>Padding:</strong> spazio tra contenuto e bordo. Riceve lo sfondo dell'elemento.</li><li><strong>Border:</strong> bordo attorno a contenuto e padding.</li><li><strong>Margin:</strong> spazio esterno al bordo. È trasparente.</li></ol><figure class="guide-figure"><picture><source media="(max-width: 600px)" srcset="/images/percorsi-apprendimento/css-fondamentali/box-model-mobile.svg" width="400" height="630"><img src="/images/percorsi-apprendimento/css-fondamentali/box-model.svg" alt="Content, padding, border, margin" loading="lazy" decoding="async" width="1200" height="520"></picture></figure><pre><code class="language-css"><span class="token selector">.box</span> <span class="token punctuation">{</span>
-  <span class="token property">width</span><span class="token punctuation">:</span> <span class="token value">120px</span><span class="token punctuation">;</span>
-  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">10px</span><span class="token punctuation">;</span>
-  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">2px solid</span><span class="token punctuation">;</span>
-  <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token value">16px</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p>Con il valore iniziale <code>box-sizing: content-box</code>, <code>width</code> misura il contenuto. La larghezza fino al bordo esterno è <strong>120 + 10 + 10 + 2 + 2 = 144px</strong>. I margini restano fuori: in questo esempio lo spazio orizzontale occupato, margini inclusi, è 176px.</p><p>Con <code>box-sizing: border-box</code>, i 120px includono contenuto, padding e bordo. Il contenuto si riduce a <strong>96px</strong>. Il margine continua a restare fuori.</p><h3>Proprietà abbreviate e margini verticali</h3><p><code>padding: 10px 20px</code> significa 10px sopra e sotto, 20px a destra e sinistra. Con quattro valori l'ordine è alto, destra, basso, sinistra.</p><details class="guide-deeper"><summary>Approfondimento: margini verticali</summary><p>Nel flusso a blocchi, margini verticali adiacenti possono collassare: due margini positivi di 16px e 24px possono produrre 24px, non 40px. I margini fra elementi flex o grid non collassano.</p></details><div class="guide-project-step"><strong>La stessa scheda: aggiungi spazio</strong><p>Questa regola aggiunge spazio interno e un bordo alla scheda. Il testo resta al suo interno:</p><pre><code class="language-css"><span class="token selector">.scheda</span> <span class="token punctuation">{</span>
-  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1.5rem</span><span class="token punctuation">;</span>
-  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">1px solid #52616b</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre></div><details class="guide-deeper"><summary>Approfondimento: stili predefiniti e reset</summary><p>Il browser applica alcuni stili anche senza il tuo CSS: per esempio, aggiunge margini al <code>body</code> e ai paragrafi. Questi valori possono variare tra browser e influire sulla disposizione degli elementi.</p><p>Per partire da una base più uniforme, molti progetti usano un <strong>reset CSS</strong>: un insieme di regole che modifica o rimuove alcuni stili predefiniti. Questo codice è solo un esempio per mostrare come può essere fatto un reset. Non è uno standard universale da copiare: ogni progetto ha una struttura e contenuti propri, quindi il reset va deciso in base alle sue esigenze.</p><pre><code class="language-css"><span class="token selector">*, *::before, *::after</span> <span class="token punctuation">{</span>
+<h2>7. Dai aria ai prodotti: il box model</h2>
+<section class="guide-subchapter">
+<p>Pane, focaccia, crostata e biscotti sono ancora ammassati. Per dare a ciascuno il suo riquadro devi sapere com’è fatta la scatola che il browser disegna intorno a ogni elemento.</p>
+<p>Pensa a una torta nella sua confezione. La torta è il <strong>contenuto</strong>. Lo spazio che le evita di toccare il cartone è il <strong>padding</strong>. Il cartone è il <strong>bordo</strong>. La distanza dalla confezione vicina è il <strong>margine</strong>.</p>
+<figure class="guide-figure"><picture><source media="(max-width: 600px)" srcset="/images/percorsi-apprendimento/css-fondamentali/box-model-mobile.svg" width="400" height="630"><img src="/images/percorsi-apprendimento/css-fondamentali/box-model.svg" alt="Quattro aree una dentro l’altra: content al centro, poi padding, border e margin." loading="lazy" decoding="async" width="1200" height="520"></picture></figure>
+<p>Adesso la parte che confonde tutti almeno una volta. Scrivi <code>width: 200px</code> e la scheda risulta larga 244. Il browser ha dato i 200px al solo contenuto, poi ha aggiunto 20px di padding e 2px di bordo per lato.</p>
+<p>Con <code>box-sizing: border-box</code> la larghezza che scrivi è quella che ottieni, bordo compreso. Il margine resta fuori in entrambi i casi.</p>
+<section class="css-lab" data-css-lab="box" aria-labelledby="css-lab-box-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-box-title">Dove finiscono quei 44 pixel?</h3><p class="css-lab__task">La fascia chiara è il contenuto. Confronta le due misure sotto l’anteprima.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Metti la prima regola in cima al file: l’asterisco vuol dire «ogni elemento». La seconda va in fondo.</p>
+<pre><code class="language-css"><span class="token selector">*</span> <span class="token punctuation">{</span>
   <span class="token property">box-sizing</span><span class="token punctuation">:</span> <span class="token value">border-box</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
-
-<span class="token selector">body, h1, h2, h3, h4, p, ul, ol, figure</span> <span class="token punctuation">{</span>
-  <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token value">0</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-
-<span class="token selector">img</span> <span class="token punctuation">{</span>
-  <span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token value">100%</span><span class="token punctuation">;</span>
-  <span class="token property">height</span><span class="token punctuation">:</span> <span class="token value">auto</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-
-<span class="token selector">button, input, select, textarea</span> <span class="token punctuation">{</span>
-  <span class="token property">font</span><span class="token punctuation">:</span> <span class="token value">inherit</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p>La prima regola usa <code>border-box</code> per rendere più prevedibile il calcolo delle dimensioni. La seconda rimuove i margini predefiniti degli elementi elencati, così puoi definire tu gli spazi. Le immagini non superano la larghezza disponibile e i controlli dei moduli usano il font ereditato.</p></details><section class="css-lab" data-css-lab="box" aria-labelledby="css-lab-box-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-box-title">Come cambia la larghezza con box-sizing</h3><p class="css-lab__task">L’elemento ha <code>width: 120px</code>, <code>padding</code> di 10px e bordo di 2px. Con <code>content-box</code>, contenuto, spazio interno e bordo misurano in tutto 144px. Con <code>border-box</code>, la larghezza totale resta 120px. Le misure sotto l’esempio sono calcolate dal browser.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<span class="token selector">.scheda</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">1px solid tan</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Ricarica. Quattro prodotti, quattro riquadri. Che cos’è quel <code>rem</code>? Lo vediamo fra un attimo.</p>
+</div>
+<details class="guide-deeper"><summary>Scorciatoie, margini che si fondono e reset</summary>
+<p><code>padding: 10px 20px</code> vuol dire 10px sopra e sotto, 20px ai lati. Con quattro valori giri in senso orario partendo dall’alto: sopra, destra, sotto, sinistra. Per <code>margin</code> funziona allo stesso modo.</p>
+<p>I margini verticali fanno una cosa curiosa. Se un paragrafo chiede 16px sotto e il successivo 24px sopra, di solito non ne ottieni 40: i due margini si fondono e resta il più grande, 24px. Dentro Flexbox e Grid non succede.</p>
+<p>Il browser mette da solo un po’ di margine a titoli, paragrafi e <code>body</code>. Alcuni progetti cominciano azzerandolo con un gruppo di regole chiamato <strong>reset</strong>. Per questa pagina non serve.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-units" class="guide-block guide-chapter">
-<h2>9. Adattare misure e contenuti: unità e overflow</h2>
-<section class="guide-subchapter"><p>Ora che conosci contenuto, spazio interno e margini, vediamo come misurarli. Alcune misure dipendono dall’elemento che contiene il testo o dalla larghezza della finestra.</p><p>Una misura percentuale dipende da un riferimento. Negli esempi qui sotto, <code>width: 50%</code> significa che l’elemento è largo la metà dell’elemento che lo contiene, non la metà dello schermo.</p><ul class="guide-list"><li><code>px</code>: Pixel CSS, non necessariamente un pixel fisico dello schermo.</li><li><code>%</code>: Il riferimento dipende dalla proprietà: per width, normalmente la larghezza del contenitore.</li><li><code>rem</code>: La dimensione del font dell’elemento radice html.</li><li><code>em</code>: Per font-size: il font del genitore. Per padding e molte altre misure: il font dell’elemento stesso.</li><li><code>vw / vh</code>: 1vw è l’1% della larghezza del viewport; 1vh l’1% della sua altezza. Su mobile dvh segue l’altezza dinamica visibile.</li></ul><p>Se <code>html</code> ha un font di 16px, <code>2rem</code> sono 32px. Se il genitore ha un font di 20px, <code>font-size: 1.5em</code> sul figlio dà 30px; sullo stesso figlio, <code>padding: 1em</code> dà 30px.</p><h3>Dimensioni automatiche e limiti</h3><pre><code class="language-css"><span class="token selector">.box</span> <span class="token punctuation">{</span>
-  <span class="token property">width</span><span class="token punctuation">:</span> <span class="token value">100%</span><span class="token punctuation">;</span>
-  <span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token value">600px</span><span class="token punctuation">;</span>
-  <span class="token property">min-height</span><span class="token punctuation">:</span> <span class="token value">100px</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p>L’elemento è largo quanto quello che lo contiene, ma non supera 600px. È alto almeno 100px e può diventare più alto se serve al testo. <code>height: 100px</code> fissa invece l’altezza a 100px e il testo potrebbe non entrarci.</p><p>Su un blocco nel flusso normale, <code>width: auto</code> adatta la larghezza allo spazio disponibile tenendo conto anche di padding, bordo e margini. <code>width: 100%</code> assegna una percentuale: con <code>content-box</code> padding e bordo si aggiungono.</p><h3>Contenuto che supera lo spazio: overflow</h3><p><code>overflow: visible</code> lascia il contenuto visibile fuori dalla scatola; <code>hidden</code> lo ritaglia; <code>auto</code> permette lo scorrimento quando necessario. Per testo lungo senza spazi puoi usare <code>overflow-wrap: anywhere</code>. Non nascondere il debordo prima di averne capito la causa.</p><p><code>calc(100% - 2rem)</code> combina misure diverse. <code>clamp(1rem, 2vw, 1.5rem)</code> sceglie il valore centrale mantenendolo tra il minimo e il massimo indicati.</p><section class="css-lab" data-css-lab="units" aria-labelledby="css-lab-units-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-units-title">50% dipende dalla larghezza del contenitore</h3><p class="css-lab__task">Il figlio ha <code>width: 50%</code>. Con un contenitore di 160px misura 80px; con uno di 240px misura 120px. Cambia la larghezza del genitore: la regola del figlio resta identica.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<h2>8. Misure che si adattano: rem, % e max-width</h2>
+<section class="guide-subchapter">
+<p>Marta apre la pagina sul monitor grande del cugino. Le righe attraversano tutto lo schermo e per leggerle bisogna girare la testa. Una larghezza fissa di 900px risolverebbe lì, ma poi uscirebbe dal telefono.</p>
+<p>Serve una misura che dica «prendi lo spazio che c’è, ma fermati a un certo punto». È il mestiere di <code>max-width</code>.</p>
+<p>Per scrivere le misure userai soprattutto queste unità:</p>
+<ul class="guide-list"><li><code>px</code> è una misura fissa. Va bene per un bordo sottile.</li><li><code>rem</code> segue la dimensione del testo della pagina, di solito 16px. Se una persona imposta caratteri più grandi nel browser, crescono anche gli spazi.</li><li><code>%</code> è una parte di qualcos’altro. Per la larghezza, quel qualcosa è il contenitore, non lo schermo.</li></ul>
+<section class="css-lab" data-css-lab="units" aria-labelledby="css-lab-units-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-units-title">Metà di che cosa?</h3><p class="css-lab__task">La scheda chiede sempre il 50%. Allarga il suo contenitore e guarda che cosa succede.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Aggiungi in fondo:</p>
+<pre><code class="language-css"><span class="token selector">header, main</span> <span class="token punctuation">{</span>
+  <span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token value">45rem</span><span class="token punctuation">;</span>
+  <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token value">0 auto</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>La pagina si ferma a 45rem, circa 720px. <code>margin: 0 auto</code> divide in parti uguali lo spazio che avanza ai lati e la mette al centro.</p>
+</div>
+<details class="guide-deeper"><summary>Altre unità, calcoli e testi che escono dal riquadro</summary>
+<p><code>em</code> somiglia a <code>rem</code>, ma guarda più vicino. Per il padding segue il testo dell’elemento stesso; per <code>font-size</code> segue quello del genitore. <code>vw</code> e <code>vh</code> sono un centesimo della larghezza e dell’altezza della finestra.</p>
+<p><code>calc(100% - 2rem)</code> fa i conti tra unità diverse. <code>clamp(1rem, 2vw, 1.5rem)</code> usa il valore di mezzo senza mai uscire dagli altri due.</p>
+<p>Attenzione alle altezze fisse. Se una scheda ha <code>height: 100px</code> e il testo si allunga, il testo esce dal riquadro. Con <code>min-height</code> la scheda può crescere. <code>overflow: hidden</code> taglierebbe quello che avanza, e chi legge non saprebbe che manca qualcosa.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-07" class="guide-block guide-chapter">
-<h2>10. Rendere leggibili testo e colori</h2>
-<section class="guide-subchapter"><p>Le dimensioni aiutano a far stare i contenuti nella pagina. Ora controlliamo che testo, interlinea e colori restino leggibili anche quando la pagina viene ingrandita.</p><p><code>color</code> imposta il colore del testo. <code>background-color</code> imposta lo sfondo della scatola. Sono proprietà indipendenti.</p><pre><code class="language-css"><span class="token selector">body</span> <span class="token punctuation">{</span>
-  <span class="token property">font-family</span><span class="token punctuation">:</span> <span class="token value">Arial, sans-serif</span><span class="token punctuation">;</span>
-  <span class="token property">font-size</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+<h2>9. Un testo che si legge volentieri</h2>
+<section class="guide-subchapter">
+<p>Marta ha un’idea: «E se scrivessimo tutto in beige? È così elegante». Prova ad accontentarla e poi leggi la pagina al sole, sul telefono.</p>
+<p>Per leggere senza fatica servono due cose: abbastanza differenza tra testo e sfondo, e un po’ d’aria tra una riga e l’altra. La prima si chiama <strong>contrasto</strong> e si può misurare. Per un testo normale punta almeno a 4,5 : 1.</p>
+<section class="css-lab" data-css-lab="text" aria-labelledby="css-lab-text-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-text-title">Salva la storia del forno</h3><p class="css-lab__task">Così com’è si legge a fatica. Trova la combinazione che la rende comoda.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<p><code>line-height: 1.6</code> non ha unità di misura e non è un errore. Vuol dire «1,6 volte la dimensione del testo», quindi si adatta da solo a titoli e paragrafi.</p>
+<div class="guide-project-step"><strong>Aggiorna la pagina</strong>
+<p>Completa la regola <code>body</code> che hai già:</p>
+<pre><code class="language-css"><span class="token selector">body</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#3b2a20</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#fff8ec</span><span class="token punctuation">;</span>
+  <span class="token property">font-family</span><span class="token punctuation">:</span> <span class="token value">Georgia, serif</span><span class="token punctuation">;</span>
   <span class="token property">line-height</span><span class="token punctuation">:</span> <span class="token value">1.5</span><span class="token punctuation">;</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#222222</span><span class="token punctuation">;</span>
-  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#ffffff</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token selector">p</span> <span class="token punctuation">{</span>
-  <span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token value">65ch</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p><code>font-family</code> è una lista: il browser usa il primo font disponibile; <code>sans-serif</code> è una famiglia generica di riserva. <code>font-size</code> regola la dimensione; <code>font-weight</code> il peso, per esempio 400 normale e 700 grassetto.</p><p><code>line-height: 1.5</code>, senza unità, indica un fattore: con testo di 16px l'altezza di riga è 24px. Ereditando il fattore, ogni figlio lo moltiplica per il proprio font. <code>65ch</code> è una larghezza basata sulla misura del carattere «0» nel font usato, non un conteggio esatto di caratteri.</p><p>Puoi scrivere un colore con un nome (<code>red</code>), in esadecimale (<code>#ff0000</code>), con <code>rgb(255 0 0)</code> o <code>hsl(0 100% 50%)</code>. <code>rgb(255 0 0 / 50%)</code> aggiunge trasparenza al solo colore. <code>opacity: 0.5</code> rende invece semitrasparente l'intero elemento, figli compresi.</p></section>
+<span class="token punctuation">}</span></code></pre>
+<p>Lo sfondo ora è color crema. <code>font-family</code> è un elenco di preferenze: se Georgia non c’è, il browser usa un altro carattere con le grazie, <code>serif</code>.</p>
+</div>
+<details class="guide-deeper"><summary>Tanti modi di scrivere un colore</summary>
+<p>Un colore si può scrivere per nome (<code>sienna</code>), con un codice esadecimale (<code>#a0522d</code>), con <code>rgb(160 82 45)</code> o con <code>hsl(19 56% 40%)</code>. L’ultimo è comodo per schiarire o scurire: basta toccare la terza cifra.</p>
+<p><code>rgb(160 82 45 / 50%)</code> rende trasparente solo quel colore. <code>opacity: 0.5</code> sbiadisce l’intero elemento, testo compreso.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-states" class="guide-block guide-chapter">
-<h2>11. Verificare gli stati dei controlli</h2>
-<section class="guide-subchapter"><p>Fin qui le regole cambiavano l’aspetto senza considerare le azioni di chi usa la pagina. Con i selettori di stato puoi mostrare, per esempio, quando un link è sotto il puntatore o raggiunto con la tastiera.</p><p>Un selettore può dipendere dagli attributi o dallo stato di un elemento:</p><ul class="guide-list"><li><code>[type="email"]</code> seleziona gli elementi con quell'attributo e valore.</li><li><code>:hover</code> seleziona l'elemento su cui si trova il puntatore.</li><li><code>:focus-visible</code> seleziona un elemento con focus quando il browser ritiene necessario mostrarne l'indicatore, normalmente durante la navigazione da tastiera.</li><li><code>:first-child</code> seleziona un elemento che è il primo figlio del suo genitore.</li></ul><pre><code class="language-css"><span class="token selector">a:hover</span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">orange</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector">a:focus-visible</span> <span class="token punctuation">{</span> <span class="token property">outline</span><span class="token punctuation">:</span> <span class="token value">3px solid royalblue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector">input[type="email"]</span> <span class="token punctuation">{</span> <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">1px solid</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector">li:first-child</span> <span class="token punctuation">{</span> <span class="token property">font-weight</span><span class="token punctuation">:</span> <span class="token value">bold</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector">.note::before</span> <span class="token punctuation">{</span> <span class="token property">content</span><span class="token punctuation">:</span> <span class="token string">"→ "</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre><p>Le <strong>pseudo-classi</strong> hanno un solo <code>:</code> e selezionano uno stato o una condizione. Gli <strong>pseudo-elementi</strong>, come <code>::before</code> e <code>::after</code>, hanno due <code>:</code> e permettono di stilizzare una parte generata dell'elemento. In questo esempio <code>content</code> aggiunge una freccia prima del testo. Tieni il contenuto essenziale nell'HTML.</p><p>Il focus indica quale controllo riceve i comandi della tastiera. Non eliminare l'indicatore senza fornirne uno visibile.</p><section class="css-lab" data-css-lab="states" aria-labelledby="css-lab-states-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-states-title">Il selettore :focus corrisponde al controllo attivo</h3><p class="css-lab__task">Fai clic sul campo oppure raggiungilo con Tab: compare il bordo azzurro definito da <code>input:focus</code>. Quando il focus esce dal campo, il bordo torna al valore di base. Qui usiamo <code>:focus</code>, che si applica sempre mentre il campo ha focus.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<h2>10. Quando qualcuno tocca la pagina: gli stati</h2>
+<section class="guide-subchapter">
+<p>Finora la pagina è rimasta ferma. Chi passa il mouse sul menu, però, si aspetta un segnale: «sì, questo si può premere».</p>
+<p>Per rispondere aggiungi al selettore i due punti e il nome di uno <strong>stato</strong>. <code>a:hover</code> è un link con il puntatore sopra. <code>:focus-visible</code> è l’elemento che sta ricevendo i comandi, quando il browser ritiene utile mostrarlo. Succede soprattutto a chi si sposta con il tasto Tab.</p>
+<p>Quel contorno può sembrarti brutto, e viene voglia di toglierlo. Per chi non usa il mouse è l’unico modo di sapere dove si trova. Cambiagli colore, ma lasciaglielo.</p>
+<section class="css-lab" data-css-lab="states" aria-labelledby="css-lab-states-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-states-title">Tocca, passa sopra, premi Tab</h3><p class="css-lab__task">Stavolta non ci sono pulsanti da scegliere: usa direttamente l’anteprima.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Aggiungi le regole per i link:</p>
+<pre><code class="language-css"><span class="token selector">a</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#8a3d12</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">a:hover</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">darkgreen</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">:focus-visible</span> <span class="token punctuation">{</span>
+  <span class="token property">outline</span><span class="token punctuation">:</span> <span class="token value">3px solid darkgreen</span><span class="token punctuation">;</span>
+  <span class="token property">outline-offset</span><span class="token punctuation">:</span> <span class="token value">2px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<details class="guide-deeper"><summary>Altri selettori con i due punti e le parentesi</summary>
+<p>Con la stessa forma puoi scegliere anche in base alla posizione: <code>.scheda:first-child</code> è la prima scheda del gruppo. Tra parentesi quadre invece cerchi un attributo: <code>input[type="email"]</code> trova i campi per l’email.</p>
+<p>Con quattro puntini, cioè due volte i due punti, parli a una parte dell’elemento. <code>.avviso::before { content: "→ "; }</code> aggiunge una freccia prima dell’avviso. Usalo per le decorazioni: le informazioni importanti stanno nell’HTML.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-08" class="guide-block guide-chapter">
-<h2>12. Disporre elementi in una direzione: Flexbox</h2>
-<section class="guide-subchapter"><p>Quando la pagina contiene più elementi di servizio, puoi disporli in una riga o in una colonna. Flexbox serve proprio a controllare questa disposizione.</p><p>Nel CSS, <code>.container</code> seleziona l’elemento con <code>class="container"</code>. In questo esempio quell’elemento contiene A, B e C: applicando <code>display: flex</code> lì, A, B e C vengono disposti da Flexbox.</p><pre><code class="language-css"><span class="token selector">.container</span> <span class="token punctuation">{</span>
+<h2>11. Il menu su una riga: Flexbox</h2>
+<section class="guide-subchapter">
+<p>Le voci del menu sono appiccicate, come tre parole in una frase. Marta le vorrebbe ben distanziate, e magari distribuite su tutta la larghezza.</p>
+<p>Per mettere in fila degli elementi c’è <strong>Flexbox</strong>. L’ordine non lo dai alle singole voci ma a chi le contiene, cioè a <code>.menu</code>. Con <code>display: flex</code> tutto quello che ha dentro si allinea.</p>
+<p>La fila ha una direzione, che si chiama <strong>asse principale</strong>. <code>justify-content</code> decide che cosa fare dello spazio che avanza in quella direzione. <code>align-items</code> si occupa dell’altra: se la fila è orizzontale, allinea in altezza.</p>
+<section class="css-lab" data-css-lab="flex" aria-labelledby="css-lab-flex-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-flex-title">Sistema il menu</h3><p class="css-lab__task">Prova i tre allineamenti in riga. Poi passa alla colonna e chiediti perché <code>justify-content</code> sembra non fare più niente.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Aggiungi in fondo:</p>
+<pre><code class="language-css"><span class="token selector">.menu</span> <span class="token punctuation">{</span>
   <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">flex</span><span class="token punctuation">;</span>
-  <span class="token property">flex-direction</span><span class="token punctuation">:</span> <span class="token value">row</span><span class="token punctuation">;</span>
-  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
-  <span class="token property">justify-content</span><span class="token punctuation">:</span> <span class="token value">flex-start</span><span class="token punctuation">;</span>
-  <span class="token property">align-items</span><span class="token punctuation">:</span> <span class="token value">center</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p>Flexbox dispone i figli lungo un <strong>asse principale</strong>. <code>flex-direction</code> sceglie la direzione. Nei nostri esempi, con scrittura orizzontale, <code>row</code> è una riga e <code>column</code> è una colonna. L'altro asse si chiama <strong>trasversale</strong>.</p><ul class="guide-list"><li><code>justify-content</code> allinea e distribuisce lo spazio libero lungo l'asse principale.</li><li><code>align-items</code> allinea i figli lungo l'asse trasversale.</li><li><code>gap</code> imposta la distanza fra i figli, senza aggiungere spazio ai bordi del contenitore.</li><li><code>flex-wrap: wrap</code> permette di creare più righe quando lo spazio non basta. Il valore iniziale è <code>nowrap</code>.</li></ul><h3>Come i figli dividono lo spazio</h3><p>Sui figli, <code>flex-grow</code> controlla la crescita nello spazio libero; <code>flex-shrink</code> la riduzione quando manca spazio; <code>flex-basis</code> la dimensione di partenza sull'asse principale. <code>flex: 1 1 0</code> li imposta insieme: crescita 1, riduzione 1, base 0.</p><p>La dimensione minima automatica può impedire a un figlio di restringersi sotto la misura del contenuto. Quando il contenuto deve poter rientrare, controlla anche <code>min-width: 0</code> e la gestione del testo. Flexbox può andare a capo, ma ogni riga distribuisce il proprio spazio: non crea colonne condivise fra righe diverse.</p><section class="css-lab" data-css-lab="flex" aria-labelledby="css-lab-flex-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-flex-title">row e column cambiano l’asse principale</h3><p class="css-lab__task">Il contenitore ha tre figli diretti: A, B e C. Con <code>row</code> sono in riga; con <code>column</code> sono in colonna. Il gap resta 12px. Cambia solo <code>flex-direction</code>.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+  <span class="token property">flex-wrap</span><span class="token punctuation">:</span> <span class="token value">wrap</span><span class="token punctuation">;</span>
+  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p><code>gap</code> è la distanza fra una voce e l’altra. <code>flex-wrap: wrap</code> permette alla fila di andare a capo quando lo spazio non basta.</p>
+</div>
+<details class="guide-deeper"><summary>Voci che crescono e si stringono</summary>
+<p>Le voci possono anche allargarsi. Con <code>flex-grow: 1</code> ognuna prende una parte dello spazio che avanza. <code>flex-shrink</code> dice quanto può stringersi quando lo spazio manca e <code>flex-basis</code> da che misura parte. <code>flex: 1 1 0</code> le scrive tutte e tre insieme.</p>
+<p>A volte un elemento si rifiuta di stringersi perché contiene una parola lunghissima. Prova con <code>min-width: 0</code> sull’elemento e <code>overflow-wrap: anywhere</code> sul testo.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-09" class="guide-block guide-chapter">
-<h2>13. Disporre elementi in righe e colonne con Grid</h2>
-<section class="guide-subchapter"><p>Flexbox dispone gli elementi lungo una direzione. Se vuoi controllare insieme righe e colonne, Grid permette di definire entrambe.</p><p>Applica <code>display: grid</code> all’elemento che contiene quelli da disporre. Le sue regole definiscono colonne e righe; il browser inserisce gli elementi nelle celle seguendo l’ordine dell’HTML.</p><pre><code class="language-css"><span class="token selector">.container</span> <span class="token punctuation">{</span>
+<h2>12. I prodotti in vetrina: Grid</h2>
+<section class="guide-subchapter">
+<p>Quattro schede una sotto l’altra fanno una pagina lunga. In vetrina Marta metterebbe due prodotti sopra e due sotto. Qui ti servono righe e colonne insieme, e per questo c’è <strong>Grid</strong>.</p>
+<p>Anche stavolta parli al contenitore, <code>.schede</code>. Gli dici quante colonne vuoi, e il browser le riempie nell’ordine dell’HTML.</p>
+<p>L’unità <code>fr</code> vuol dire «una parte dello spazio disponibile». <code>1fr 1fr</code> fa due colonne uguali, <code>2fr 1fr</code> dà alla prima il doppio della seconda.</p>
+<section class="css-lab" data-css-lab="grid" aria-labelledby="css-lab-grid-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-grid-title">Riempi la vetrina</h3><p class="css-lab__task">Cambia le colonne e segui la crostata: in che riga finisce?</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<h3 id="chapter-10">Flexbox o Grid?</h3>
+<p>Per una fila, come il menu, usa Flexbox. Per righe e colonne allineate fra loro, come i prodotti, usa Grid. Possono anche convivere: niente ti vieta di mettere una fila Flexbox dentro una scheda della griglia.</p>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Per ora aggiungi la griglia senza indicare le colonne. Resteranno una sotto l’altra, ma con una distanza regolare:</p>
+<pre><code class="language-css"><span class="token selector">.schede</span> <span class="token punctuation">{</span>
   <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">grid</span><span class="token punctuation">;</span>
-  <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token value">1fr 1fr</span><span class="token punctuation">;</span>
-  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p><code>1fr 1fr</code> definisce due colonne con la stessa quota dello spazio disponibile. <code>fr</code> rappresenta una frazione dello spazio rimasto dopo le misure fisse e i gap, rispettando i vincoli delle tracce. <code>1fr 2fr</code> assegna alla seconda colonna il doppio della quota della prima.</p><p><code>repeat(3, 1fr)</code> ripete tre volte <code>1fr</code>. <code>minmax(0, 1fr)</code> imposta una colonna con minimo zero e massimo una frazione: evita che il minimo automatico della traccia la allarghi per contenuti lunghi. Il contenuto può comunque richiedere regole per andare a capo.</p><p>Sul figlio, <code>grid-column: span 2</code> richiede due colonne. <code>grid-row: span 2</code> richiede due righe. Il contenitore crea le tracce; il figlio indica quali occupare.</p><h3 id="chapter-10">Quando scegliere Grid o Flexbox</h3><p>Usa Flexbox quando vuoi distribuire elementi lungo una riga o una colonna. Usa Grid quando vuoi definire colonne e righe condivise. Puoi avere un contenitore grid e, dentro una sua cella, un contenitore flex.</p><div class="guide-project-step"><strong>Da un riquadro a tre</strong><p>Quando un elemento con classe <code>.schede</code> contiene tre elementi con classe <code>.scheda</code>, Grid li dispone inizialmente in una colonna. La regola Grid va sull’elemento <code>.schede</code>; gli elementi <code>.scheda</code> restano al suo interno:</p><pre><code class="language-css"><span class="token selector">.schede</span> <span class="token punctuation">{</span>
-  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">grid</span><span class="token punctuation">;</span>
-  <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token value">1fr</span><span class="token punctuation">;</span>
   <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre></div><section class="css-lab" data-css-lab="grid" aria-labelledby="css-lab-grid-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-grid-title">Il contenitore definisce il numero di colonne</h3><p class="css-lab__task">Ci sono quattro figli: A, B, C e D. Con due colonne formano due righe; con una colonna formano quattro righe. Ogni colonna riceve una quota uguale dello spazio disponibile.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<span class="token punctuation">}</span></code></pre>
+<p>Le due colonne arrivano nel prossimo capitolo, quando sapremo se c’è posto.</p>
+</div>
+<details class="guide-deeper"><summary>Colonne ripetute e schede più grandi</summary>
+<p><code>repeat(3, 1fr)</code> evita di scrivere tre volte <code>1fr</code>. Se una parola lunga allarga una colonna più delle altre, <code>minmax(0, 1fr)</code> le permette di stringersi.</p>
+<p>Una scheda può anche occupare più posto. Con <code>grid-column: span 2</code> il pane di casa prenderebbe due colonne, con <code>grid-row: span 2</code> due righe.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-12" class="guide-block guide-chapter">
-<h2>14. Adattare la pagina allo spazio: media query</h2>
-<section class="guide-subchapter"><p>Con Grid hai definito le colonne. Una media query permette di cambiarne il numero quando la finestra del browser diventa più stretta o più larga.</p><p>Una <strong>media query</strong> applica alcune regole solo quando è vera una condizione. In questo esempio la condizione riguarda la larghezza dell’area in cui il browser mostra la pagina, detta <em>viewport</em>.</p><pre><code class="language-css"><span class="token selector">.container</span> <span class="token punctuation">{</span>
-  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">grid</span><span class="token punctuation">;</span>
-  <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token value">1fr</span><span class="token punctuation">;</span>
-  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 640px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
-  <span class="token selector">.container</span> <span class="token punctuation">{</span>
+<h2>13. Dal telefono al computer: le media query</h2>
+<section class="guide-subchapter">
+<p>Due colonne stanno bene sul computer. Su un telefono le schede diventerebbero così strette da spezzare quasi ogni frase. Quale scegli?</p>
+<p>Tutte e due. Con una <strong>media query</strong> metti una condizione davanti alle regole: «se la finestra è larga almeno 640px, allora fai due colonne».</p>
+<section class="css-lab" data-css-lab="responsive" aria-labelledby="css-lab-responsive-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-responsive-title">Il pixel che cambia tutto</h3><p class="css-lab__task">Passa da 639 a 640 e guarda quali righe del codice si accendono.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<p>La versione stretta è quella di base e quella larga si aggiunge dopo. Questo modo di lavorare si chiama <strong>mobile first</strong>. Il numero 640 non ha niente di magico: stringi la finestra finché la pagina comincia a stare scomoda e usa quella larghezza.</p>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Aggiungi in fondo al file, dopo la regola di <code>.schede</code>:</p>
+<pre><code class="language-css"><span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 640px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+  <span class="token selector">.schede</span> <span class="token punctuation">{</span>
     <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token value">1fr 1fr</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
-<span class="token punctuation">}</span></code></pre><p>Sotto 640px la griglia ha una colonna. Da 640px inclusi ne ha due: <code>min-width</code> include la soglia. La regola nella media query non cancella le altre proprietà: <code>display</code> e <code>gap</code> continuano ad applicarsi.</p><p><strong>Mobile first</strong> significa scrivere la base per le larghezze piccole e aggiungere modifiche per quelle maggiori. La soglia si chiama <em>breakpoint</em>: sceglila quando il contenuto richiede un cambiamento. 640px è la soglia di questo esempio, non una regola universale.</p><p>Il tag <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> nell'HTML permette ai browser mobili di usare la larghezza del dispositivo come viewport di layout. Le misure fluide e i limiti <code>max-width</code> servono anche fra un breakpoint e l'altro.</p><div class="guide-project-step"><strong>Le stesse schede su uno schermo ampio</strong><p>Con la stessa impostazione “prima una colonna”, il progetto finale passa a tre colonne da 800px. Qui la soglia è più alta dell’esempio a due colonne perché tre schede richiedono più spazio:</p><pre><code class="language-css"><span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 800px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
-  <span class="token selector">.schede</span> <span class="token punctuation">{</span> <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token function">repeat</span><span class="token punctuation">(</span>3<span class="token punctuation">,</span> <span class="token function">minmax</span><span class="token punctuation">(</span>0<span class="token punctuation">,</span> 1fr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span></code></pre></div><section class="css-lab" data-css-lab="responsive" aria-labelledby="css-lab-responsive-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-responsive-title">La condizione cambia a 640px inclusi</h3><p class="css-lab__task">A 639px vedi una colonna. A 640px vedi due colonne. I pulsanti impostano la larghezza reale della finestra dell’esempio; la regola CSS resta uguale.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<span class="token punctuation">}</span></code></pre>
+<p>Allarga e stringi la finestra del browser. Le schede passano da una a due colonne sotto i tuoi occhi.</p>
+</div>
+<details class="guide-deeper"><summary>La riga dell’HTML che fa funzionare tutto sul telefono</summary>
+<p>Nella <code>&lt;head&gt;</code> della pagina c’è <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Senza quella riga molti telefoni fingono di essere larghi circa 980px, poi rimpiccioliscono tutto, e la tua media query non si comporta come ti aspetti.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-debug" class="guide-block guide-chapter">
-<h2>15. Capire perché una regola non funziona</h2>
-<section class="guide-subchapter"><p>Ora la pagina usa selettori, misure e layout. Se una modifica non produce l’effetto atteso, gli strumenti del browser aiutano a trovare la regola responsabile.</p><p>Apri gli strumenti di sviluppo del browser con <strong>Ispeziona</strong> sull'elemento. Le schede <strong>Styles/Stili</strong> mostrano le dichiarazioni; <strong>Computed/Calcolati</strong> mostra i valori risultanti. Procedi in questo ordine:</p><ol class="guide-list"><li><strong>Il file è caricato?</strong> Nella scheda Network/Rete controlla che il CSS risponda senza errori e che il percorso sia corretto.</li><li><strong>Il selettore corrisponde?</strong> Controlla tag, classi e annidamento dell'elemento selezionato.</li><li><strong>La dichiarazione è valida e prevale?</strong> Un avviso può indicare un valore non valido. Una dichiarazione barrata può essere stata superata da un'altra: trova quella attiva.</li><li><strong>Il valore è ereditato?</strong> Distingui le regole dell'elemento dai valori provenienti dai genitori.</li><li><strong>La proprietà agisce in questo contesto?</strong> <code>width</code> non dimensiona uno span inline; <code>justify-content</code> non distribuisce spazio libero se non ce n'è.</li><li><strong>Quanto misura la scatola?</strong> Leggi contenuto, padding, bordo e margine. Se c'è una media query, controlla la larghezza del viewport.</li></ol><p>Modifica una dichiarazione alla volta e verifica il valore calcolato. Le modifiche fatte negli strumenti di sviluppo sono temporanee: riportale nel file CSS per conservarle.</p></section>
+<h2>14. «Non funziona!»: trova l’errore</h2>
+<section class="guide-subchapter">
+<p>Prima o poi scriverai una regola perfetta e non succederà niente. Capita a chiunque. La tentazione è cambiare cose a caso finché qualcosa si muove, ma c’è una strada più veloce.</p>
+<section class="css-lab" data-css-lab="debug" aria-labelledby="css-lab-debug-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-debug-title">L’avviso è rimasto marrone</h3><p class="css-lab__task">Hai scritto una regola per farlo verde, ma non cambia. Quale di queste mosse lo risolve?</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<p>Nel browser fai clic con il destro sull’elemento e scegli <strong>Ispeziona</strong>. Si apre un pannello con le regole che lo stanno raggiungendo. Segui le domande in quest’ordine:</p>
+<ol class="guide-list"><li><strong>La mia regola è nell’elenco?</strong> Se manca, il selettore non trova l’elemento oppure il file non è collegato.</li><li><strong>È barrata?</strong> Un’altra regola sta vincendo. Cercala più in alto nell’elenco.</li><li><strong>C’è un triangolino di avviso?</strong> Il browser non capisce la proprietà o il valore. Spesso è un errore di battitura.</li><li><strong>È attiva, ma non si vede?</strong> Forse lì non può agire. <code>width</code> su un elemento <code>inline</code>, per esempio, non fa niente.</li></ol>
+<p>Nel pannello puoi anche modificare i valori e vedere subito l’effetto. Quando trovi quello giusto copialo nel file, perché al prossimo caricamento le prove spariscono. Per approfondire c’è la <a href="/it/tutorial/browser-devtools/">guida agli strumenti del browser</a>.</p>
+</section>
 </section>
 
-<section id="chapter-cheatsheet" class="guide-block guide-chapter">
-<h2>16. Riepilogo dei concetti</h2>
-<section class="guide-subchapter"><p>Prima di riunire le prove nella pagina finale, ecco una mappa dei concetti usati finora e delle domande a cui ciascuno risponde.</p><dl><dt><strong>Quali elementi ricevono la regola?</strong></dt><dd><code>selettore / selector</code></dd><dt><strong>Quale dichiarazione prevale?</strong></dt><dd><code>cascata / cascade</code></dd><dt><strong>Da dove arriva il valore del figlio?</strong></dt><dd><code>ereditarietà / inheritance</code></dd><dt><strong>Come partecipa al flusso?</strong></dt><dd><code>display, position</code></dd><dt><strong>Quanto spazio occupa?</strong></dt><dd><code>width, padding, border, margin, box-sizing</code></dd><dt><strong>Rispetto a cosa si misura?</strong></dt><dd><code>%, rem, em, viewport</code></dd><dt><strong>Come si dispongono i figli?</strong></dt><dd><code>flex, grid</code></dd><dt><strong>Quando si applica il gruppo di regole?</strong></dt><dd><code>@media</code></dd></dl></section>
-</section>
-
-<section id="chapter-challenge" class="guide-block guide-chapter"><h2>17. Mettere insieme gli esempi: tre riquadri</h2><section class="guide-subchapter"><p>Ora puoi riunire le prove nella pagina dei servizi: la struttura HTML contiene i riquadri e il CSS ne gestisce colori, spazi, griglia e adattamento alla finestra.</p>
-<h3>1. Descrivi il risultato</h3><p>Se usi uno strumento AI, puoi chiedere:</p><blockquote><p>Crea una pagina HTML con tre riquadri di servizio e un file CSS separato. Parti da una colonna; da 800px in su usa tre colonne. Non tagliare testi lunghi. I link devono avere un focus visibile. Spiega le regole e dimmi come verificare il risultato.</p></blockquote><p>Puoi anche costruire la pagina da solo: i controlli nel browser restano gli stessi.</p><h3>2. Aggiorna la pagina che hai creato</h3><p>Riprendi <code>index.html</code> e <code>stile.css</code> della cartella <code>prova-css</code>. Sostituisci il contenuto di <code>index.html</code> con il codice seguente; poi aggiungi le regole a <code>stile.css</code>. Così la pagina finale continua il lavoro iniziato nel primo capitolo. I link di esempio portano alla sezione Contatti della pagina.</p><pre><code class="language-markup"><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">doctype</span> <span class="token name">html</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>it<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>utf-8<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width=device-width, initial-scale=1<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Servizi<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stile.css<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>main</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">></span></span>I nostri servizi<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>schede<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">></span></span>Consulenza<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Definiamo le priorità del progetto.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#contatti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Contattaci<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
-      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
-      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">></span></span>Progettazione<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Progettiamo una soluzione adatta ai contenuti.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#contatti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Contattaci<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
-      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
-      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scheda<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">></span></span>Supporto<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Ti aiutiamo a mantenere il progetto.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#contatti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Contattaci<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
-      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>contatti<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Contatti: esempio@esempio.it<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>main</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">></span></span></code></pre><pre><code class="language-css"><span class="token selector">.scheda</span> <span class="token punctuation">{</span>
+<section id="chapter-challenge" class="guide-block guide-chapter">
+<h2>15. Il sito del forno, finito</h2>
+<section class="guide-subchapter">
+<p>Se hai aggiunto i pezzi lungo la strada, il tuo <code>stile.css</code> ora somiglia a questo. L’ordine può essere un po’ diverso. Se qualcosa non torna, confrontalo riga per riga.</p>
+<pre><code class="language-css"><span class="token selector">*</span> <span class="token punctuation">{</span>
   <span class="token property">box-sizing</span><span class="token punctuation">:</span> <span class="token value">border-box</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 <span class="token selector">body</span> <span class="token punctuation">{</span>
-  <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token value">0</span><span class="token punctuation">;</span>
-  <span class="token property">font-family</span><span class="token punctuation">:</span> <span class="token value">Arial, sans-serif</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#3b2a20</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#fff8ec</span><span class="token punctuation">;</span>
+  <span class="token property">font-family</span><span class="token punctuation">:</span> <span class="token value">Georgia, serif</span><span class="token punctuation">;</span>
   <span class="token property">line-height</span><span class="token punctuation">:</span> <span class="token value">1.5</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
-<span class="token selector">main</span> <span class="token punctuation">{</span>
-  <span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token value">72rem</span><span class="token punctuation">;</span>
-  <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token value">2rem auto</span><span class="token punctuation">;</span>
-  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">0 1rem</span><span class="token punctuation">;</span>
+<span class="token selector">header, main</span> <span class="token punctuation">{</span>
+  <span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token value">45rem</span><span class="token punctuation">;</span>
+  <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token value">0 auto</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">a</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#8a3d12</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">a:hover</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">darkgreen</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">:focus-visible</span> <span class="token punctuation">{</span>
+  <span class="token property">outline</span><span class="token punctuation">:</span> <span class="token value">3px solid darkgreen</span><span class="token punctuation">;</span>
+  <span class="token property">outline-offset</span><span class="token punctuation">:</span> <span class="token value">2px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">.avviso</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">darkgreen</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">.menu</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">flex</span><span class="token punctuation">;</span>
+  <span class="token property">flex-wrap</span><span class="token punctuation">:</span> <span class="token value">wrap</span><span class="token punctuation">;</span>
+  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 <span class="token selector">.schede</span> <span class="token punctuation">{</span>
   <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">grid</span><span class="token punctuation">;</span>
-  <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token value">1fr</span><span class="token punctuation">;</span>
   <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 <span class="token selector">.scheda</span> <span class="token punctuation">{</span>
-  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1.5rem</span><span class="token punctuation">;</span>
-  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">1px solid #52616b</span><span class="token punctuation">;</span>
-  <span class="token property">overflow-wrap</span><span class="token punctuation">:</span> <span class="token value">anywhere</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">1px solid tan</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
-<span class="token selector">.scheda p</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token selector">a</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">#004c80</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token selector">a:focus-visible</span> <span class="token punctuation">{</span>
-  <span class="token property">outline</span><span class="token punctuation">:</span> <span class="token value">3px solid #004c80</span><span class="token punctuation">;</span>
-  <span class="token property">outline-offset</span><span class="token punctuation">:</span> <span class="token value">3px</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 800px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 640px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
   <span class="token selector">.schede</span> <span class="token punctuation">{</span>
-    <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token function">repeat</span><span class="token punctuation">(</span>3<span class="token punctuation">,</span> <span class="token function">minmax</span><span class="token punctuation">(</span>0<span class="token punctuation">,</span> 1fr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token value">1fr 1fr</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
-<span class="token punctuation">}</span></code></pre><p>Grid dispone le schede; minmax(0, 1fr) permette alle colonne di restringersi; overflow-wrap manda a capo parole molto lunghe. La media query aggiunge tre colonne da 800px, mentre la base resta una colonna. :focus-visible rende visibile il focus da tastiera.</p><h3>3. Verifica e correggi</h3><ol class="guide-list"><li>Apri <code>index.html</code> e prova larghezze sotto e sopra 800px: controlla che le schede passino da una a tre colonne.</li><li>Allunga un titolo e una descrizione, poi ingrandisci la pagina: il testo deve restare visibile e le schede devono crescere.</li><li>Premi Tab fino ai link: il focus deve essere visibile. Prova anche con i contenuti reali del tuo progetto.</li></ol><p>Se a 800px le schede sono ancora troppo strette per i tuoi contenuti, aumenta la soglia nella media query e riprova. Il numero è una scelta basata sul contenuto, non una misura universale. Una proposta che aggiunge <code>overflow: hidden</code> può nascondere il problema anziché risolverlo.</p></section></section>
+<span class="token punctuation">}</span></code></pre>
+<p>Meno di cinquanta righe, e nessuna modifica all’HTML. Prima di mandare tutto a Marta, prova a metterlo in difficoltà:</p>
+<ol class="guide-list"><li>Stringi la finestra fino alla larghezza di un telefono. Le schede tornano su una colonna?</li><li>Allunga la descrizione della focaccia fino a cinque righe. La scheda deve crescere con lei.</li><li>Premi Tab più volte. Riesci sempre a vedere su quale link ti trovi?</li></ol>
+<h3>Adesso prova da solo</h3>
+<p>Marta ti scrive un’ultima volta: «Bellissimo! Si può mettere il menu al centro? E l’avviso del lunedì dentro un riquadro, così lo vedono tutti». Hai già tutto quello che ti serve. Provaci prima di aprire la soluzione.</p>
+<details class="guide-deeper"><summary>Vedi una soluzione possibile</summary>
+<pre><code class="language-css"><span class="token selector">.menu</span> <span class="token punctuation">{</span>
+  <span class="token property">justify-content</span><span class="token punctuation">:</span> <span class="token value">center</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">.avviso</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">1rem</span><span class="token punctuation">;</span>
+  <span class="token property">border</span><span class="token punctuation">:</span> <span class="token value">2px solid darkgreen</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Puoi aggiungere queste righe alle regole che hai già. Hai usato colori diversi o più spazio? Va benissimo, purché l’avviso si legga bene.</p>
+</details>
+<h3>Se chiedi aiuto a un’AI</h3>
+<p>Un’AI può scriverti tutto questo in pochi secondi. Ora però sai controllarlo. Le classi che usa esistono nel tuo HTML? Il contorno del focus c’è ancora? Ha messo un <code>overflow: hidden</code> che nasconde un problema invece di risolverlo?</p>
+</section>
+</section>
+
+<section id="chapter-cheatsheet" class="guide-block guide-chapter">
+<h2>16. Tutto in una tabella</h2>
+<section class="guide-subchapter">
+<p>Da riaprire quando sai che cosa vuoi ottenere, ma non ti viene in mente la parola.</p>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Tabella riassuntiva"><table><thead><tr><th scope="col">Vuoi…</th><th scope="col">Scrivi…</th></tr></thead><tbody><tr><td>Cambiare il colore del testo o dello sfondo</td><td><code>color</code>, <code>background-color</code></td></tr><tr><td>Parlare a un gruppo preciso di elementi</td><td>Una classe: <code>.avviso</code></td></tr><tr><td>Dare aria dentro un riquadro</td><td><code>padding</code></td></tr><tr><td>Allontanare un elemento dal vicino</td><td><code>margin</code></td></tr><tr><td>Fermare la larghezza a un certo punto</td><td><code>max-width</code></td></tr><tr><td>Mettere elementi in fila</td><td><code>display: flex</code></td></tr><tr><td>Fare righe e colonne</td><td><code>display: grid</code></td></tr><tr><td>Cambiare qualcosa sugli schermi larghi</td><td><code>@media (min-width: 640px)</code></td></tr><tr><td>Rispondere a mouse e tastiera</td><td><code>:hover</code>, <code>:focus-visible</code></td></tr></tbody></table></div>
+</section>
+</section>
 
 <section id="chapter-quiz" data-quiz-id="css-fondamentali" class="guide-block guide-chapter quiz-section">
-<h2>18. Verifica dei fondamentali</h2>
-<section class="guide-subchapter"><p class="quiz-intro">Dieci domande sui concetti della guida. Ogni risposta include una spiegazione.</p><div id="quiz-wrapper"></div></section>
+<h2>17. Mettiti alla prova</h2>
+<section class="guide-subchapter">
+<p class="quiz-intro">Dieci domande. Se ne sbagli una, la spiegazione ti dice perché.</p><div id="quiz-wrapper"></div>
+</section>
 </section>
 
 <section id="chapter-11" class="guide-block guide-chapter">
-<h2>19. Posizionare elementi e gestire sovrapposizioni</h2>
-<section class="guide-subchapter"><p>Questo approfondimento riprende i riquadri della pagina finale. Con <code>position</code> puoi collocare un’etichetta al loro interno e capire come si sovrappongono gli elementi.</p><p><code>position</code> controlla se un elemento resta nella posizione normale, si sposta rispetto a essa o usa un altro elemento come riferimento.</p><ul class="guide-list"><li><code>static</code>: comportamento iniziale. <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code> non spostano l'elemento.</li><li><code>relative</code>: conserva il proprio spazio nel flusso; gli spostamenti partono dalla posizione originale.</li><li><code>absolute</code>: esce dal flusso, quindi gli altri elementi non gli riservano spazio. In questo esempio usa come riferimento l'antenato più vicino con <code>position</code> diverso da <code>static</code>.</li><li><code>fixed</code>: esce dal flusso e normalmente usa il viewport come riferimento, restando fermo durante lo scorrimento.</li><li><code>sticky</code>: conserva il proprio spazio e resta vincolato alla soglia indicata, per esempio <code>top: 0</code>, durante lo scorrimento nel contenitore pertinente e nei limiti del proprio blocco contenitore.</li></ul><pre><code class="language-css"><span class="token selector">.parent</span> <span class="token punctuation">{</span>
-  <span class="token property">position</span><span class="token punctuation">:</span> <span class="token value">relative</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token selector">.child</span> <span class="token punctuation">{</span>
-  <span class="token property">position</span><span class="token punctuation">:</span> <span class="token value">absolute</span><span class="token punctuation">;</span>
-  <span class="token property">top</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
-  <span class="token property">right</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p>Il figlio viene posizionato a 12px dal lato superiore e destro del riferimento stabilito da <code>.parent</code>. <code>position: relative</code>, senza spostamenti, non muove il genitore. Altre proprietà, come <code>transform</code>, possono creare riferimenti anche per elementi absolute e fixed: controllale se il riferimento non è quello atteso.</p><h3>Sovrapposizioni e z-index</h3><p><code>z-index</code> controlla l'ordine di sovrapposizione per elementi posizionati e per elementi flex o grid. Non è una graduatoria globale: opera nel contesto di sovrapposizione, o <em>stacking context</em>, a cui appartiene l'elemento. Proprietà come <code>transform</code> e <code>opacity</code> inferiore a 1 possono creare un contesto separato. Un figlio con <code>z-index: 9999</code> resta dentro il contesto del genitore.</p><section class="css-lab" data-css-lab="position" aria-labelledby="css-lab-position-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-position-title">absolute toglie l’elemento dal flusso</h3><p class="css-lab__task">Con <code>static</code>, A occupa spazio e B viene dopo. Con <code>absolute</code>, A va nell’angolo del genitore e B risale nello spazio lasciato libero. Il genitore ha sempre <code>position: relative</code>.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<h2>18. Un’etichetta nell’angolo: position</h2>
+<section class="guide-subchapter">
+<p>Il sito è online e la crostata va a ruba. Marta vuole un’etichetta «Novità» proprio nell’angolo della sua scheda. Con quello che sai, l’etichetta si metterebbe in fila con titolo e descrizione.</p>
+<p><code>position: absolute</code> la fa uscire dalla fila e la porta dove dici tu. <code>top: 8px</code> e <code>right: 8px</code> vogliono dire «a 8px dall’alto e da destra». Ma da destra di che cosa?</p>
+<p>Del primo contenitore che ha a sua volta una <code>position</code> diversa da quella iniziale. Per questo la scheda riceve <code>position: relative</code>: lei non si muove, ma diventa il punto di riferimento. Se te ne dimentichi, l’etichetta può scappare nell’angolo della pagina.</p>
+<section class="css-lab" data-css-lab="position" aria-labelledby="css-lab-position-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-position-title">Attacca l’etichetta</h3><p class="css-lab__task">Guarda anche il titolo. Che cosa fa quando l’etichetta se ne va?</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<details class="guide-deeper"><summary>Le altre posizioni e chi sta davanti</summary>
+<ul class="guide-list"><li><code>static</code> è il valore iniziale: l’elemento sta nel flusso e <code>top</code> o <code>right</code> non lo spostano.</li><li><code>fixed</code> resta fermo rispetto alla finestra mentre la pagina scorre.</li><li><code>sticky</code> scorre con la pagina finché tocca il bordo che indichi, poi ci resta attaccato. È comodo per un menu.</li></ul>
+<p>Se due elementi si sovrappongono, <code>z-index</code> decide chi sta davanti. Il confronto vale fra elementi dello stesso gruppo, che si chiama <em>stacking context</em>. Se <code>z-index: 9999</code> non basta, di solito il suo contenitore è finito dietro a un altro. Anche <code>transform</code> e un’<code>opacity</code> minore di 1 creano un gruppo nuovo.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-13" class="guide-block guide-chapter">
-<h2>20. Mantenere coerenti i valori: variabili CSS</h2>
-<section class="guide-subchapter"><p>Nella pagina hai già usato colori e regole CSS. Se più elementi condividono lo stesso colore, una variabile ti permette di salvare quel valore una volta sola e riutilizzarlo.</p><p>Una <strong>proprietà personalizzata</strong>, spesso chiamata variabile CSS, conserva un valore con un nome che inizia con <code>--</code>. <code>var()</code> usa quel valore in un'altra dichiarazione.</p><pre><code class="language-css"><span class="token selector">:root</span> <span class="token punctuation">{</span>
-  <span class="token property">--accent</span><span class="token punctuation">:</span> <span class="token value">royalblue</span><span class="token punctuation">;</span>
+<h2>19. Un colore, un solo posto: le variabili</h2>
+<section class="guide-subchapter">
+<p>Marta ha ridipinto l’insegna e ti chiede di aggiornare il sito. Quel marrone l’hai scritto nei link, nei bordi, nei titoli… Dove altro?</p>
+<p>Puoi dare un nome al colore e usare il nome al suo posto. È una <strong>variabile CSS</strong>: comincia con due trattini e si legge con <code>var()</code>.</p>
+<pre><code class="language-css"><span class="token selector">:root</span> <span class="token punctuation">{</span>
+  <span class="token property">--accent</span><span class="token punctuation">:</span> <span class="token value">sienna</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
-<span class="token selector">.note</span> <span class="token punctuation">{</span>
-  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--accent<span class="token punctuation">,</span> blue<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token selector">a</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--accent<span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
-<span class="token selector">.section</span> <span class="token punctuation">{</span>
-  <span class="token property">--accent</span><span class="token punctuation">:</span> <span class="token value">orange</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre><p><code>:root</code> seleziona la radice del documento, cioè <code>html</code>. Qui assegna un valore disponibile, tramite ereditarietà, ai discendenti. Una <code>.note</code> fuori da <code>.section</code> è blu; dentro <code>.section</code> è arancione perché eredita il valore ridefinito lì.</p><p>Le proprietà personalizzate partecipano alla cascata e, nella forma mostrata, si ereditano. Il secondo argomento di <code>var(--accent, blue)</code> è un valore di riserva per una variabile non definita. Non corregge un valore esistente ma inadatto alla proprietà: se <code>--accent: 20px</code>, <code>color: var(--accent, blue)</code> non usa automaticamente <code>blue</code>.</p><section class="css-lab" data-css-lab="variables" aria-labelledby="css-lab-variables-title">
-<p class="css-lab__eyebrow">Esempio interattivo</p>
-<h3 id="css-lab-variables-title">Due elementi leggono lo stesso valore</h3><p class="css-lab__task">A e B usano entrambi <code>color: var(--accent)</code>. Cambiando <code>--accent</code> cambia il colore di entrambi. Le due dichiarazioni <code>color</code> restano identiche.</p>
-<noscript><p>I controlli richiedono JavaScript. Il codice e il risultato sono spiegati nel capitolo.</p></noscript></section></section>
+<span class="token selector">.scheda</span> <span class="token punctuation">{</span>
+  <span class="token property">border</span><span class="token punctuation">:</span> 1px solid <span class="token function">var</span><span class="token punctuation">(</span>--accent<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p><code>:root</code> è la pagina intera. Una variabile scritta lì passa a tutti gli elementi, per ereditarietà. Alla prossima insegna cambierai una riga.</p>
+<section class="css-lab" data-css-lab="variables" aria-labelledby="css-lab-variables-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-variables-title">Ridipingi l’insegna</h3><p class="css-lab__task">Due regole diverse leggono lo stesso nome. Cambia il colore una volta sola.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<details class="guide-deeper"><summary>Un valore diverso in un solo punto</summary>
+<p>Se scrivi di nuovo <code>--accent</code> dentro <code>.avviso</code>, il nuovo valore vale soltanto lì e in ciò che contiene. Puoi anche indicare una riserva: <code>var(--accent, sienna)</code> usa <code>sienna</code> se la variabile non è stata definita.</p>
+<p>La riserva non corregge gli errori. Se <code>--accent</code> vale <code>20px</code>, il browser non può usarlo come colore ma non passa nemmeno a <code>sienna</code>.</p>
+</details>
+</section>
 </section>
 
 <section id="chapter-14" class="guide-block guide-chapter">
-<h2>21. Valutare il movimento: transform e transition</h2>
-<section class="guide-subchapter"><p>Come ultimo approfondimento, aggiungiamo un movimento a un elemento e controlliamo come rendere la transizione meno evidente per chi preferisce ridurre le animazioni.</p><p>Queste proprietà vengono dopo i fondamenti. <code>transform</code> cambia la rappresentazione di un elemento: può traslarlo, ruotarlo o scalarlo. <code>translateX(8px)</code> lo mostra 8px più a destra senza spostare gli elementi vicini nel flusso.</p><pre><code class="language-css"><span class="token selector">.box</span> <span class="token punctuation">{</span>
-  <span class="token property">transform</span><span class="token punctuation">:</span> <span class="token function">translateX</span><span class="token punctuation">(</span>0<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h2>20. Un movimento appena accennato: transition</h2>
+<section class="guide-subchapter">
+<p>Ultimo tocco. Quando il mouse passa su una scheda, vorresti che si sollevasse un poco, come un vassoio preso dal banco. <code>transform: translateY(-4px)</code> la sposta in su di 4px, e le schede vicine non se ne accorgono.</p>
+<p>Da solo, però, il movimento è uno scatto. <code>transition</code> dice al browser quanto tempo prendersi per andare da un valore all’altro.</p>
+<section class="css-lab" data-css-lab="motion" aria-labelledby="css-lab-motion-title">
+<p class="css-lab__eyebrow">Prova tu</p>
+<h3 id="css-lab-motion-title">Scatto o scivolata?</h3><p class="css-lab__task">Solleva la scheda senza transizione, poi attivala e rifallo. Qui il movimento è più ampio, così lo vedi bene.</p>
+<noscript><p>Questa prova richiede JavaScript. La spiegazione nel capitolo si legge anche senza.</p></noscript></section>
+<div class="guide-project-step"><strong>Aggiungi alla pagina</strong>
+<p>Aggiungi in fondo:</p>
+<pre><code class="language-css"><span class="token selector">.scheda</span> <span class="token punctuation">{</span>
   <span class="token property">transition</span><span class="token punctuation">:</span> <span class="token value">transform 200ms ease</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
-<span class="token selector">.box:hover</span> <span class="token punctuation">{</span>
-  <span class="token property">transform</span><span class="token punctuation">:</span> <span class="token function">translateX</span><span class="token punctuation">(</span>8px<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token selector">.scheda:hover</span> <span class="token punctuation">{</span>
+  <span class="token property">transform</span><span class="token punctuation">:</span> <span class="token function">translateY</span><span class="token punctuation">(</span>-4px<span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 <span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">prefers-reduced-motion</span><span class="token punctuation">:</span> reduce<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
-  <span class="token selector">.box</span> <span class="token punctuation">{</span> <span class="token property">transition</span><span class="token punctuation">:</span> <span class="token value">none</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span></code></pre><p><code>transition</code> interpola un cambiamento di valore: qui riguarda <code>transform</code>, dura 200 millisecondi e usa la progressione <code>ease</code>. Lo stato <code>:hover</code> cambia il valore; la transizione stabilisce il passaggio. Non modifica il valore finale.</p><p>Una transizione richiede un cambiamento e valori interpolabili. Un'animazione con <code>@keyframes</code> può invece definire una sequenza di valori. La media query <code>prefers-reduced-motion</code> permette di rispettare la preferenza di chi richiede meno movimento.</p></section>
+  <span class="token selector">.scheda</span> <span class="token punctuation">{</span>
+    <span class="token property">transition</span><span class="token punctuation">:</span> <span class="token value">none</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>L’ultimo blocco è un gesto di cortesia. Ad alcune persone le animazioni danno fastidio, o addirittura nausea, e lo hanno detto al loro dispositivo. Qui lo ascoltiamo.</p>
+</div>
+</section>
 </section>
 
 <section id="chapter-15" class="guide-block guide-chapter">
-<h2>Fonti e approfondimenti</h2>
-<section class="guide-subchapter"><p>Se vuoi controllare il comportamento di una proprietà o capire un dettaglio incontrato negli esempi, queste risorse portano alla documentazione e agli strumenti di riferimento.</p><ul class="guide-list"><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts">MDN: cascata, specificità ed ereditarietà</a>.</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Introduction">MDN: flusso normale e layout</a>.</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units">MDN: valori e unità</a>.</li><li><a href="/it/tutorial/browser-devtools/">Guida agli strumenti di sviluppo del browser</a>.</li><li><a href="/it/risorse/glossario-css/">Glossario CSS</a> per cercare una proprietà.</li></ul></section>
+<h2>Dove andare adesso</h2>
+<section class="guide-subchapter">
+<p>Il sito di Marta è pronto. Il modo migliore per fissare quello che hai imparato è rifarlo per qualcuno che conosci davvero, con i suoi colori e i suoi testi.</p>
+<p>Se vuoi far reagire la pagina ai clic, prosegui con la <a href="/it/tutorial/javascript-fondamentali/">guida JavaScript</a>. Quando ti sfugge una proprietà, cercala nel <a href="/it/risorse/glossario-css/">glossario CSS</a>.</p>
+<p>Per andare più a fondo, queste pagine di MDN sono in inglese ma molto chiare:</p>
+<ul class="guide-list"><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts">Cascata, specificità ed ereditarietà</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units">Valori e unità</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Introduction">Flusso normale, Flexbox e Grid</a></li></ul>
+</section>
 </section>
 
 

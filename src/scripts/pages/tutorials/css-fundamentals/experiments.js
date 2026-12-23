@@ -1,198 +1,326 @@
+import { bakery } from './bakery.js';
+
 // Small examples: the visible CSS contains every rule that explains the result.
 export function cssExperiments(lang) {
-  const L = (it, en) => lang === 'it' ? it : en;
+  const { L, names: n, text, menu, cards, page, css: pageCSS } = bakery(lang);
   const option = (value, label, detail) => ({ value, label, detail });
   const choice = (name, label, value, options) => ({ name, label, value, options });
   const reading = (label, value) => ({ label, value });
   const width = (doc, selector) => Math.round(doc.querySelector(selector).getBoundingClientRect().width);
-  const colors = [option('#8bc9ef', L('Azzurro', 'Blue'), '#8bc9ef'), option('#efb38b', L('Arancione', 'Orange'), '#efb38b')];
-  const items = '<div class="container">\n  <div>A</div>\n  <div>B</div>\n  <div>C</div>\n</div>';
+  const colors = [option('sienna', 'sienna', L('Marrone, come la crosta', 'Brown, like the crust')), option('darkgreen', 'darkgreen', L('Verde scuro', 'Dark green'))];
+  const cardBase = `
+  .${n.card} { padding: 12px; border: 1px solid tan; background: white; }
+  h3 { margin: 0; font-size: 1.05rem; }`;
+  const oneCard = `<article class="${n.card}">\n  <h3>${L('Crostata', 'Jam tart')}</h3>\n  <p>${L('Marmellata di albicocche.', 'Apricot jam.')}</p>\n</article>`;
+  const contrast = { '#c9b8a5': '1.8 : 1', '#3b2a20': '13 : 1' };
+
   return {
+    journey: {
+      scene: L('La pagina di Marta', 'Marta’s page'),
+      height: 420,
+      minWidth: 440,
+      controls: [choice('stage', L('A che punto siamo?', 'How far along are we?'), 'html', [
+        option('html', L('Solo HTML', 'HTML only'), L('La pagina che ti arriva', 'The page you receive')),
+        option('text', L('+ Testo e colori', '+ Text and colors')),
+        option('space', L('+ Spazi e bordi', '+ Spacing and borders')),
+        option('layout', L('+ Disposizione', '+ Layout'), L('Il punto di arrivo', 'Where you will end up')),
+      ])],
+      preserveBrowserStyles: true,
+      render: (s) => {
+        const stages = ['text', 'space', 'layout'];
+        const active = stages.slice(0, stages.indexOf(s.stage) + 1);
+        return {
+          html: page,
+          css: active.length ? active.map((stage) => pageCSS[stage]).join('\n') : L('/* Ancora nessuna regola */', '/* No rules yet */'),
+          note: {
+            html: L('I contenuti ci sono tutti. L’aspetto è quello che il browser dà a qualsiasi pagina.', 'All the content is there. It looks the way the browser shows any page.'),
+            text: L('Poche regole su testo e sfondo e la pagina ha già un carattere. L’avviso sul lunedì ora si nota.', 'A few rules for text and background and the page already has a character. The Monday notice now stands out.'),
+            space: L('Ogni prodotto ha il suo riquadro, con un po’ d’aria intorno al testo.', 'Each product has its own box, with some breathing room around the text.'),
+            layout: L('Il menu sta su una riga e i prodotti su due colonne. L’HTML è rimasto identico dall’inizio.', 'The menu sits on one row and the products in two columns. The HTML has not changed since the start.'),
+          }[s.stage],
+        };
+      },
+    },
     rule: {
-      scene: L('Un paragrafo, una proprietà', 'One paragraph, one property'),
-      height: 100,
-      controls: [choice('color', 'color', '#8bc9ef', colors)],
+      scene: L('Il benvenuto del forno', 'The bakery’s welcome line'),
+      height: 90,
+      controls: [choice('color', L('Valore di color', 'Value of color'), 'sienna', colors)],
       render: (s) => ({
-        html: `<p>${L('Questo è un paragrafo.', 'This is a paragraph.')}</p>`,
+        html: `<p>${text.intro}</p>`,
         css: `p {\n  color: ${s.color};\n}`,
         activeLines: [1],
-        note: L(`Il selettore p trova il paragrafo. La proprietà color assegna ${s.color} al testo.`, `The p selector matches the paragraph. The color property assigns ${s.color} to the text.`),
+        note: L(`È cambiata una parola sola, il valore. Il browser ora colora il paragrafo con ${s.color}.`, `Only one word changes, the value. The browser now paints the paragraph ${s.color}.`),
       }),
-      inspect: (doc) => [reading(L('Colore calcolato', 'Computed color'), doc.defaultView.getComputedStyle(doc.querySelector('p')).color)],
+      inspect: (doc) => [reading(L('Colore visto dal browser', 'Color as the browser sees it'), doc.defaultView.getComputedStyle(doc.querySelector('p')).color)],
     },
     selectors: {
-      scene: L('Anteprima: due messaggi', 'Preview: two messages'),
+      scene: L('Benvenuto e avviso', 'Welcome line and notice'),
       height: 110,
-      controls: [choice('selector', L('Quale testo diventa azzurro?', 'Which text turns blue?'), 'p', [
-        option('p', 'p', L('Entrambi i paragrafi', 'Both paragraphs')),
-        option('.avviso', '.avviso', L('Solo il messaggio importante', 'Only the important message')),
+      controls: [choice('selector', L('Chi deve diventare verde?', 'Which text should turn green?'), 'p', [
+        option('p', 'p', L('Tutti i paragrafi', 'Every paragraph')),
+        option('notice', `.${n.notice}`, L('Solo chi ha quella classe', 'Only those with that class')),
       ])],
       render: (s) => ({
-        html: `<p class="avviso">${L('Messaggio importante', 'Important message')}</p>\n<p>${L('Messaggio normale', 'Regular message')}</p>`,
-        css: `${s.selector} {\n  color: #8bc9ef;\n}`,
+        html: `<p>${text.intro}</p>\n<p class="${n.notice}">${text.notice}</p>`,
+        css: `${s.selector === 'p' ? 'p' : `.${n.notice}`} {\n  color: darkgreen;\n}`,
+        activeLines: [0],
         note: s.selector === 'p'
-          ? L('Entrambi i messaggi sono azzurri: il selettore p trova tutti e due i paragrafi.', 'Both messages are blue: the p selector matches both paragraphs.')
-          : L('Solo «Messaggio importante» è azzurro: è l’unico paragrafo con la classe avviso. L’altro non cambia.', 'Only “Important message” is blue: it is the only paragraph with the avviso class. The other does not change.'),
+          ? L('Sono verdi tutti e due: per il selettore p un paragrafo vale l’altro.', 'Both are green: to the p selector, one paragraph is as good as another.')
+          : L('Ora è verde solo l’avviso. Il punto dice al browser di cercare una classe.', 'Now only the notice is green. The dot tells the browser to look for a class.'),
       }),
     },
     cascade: {
-      scene: L('Due regole sullo stesso paragrafo', 'Two rules on the same paragraph'),
-      height: 100,
-      controls: [choice('case', L('Criterio che decide il colore', 'What decides the color'), 'specificity', [
-        option('specificity', L('Specificità', 'Specificity'), L('.note prima, p dopo', '.note first, p last')),
-        option('order', L('Parità: ultima azzurra', 'Tie: blue last'), L('Due regole .note', 'Two .note rules')),
-        option('reverse', L('Parità: ultima arancione', 'Tie: orange last'), L('Stesse regole, ordine inverso', 'Same rules, reversed order')),
+      scene: L('Due regole per lo stesso avviso', 'Two rules for the same notice'),
+      height: 90,
+      controls: [choice('case', L('Quali regole si incontrano?', 'Which rules meet?'), 'specificity', [
+        option('specificity', L('Una classe contro un tag', 'A class against a tag'), L(`.${n.notice} prima, p dopo`, `.${n.notice} first, p last`)),
+        option('order', L('Due classi, ultima marrone', 'Two classes, brown last'), L('Stesso selettore', 'Same selector')),
+        option('reverse', L('Due classi, ultima verde', 'Two classes, green last'), L('Ordine inverso', 'Reversed order')),
       ])],
       render: (s) => {
-        const orange = '.note { color: #efb38b; }';
-        const blue = `${s.case === 'specificity' ? 'p' : '.note'} { color: #8bc9ef; }`;
+        const green = `.${n.notice} { color: darkgreen; }`;
+        const brown = `${s.case === 'specificity' ? 'p' : `.${n.notice}`} { color: sienna; }`;
         return {
-          html: '<p class="note">A</p>',
-          css: s.case === 'reverse' ? `${blue}\n${orange}` : `${orange}\n${blue}`,
+          html: `<p class="${n.notice}">${text.notice}</p>`,
+          css: s.case === 'reverse' ? `${brown}\n${green}` : `${green}\n${brown}`,
           dimLines: [s.case === 'specificity' ? 1 : 0],
           note: s.case === 'specificity'
-            ? L('A è arancione: .note ha specificità (0,1,0), p ha (0,0,1). La classe prevale anche se è scritta prima.', 'A is orange: .note has specificity (0,1,0), p has (0,0,1). The class wins even though it is written first.')
-            : L(`Entrambi i selettori sono .note: stessa specificità. Prevale l’ultima dichiarazione, quindi A è ${s.case === 'order' ? 'azzurro' : 'arancione'}.`, `Both selectors are .note: equal specificity. The last declaration wins, so A is ${s.case === 'order' ? 'blue' : 'orange'}.`),
+            ? L('Vince la classe, anche se è scritta prima: è più precisa del tag.', 'The class wins even though it comes first: it is more precise than the tag.')
+            : L(`I due selettori sono uguali, quindi decide l’ordine. L’ultima regola dice ${s.case === 'order' ? 'marrone' : 'verde'}.`, `The two selectors are identical, so order decides. The last rule says ${s.case === 'order' ? 'brown' : 'green'}.`),
         };
       },
     },
     inheritance: {
-      scene: L('Un genitore e un paragrafo figlio', 'A parent and a child paragraph'),
+      scene: L('Una scheda con dentro un paragrafo', 'A card with a paragraph inside'),
       height: 130,
-      controls: [choice('own', L('Colore del paragrafo', 'Paragraph color'), 'inherit', [
-        option('inherit', L('Nessuna regola propria', 'No rule of its own'), L('Eredita arancione', 'Inherits orange')),
-        option('blue', 'p { color: #8bc9ef; }', L('Valore assegnato al figlio', 'Value assigned to the child')),
+      controls: [choice('own', L('Il paragrafo ha una sua regola?', 'Does the paragraph have its own rule?'), 'inherit', [
+        option('inherit', L('No', 'No'), L('Prende il colore della scheda', 'It takes the card’s color')),
+        option('own', L('Sì', 'Yes'), 'p { color: darkgreen; }'),
       ])],
       render: (s) => ({
-        html: `<div class="parent">\n  ${L('Genitore', 'Parent')}\n  <p>${L('Paragrafo figlio', 'Child paragraph')}</p>\n</div>`,
-        css: `.parent {\n  color: #efb38b;\n  border: 2px solid #efb38b;\n  padding: 12px;\n}${s.own === 'blue' ? '\np { color: #8bc9ef; }' : ''}`,
-        note: s.own === 'blue'
-          ? L('Il figlio usa il proprio color, quindi è azzurro. Il genitore resta arancione. Il bordo appartiene solo al genitore.', 'The child uses its own color, so it is blue. The parent stays orange. The border belongs only to the parent.')
-          : L('Il figlio eredita color dal genitore: entrambi i testi sono arancioni. Non eredita border né padding: il paragrafo non aggiunge una seconda cornice.', 'The child inherits color from its parent: both texts are orange. It does not inherit border or padding: the paragraph adds no second frame.'),
+        html: `<div class="${n.card}">\n  ${L('Focaccia', 'Focaccia')}\n  <p>${L('Olio buono e sale grosso.', 'Good oil and coarse salt.')}</p>\n</div>`,
+        css: `.${n.card} {\n  color: sienna;\n  border: 2px solid sienna;\n  padding: 12px;\n}${s.own === 'own' ? '\np { color: darkgreen; }' : ''}`,
+        note: s.own === 'own'
+          ? L('Il paragrafo ora ha un colore suo e usa quello. Il resto della scheda rimane marrone.', 'The paragraph now has a color of its own and uses it. The rest of the card stays brown.')
+          : L('Il colore è passato dalla scheda al paragrafo. Il bordo no: ne vedi uno solo, quello della scheda.', 'The color passed from the card to the paragraph. The border did not: you see only one, the card’s.'),
       }),
-      inspect: (doc) => [reading(L('Bordo del figlio', 'Child border'), doc.defaultView.getComputedStyle(doc.querySelector('p')).borderTopWidth)],
+      inspect: (doc) => [reading(L('Bordo del paragrafo', 'Paragraph border'), doc.defaultView.getComputedStyle(doc.querySelector('p')).borderTopWidth)],
     },
     flow: {
-      scene: L('Due span con width: 80px', 'Two spans with width: 80px'),
-      height: 130,
+      scene: L('Due etichette larghe 110px', 'Two labels 110px wide'),
+      height: 120,
       controls: [choice('display', 'display', 'inline', ['inline', 'block', 'inline-block', 'none'].map((value) => option(value, value)))],
       render: (s) => ({
-        html: '<span class="item">A</span>\n<span class="item">B</span>',
-        css: `.item {\n  display: ${s.display};\n  width: 80px;\n  background-color: #254761;\n}`,
+        html: `<span>${L('Novità', 'New')}</span>\n<span>${L('Integrale', 'Wholemeal')}</span>`,
+        css: `span {\n  display: ${s.display};\n  width: 110px;\n  background-color: #f3dcc0;\n}`,
         activeLines: [1],
         note: ({
-          inline: L('Gli span partecipano alla riga di testo. width non imposta la loro larghezza: ogni sfondo segue il contenuto.', 'The spans participate in the text line. width does not set their width: each background follows its content.'),
-          block: L('Ogni span inizia una nuova riga e misura 80px. Il CSS ha cambiato il comportamento iniziale degli span.', 'Each span starts a new line and measures 80px. CSS changed the spans’ initial behavior.'),
-          'inline-block': L('Ogni span misura 80px e partecipa alla stessa riga, se lo spazio basta. Su una riga stretta il secondo va a capo.', 'Each span measures 80px and participates in the same line if there is room. On a narrow line the second wraps.'),
-          none: L('Gli span non generano scatole: non sono visibili e non occupano spazio. Restano presenti nell’HTML.', 'The spans generate no boxes: they are invisible and take no space. They remain in the HTML.'),
+          inline: L('Le etichette stanno nella riga come due parole. La larghezza di 110px viene ignorata.', 'The labels sit in the line like two words. The 110px width is ignored.'),
+          block: L('Ognuna va a capo e adesso è larga davvero 110px.', 'Each starts a new line and is now really 110px wide.'),
+          'inline-block': L('Una via di mezzo: restano affiancate e rispettano i 110px.', 'A middle way: they stay side by side and respect the 110px.'),
+          none: L('Sparite, senza lasciare nemmeno il posto vuoto. Nell’HTML però ci sono ancora.', 'Gone, without even leaving a gap. They are still in the HTML, though.'),
         })[s.display],
       }),
-      inspect: (doc) => [reading(L('Larghezza di A', 'Width of A'), `${width(doc, '.item')}px`)],
+      inspect: (doc) => [reading(L('Larghezza della prima', 'Width of the first'), `${width(doc, 'span')}px`)],
     },
     box: {
-      scene: L('Una scatola con misure note', 'A box with known dimensions'),
-      height: 150,
-      minWidth: 240,
-      controls: [choice('sizing', 'box-sizing', 'content-box', [option('content-box', 'content-box', L('Bordo esterno: 144px', 'Border box: 144px')), option('border-box', 'border-box', L('Bordo esterno: 120px', 'Border box: 120px'))])],
+      scene: L('La scheda del pane, misurata', 'The bread card, measured'),
+      height: 130,
+      minWidth: 290,
+      base: '\n  strong { display: block; background: #f3dcc0; }',
+      controls: [choice('sizing', 'box-sizing', 'content-box', [
+        option('content-box', 'content-box', L('200px solo per il contenuto', '200px for the content alone')),
+        option('border-box', 'border-box', L('200px per tutta la scatola', '200px for the whole box')),
+      ])],
       render: (s) => ({
-        html: '<div class="box">A</div>',
-        css: `.box {\n  box-sizing: ${s.sizing};\n  width: 120px;\n  padding: 10px;\n  border: 2px solid #8bc9ef;\n  margin: 16px;\n}`,
+        html: `<div class="${n.card}">\n  <strong>${L('Pane di casa', 'House loaf')}</strong>\n</div>`,
+        css: `.${n.card} {\n  box-sizing: ${s.sizing};\n  width: 200px;\n  padding: 20px;\n  border: 2px solid sienna;\n  margin: 16px;\n}`,
         activeLines: [1],
         note: s.sizing === 'content-box'
-          ? L('width assegna 120px al contenuto. Aggiungi 20px di padding e 4px di bordo: la scatola misura 144px fino al bordo esterno. Il margine resta fuori.', 'width assigns 120px to the content. Add 20px of padding and 4px of border: the border box measures 144px. Margin stays outside.')
-          : L('width assegna 120px a contenuto, padding e bordo insieme. Sottraendo 20px di padding e 4px di bordo restano 96px di contenuto. Il margine resta fuori.', 'width assigns 120px to content, padding and border together. Subtracting 20px of padding and 4px of border leaves 96px of content. Margin stays outside.'),
+          ? L('La fascia chiara è il contenuto: 200px. Padding e bordo si aggiungono fuori e la scheda arriva a 244px.', 'The light band is the content: 200px. Padding and border are added outside it, and the card reaches 244px.')
+          : L('Ora i 200px comprendono tutto. A stringersi è il contenuto, che scende a 156px.', 'Now the 200px include everything. The content is what shrinks, down to 156px.'),
       }),
-      inspect: (doc) => {
-        const box = doc.querySelector('.box');
-        const css = doc.defaultView.getComputedStyle(box);
-        return [reading(L('Larghezza fino al bordo', 'Border-box width'), `${width(doc, '.box')}px`), reading(L('Larghezza del contenuto', 'Content width'), `${box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight)}px`)];
-      },
+      inspect: (doc) => [
+        reading(L('Scheda, bordo compreso', 'Card, border included'), `${width(doc, `.${n.card}`)}px`),
+        reading(L('Contenuto', 'Content'), `${width(doc, 'strong')}px`),
+      ],
     },
     units: {
-      scene: L('Figlio al 50% del genitore', 'Child at 50% of parent'),
-      height: 130,
-      minWidth: 280,
-      controls: [choice('width', L('width del genitore', 'Parent width'), '160', [option('160', '160px', L('Figlio: 80px', 'Child: 80px')), option('240', '240px', L('Figlio: 120px', 'Child: 120px'))])],
+      scene: L('Una scheda larga metà del suo contenitore', 'A card half as wide as its container'),
+      height: 100,
+      minWidth: 430,
+      base: `\n  .${n.cards} { background: #f3dcc0; }`,
+      controls: [choice('width', L('Larghezza del contenitore', 'Container width'), '240', [option('240', '240px'), option('400', '400px')])],
       render: (s) => ({
-        html: '<div class="parent">\n  <div class="child">50%</div>\n</div>',
-        css: `.parent {\n  width: ${s.width}px;\n  background-color: #263448;\n}\n.child {\n  width: 50%;\n  background-color: #386286;\n}`,
+        html: `<div class="${n.cards}">\n  <div class="${n.card}">${L('Focaccia', 'Focaccia')}</div>\n</div>`,
+        css: `.${n.cards} {\n  width: ${s.width}px;\n}\n.${n.card} {\n  width: 50%;\n  background-color: white;\n}`,
         activeLines: [1],
-        note: L(`Il genitore misura ${s.width}px. Il figlio misura la metà: ${Number(s.width) / 2}px. Il 50% si riferisce al contenitore, non alla finestra del browser.`, `The parent measures ${s.width}px. The child measures half: ${Number(s.width) / 2}px. The 50% refers to the container, not the browser window.`),
+        note: L(`Il contenitore è largo ${s.width}px, la scheda ${Number(s.width) / 2}px. La sua regola dice sempre 50%.`, `The container is ${s.width}px wide, the card ${Number(s.width) / 2}px. Its rule always says 50%.`),
       }),
-      inspect: (doc) => [reading(L('Genitore', 'Parent'), `${width(doc, '.parent')}px`), reading(L('Figlio', 'Child'), `${width(doc, '.child')}px`)],
+      inspect: (doc) => [reading(L('Contenitore', 'Container'), `${width(doc, `.${n.cards}`)}px`), reading(L('Scheda', 'Card'), `${width(doc, `.${n.card}`)}px`)],
+    },
+    text: {
+      scene: L('La storia del forno', 'The bakery’s story'),
+      height: 170,
+      controls: [
+        choice('line', 'line-height', '1', [option('1', '1', L('Righe attaccate', 'Tight lines')), option('1.6', '1.6', L('Righe con più aria', 'Lines with more air'))]),
+        choice('color', 'color', '#c9b8a5', [option('#c9b8a5', '#c9b8a5', L('Beige chiaro', 'Pale beige')), option('#3b2a20', '#3b2a20', L('Marrone scuro', 'Dark brown'))]),
+      ],
+      render: (s) => ({
+        html: `<p>${L('Marta impasta alle quattro del mattino. Alle sette il pane è sul banco e il profumo arriva fino in fondo alla via.', 'Marta kneads the dough at four in the morning. By seven the bread is on the counter and you can smell it all the way down the street.')}</p>`,
+        css: `p {\n  line-height: ${s.line};\n  color: ${s.color};\n}`,
+        activeLines: [1, 2],
+        note: s.line === '1.6' && s.color === '#3b2a20'
+          ? L('Adesso si legge senza strizzare gli occhi. Il testo è lo stesso di prima.', 'Now you can read it without squinting. The text is the same as before.')
+          : L('Manca ancora qualcosa. Prova a cambiare entrambi i valori e rileggi la frase.', 'Something is still missing. Try changing both values and read the sentence again.'),
+      }),
+      inspect: (doc, s) => [reading(L('Contrasto con lo sfondo', 'Contrast with the background'), contrast[s.color])],
     },
     states: {
-      scene: L('Un campo di testo con :focus', 'A text field with :focus'),
+      scene: L('Prenota il pane', 'Reserve your bread'),
       height: 130,
       controls: [],
       render: () => ({
-        html: `<label for="name">${L('Nome', 'Name')}</label>\n<input id="name" type="text">`,
-        css: 'input {\n  width: 100%;\n  border: 1px solid #acbdd2;\n}\ninput:focus {\n  outline: 3px solid #8bc9ef;\n  outline-offset: 2px;\n}',
-        note: L('input:focus si applica solo mentre il campo ha focus. Il browser aggiorna lo stato dopo un clic o un comando da tastiera; non serve JavaScript per questa regola CSS.', 'input:focus applies only while the field has focus. The browser updates this state after a click or keyboard action; this CSS rule needs no JavaScript.'),
+        html: `<label for="email">${L('La tua email', 'Your email')}</label>\n<input id="email" type="email">\n<p><a href="#">${L('Vedi gli orari', 'See the opening hours')}</a></p>`,
+        css: 'a {\n  color: #8a3d12;\n}\na:hover {\n  color: darkgreen;\n}\n:focus-visible {\n  outline: 3px solid darkgreen;\n  outline-offset: 2px;\n}',
+        note: L('Tocca il campo o arrivaci con Tab: compare il contorno verde. Con il mouse, passa anche sul link.', 'Tap the field or reach it with Tab: the green outline appears. With a mouse, hover over the link too.'),
       }),
     },
     flex: {
-      scene: L('Tre figli diretti di un contenitore flex', 'Three direct children of a flex container'),
-      height: 190,
-      controls: [choice('direction', 'flex-direction', 'row', [option('row', 'row', L('Asse principale orizzontale', 'Horizontal main axis')), option('column', 'column', L('Asse principale verticale', 'Vertical main axis'))])],
+      scene: L('Il menu del forno', 'The bakery menu'),
+      height: 150,
+      minWidth: 280,
+      base: '\n  a { padding: 4px 8px; background: #f3dcc0; color: #6b2f0e; }',
+      controls: [
+        choice('direction', 'flex-direction', 'row', [option('row', 'row', L('In riga', 'In a row')), option('column', 'column', L('In colonna', 'In a column'))]),
+        choice('justify', 'justify-content', 'flex-start', [option('flex-start', 'flex-start'), option('center', 'center'), option('space-between', 'space-between')]),
+      ],
       render: (s) => ({
-        html: items,
-        css: `.container {\n  display: flex;\n  flex-direction: ${s.direction};\n  gap: 12px;\n}\n.container > div {\n  background-color: #254761;\n}`,
-        activeLines: [2],
-        note: s.direction === 'row'
-          ? L('A, B e C sono in riga. L’asse principale è orizzontale; il gap di 12px separa i figli lungo la riga.', 'A, B and C form a row. The main axis is horizontal; the 12px gap separates the children along the row.')
-          : L('A, B e C sono in colonna. L’asse principale è verticale; lo stesso gap di 12px ora separa i figli in verticale.', 'A, B and C form a column. The main axis is vertical; the same 12px gap now separates the children vertically.'),
+        html: menu,
+        css: `.menu {\n  display: flex;\n  flex-direction: ${s.direction};\n  justify-content: ${s.justify};\n  gap: 8px;\n}`,
+        activeLines: [2, 3],
+        note: s.direction === 'column'
+          ? L('L’asse principale ora è verticale. justify-content non mostra differenze, perché il menu è alto quanto le sue voci e in verticale non avanza spazio.', 'The main axis is now vertical. justify-content makes no difference because the menu is only as tall as its links, so there is no spare vertical space.')
+          : ({
+            'flex-start': L('Le voci partono da sinistra e lo spazio che avanza resta tutto a destra.', 'The links start from the left and all the spare space stays on the right.'),
+            center: L('Lo spazio che avanza si divide in parti uguali ai due lati.', 'The spare space is split evenly between the two sides.'),
+            'space-between': L('La prima e l’ultima voce vanno ai bordi. Lo spazio finisce in mezzo.', 'The first and last links go to the edges. The space ends up in between.'),
+          })[s.justify],
       }),
     },
     grid: {
-      scene: L('Quattro figli in una griglia', 'Four children in a grid'),
-      height: 210,
-      controls: [choice('columns', 'grid-template-columns', '2', [option('1', '1fr', L('Una colonna, quattro righe', 'One column, four rows')), option('2', '1fr 1fr', L('Due colonne, due righe', 'Two columns, two rows'))])],
+      scene: L('I prodotti sul banco', 'The products on the counter'),
+      height: 200,
+      minWidth: 360,
+      base: cardBase,
+      controls: [choice('columns', 'grid-template-columns', '1fr', [
+        option('1fr', '1fr', L('Una colonna', 'One column')),
+        option('1fr 1fr', '1fr 1fr', L('Due colonne uguali', 'Two equal columns')),
+        option('2fr 1fr', '2fr 1fr', L('La prima larga il doppio', 'The first twice as wide')),
+      ])],
       render: (s) => ({
-        html: items.replace('\n</div>', '\n  <div>D</div>\n</div>'),
-        css: `.container {\n  display: grid;\n  grid-template-columns: ${s.columns === '1' ? '1fr' : '1fr 1fr'};\n  gap: 12px;\n}\n.container > div {\n  background-color: #254761;\n}`,
+        html: cards,
+        css: `.${n.cards} {\n  display: grid;\n  grid-template-columns: ${s.columns};\n  gap: 12px;\n}`,
         activeLines: [2],
-        note: s.columns === '1'
-          ? L('Una traccia di colonna: A, B, C e D vengono disposti in quattro righe. La colonna usa lo spazio disponibile.', 'One column track: A, B, C and D are placed in four rows. The column uses the available space.')
-          : L('Due tracce uguali: A e B occupano la prima riga, C e D la seconda. Le colonne condividono la larghezza rimasta dopo il gap di 12px.', 'Two equal tracks: A and B occupy the first row, C and D the second. The columns share the width remaining after the 12px gap.'),
+        note: ({
+          '1fr': L('Una colonna, quattro righe: i prodotti stanno uno sotto l’altro.', 'One column, four rows: the products are stacked.'),
+          '1fr 1fr': L('Il browser riempie la prima riga con pane e focaccia, poi passa alla seconda. L’ordine è quello dell’HTML.', 'The browser fills the first row with the loaf and focaccia, then moves to the second. The order is the one in the HTML.'),
+          '2fr 1fr': L('La prima colonna riceve due parti dello spazio, la seconda una.', 'The first column gets two shares of the space, the second gets one.'),
+        })[s.columns],
       }),
-      inspect: (doc) => [reading(L('Colonne calcolate', 'Computed columns'), doc.defaultView.getComputedStyle(doc.querySelector('.container')).gridTemplateColumns)],
-    },
-    position: {
-      scene: L('Un genitore e due figli: A e B', 'A parent and two children: A and B'),
-      height: 210,
-      controls: [choice('position', L('position del figlio A', 'Position of child A'), 'static', [option('static', 'static', L('A occupa spazio nel flusso', 'A takes space in flow')), option('absolute', 'absolute', L('A esce dal flusso', 'A leaves flow'))])],
-      render: (s) => ({
-        html: '<div class="parent">\n  <div class="a">A</div>\n  <div class="b">B</div>\n</div>',
-        css: `.parent {\n  position: relative;\n  min-height: 140px;\n  border: 1px solid #acbdd2;\n}\n.a {\n  position: ${s.position};\n  top: 12px;\n  right: 12px;\n  background-color: #386286;\n}`,
-        activeLines: [6],
-        note: s.position === 'static'
-          ? L('A e B restano nel flusso: B inizia sotto A. top e right non agiscono su A perché position è static.', 'A and B remain in flow: B starts below A. top and right have no effect on A because its position is static.')
-          : L('A non occupa più spazio nel flusso e B risale. top e right posizionano A a 12px dal riferimento del genitore relative. Il contenitore resta alto almeno 140px per la sua min-height.', 'A no longer takes space in flow and B moves up. top and right position A 12px from the relative parent’s reference. The container remains at least 140px tall because of its min-height.'),
-      }),
-      inspect: (doc) => [reading(L('Bordo superiore di B nel genitore', 'B top edge within parent'), `${Math.round(doc.querySelector('.b').getBoundingClientRect().top - doc.querySelector('.parent').getBoundingClientRect().top)}px`)],
+      inspect: (doc) => [reading(L('Colonne misurate', 'Measured columns'), doc.defaultView.getComputedStyle(doc.querySelector(`.${n.cards}`)).gridTemplateColumns)],
     },
     responsive: {
-      scene: L('La media query usa questa finestra', 'The media query uses this viewport'),
-      height: 210,
-      controls: [choice('width', L('Larghezza del viewport dell’esempio', 'Example viewport width'), '639', [option('639', '639px', L('Condizione falsa: una colonna', 'Condition false: one column')), option('640', '640px', L('Condizione vera: due colonne', 'Condition true: two columns'))])],
-      render: () => ({
-        html: items.replace('\n</div>', '\n  <div>D</div>\n</div>'),
-        css: '.container {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 12px;\n}\n.container > div { background-color: #254761; }\n@media (min-width: 640px) {\n  .container { grid-template-columns: 1fr 1fr; }\n}',
-        note: L('A 639px si applica la base: una colonna. A 640px si applica anche la media query: due colonne. display e gap restano attivi in entrambi i casi.', 'At 639px the baseline applies: one column. At 640px the media query also applies: two columns. display and gap remain active in both cases.'),
+      scene: L('Una finestra che si allarga', 'A window getting wider'),
+      height: 200,
+      base: cardBase,
+      controls: [choice('width', L('Larghezza della finestra', 'Window width'), '360', [
+        option('360', '360px', L('Un telefono', 'A phone')),
+        option('639', '639px', L('Manca un pixel', 'One pixel short')),
+        option('640', '640px', L('La soglia', 'The threshold')),
+      ])],
+      render: (s) => ({
+        html: cards,
+        css: `.${n.cards} {\n  display: grid;\n  gap: 12px;\n}\n@media (min-width: 640px) {\n  .${n.cards} {\n    grid-template-columns: 1fr 1fr;\n  }\n}`,
+        activeLines: Number(s.width) >= 640 ? [4, 5, 6, 7, 8] : [0, 1, 2, 3],
+        note: Number(s.width) >= 640
+          ? L('Con 640px la condizione diventa vera e le colonne sono due. Le regole di prima valgono ancora: la distanza tra le schede è la stessa.', 'At 640px the condition becomes true and there are two columns. The earlier rules still apply: the gap between the cards is the same.')
+          : L(`A ${s.width}px la condizione è falsa. Il browser salta il blocco @media e lascia una colonna.`, `At ${s.width}px the condition is false. The browser skips the @media block and keeps one column.`),
       }),
-      inspect: (doc) => [reading('Viewport', `${doc.defaultView.innerWidth}px`), reading('min-width: 640px', doc.defaultView.matchMedia('(min-width: 640px)').matches ? L('vera', 'true') : L('falsa', 'false'))],
+      inspect: (doc) => [reading(L('Finestra', 'Window'), `${doc.defaultView.innerWidth}px`), reading('min-width: 640px', doc.defaultView.matchMedia('(min-width: 640px)').matches ? L('vera', 'true') : L('falsa', 'false'))],
+    },
+    debug: {
+      scene: L('L’avviso che non vuole diventare verde', 'The notice that refuses to turn green'),
+      height: 90,
+      controls: [choice('fix', L('Che cosa provi?', 'What do you try?'), 'none', [
+        option('none', L('Niente, guardo', 'Nothing, just look')),
+        option('value', L('Cambio il colore', 'Change the color')),
+        option('important', L('Aggiungo !important', 'Add !important')),
+        option('name', L('Ricontrollo il nome', 'Check the name again')),
+      ])],
+      render: (s) => {
+        const selector = s.fix === 'name' ? n.notice : L('aviso', 'notce');
+        const value = { value: 'limegreen', important: 'darkgreen !important' }[s.fix] || 'darkgreen';
+        return {
+          html: `<p class="${n.notice}">${text.notice}</p>`,
+          css: `p {\n  color: sienna;\n}\n.${selector} {\n  color: ${value};\n}`,
+          activeLines: [s.fix === 'name' ? 3 : 4],
+          note: ({
+            none: L('L’avviso è ancora marrone. Leggi il selettore lettera per lettera e confrontalo con l’HTML.', 'The notice is still brown. Read the selector letter by letter and compare it with the HTML.'),
+            value: L('Ancora marrone. Il valore andava già bene: la regola non raggiunge nessun elemento.', 'Still brown. The value was fine already: the rule reaches no element.'),
+            important: L('Ancora marrone. !important dà più forza a una regola, ma questa non sta colpendo niente.', 'Still brown. !important gives a rule more force, but this one is not hitting anything.'),
+            name: L('Mancava una lettera nel nome della classe. Ora il selettore trova l’avviso.', 'The class name was missing a letter. Now the selector finds the notice.'),
+          })[s.fix],
+        };
+      },
+    },
+    position: {
+      scene: L('Un’etichetta sulla crostata', 'A badge on the jam tart'),
+      height: 150,
+      base: `${cardBase}\n  .${n.badge} { padding: 2px 8px; background: darkgreen; color: white; font-size: 0.8rem; }`,
+      controls: [choice('position', L('position dell’etichetta', 'Badge position'), 'static', [
+        option('static', 'static', L('Sta in fila con gli altri', 'In line with the rest')),
+        option('absolute', 'absolute', L('Esce dalla fila', 'Leaves the line')),
+      ])],
+      render: (s) => ({
+        html: oneCard.replace('\n  <h3>', `\n  <div class="${n.badge}">${L('Novità', 'New')}</div>\n  <h3>`),
+        css: `.${n.card} {\n  position: relative;\n}\n.${n.badge} {\n  position: ${s.position};\n  top: 8px;\n  right: 8px;\n}`,
+        activeLines: [4],
+        note: s.position === 'static'
+          ? L('L’etichetta occupa una riga intera e spinge giù il titolo. top e right non hanno effetto.', 'The badge takes up a whole row and pushes the title down. top and right have no effect.')
+          : L('L’etichetta va nell’angolo e il titolo sale al suo posto, come se lei non ci fosse.', 'The badge goes to the corner and the title moves up, as if the badge were not there.'),
+      }),
+      inspect: (doc) => [reading(L('Distanza del titolo dall’alto', 'Title distance from the top'), `${Math.round(doc.querySelector('h3').getBoundingClientRect().top - doc.querySelector(`.${n.card}`).getBoundingClientRect().top)}px`)],
     },
     variables: {
-      scene: L('Una variabile, due paragrafi', 'One variable, two paragraphs'),
-      height: 110,
-      controls: [choice('color', '--accent', '#8bc9ef', colors)],
+      scene: L('Nome e prezzo, stesso colore', 'Name and price, same color'),
+      height: 120,
+      base: cardBase,
+      controls: [choice('color', '--accent', 'sienna', colors)],
       render: (s) => ({
-        html: '<p class="a">A</p>\n<p class="b">B</p>',
-        css: `:root { --accent: ${s.color}; }\n.a { color: var(--accent); }\n.b { color: var(--accent); }`,
+        html: `<article class="${n.card}">\n  <h3>${L('Pane di casa', 'House loaf')}</h3>\n  <p class="${n.price}">${L('4 € al chilo', '€4 per kilo')}</p>\n</article>`,
+        css: `:root { --accent: ${s.color}; }\nh3 { color: var(--accent); }\n.${n.price} { color: var(--accent); }`,
         activeLines: [0],
-        note: L(`--accent vale ${s.color}. Entrambi i paragrafi usano var(--accent), quindi ricevono lo stesso colore. Hai modificato una sola dichiarazione.`, `--accent is ${s.color}. Both paragraphs use var(--accent), so they receive the same color. You changed one declaration.`),
+        note: L('Hai cambiato una riga sola. Nome e prezzo leggono lì il loro colore e si aggiornano insieme.', 'You changed a single line. The name and the price both read their color from there and update together.'),
       }),
+    },
+    motion: {
+      scene: L('Una scheda che si solleva', 'A card that lifts'),
+      height: 150,
+      base: `${cardBase}\n  body { padding-top: 28px; }`,
+      controls: [
+        choice('transition', 'transition', 'none', [option('none', 'none', L('Scatta', 'It jumps')), option('transform 300ms ease', 'transform 300ms ease', L('Scivola', 'It glides'))]),
+        choice('raised', L('Posizione della scheda', 'Card position'), 'no', [option('no', L('A riposo', 'At rest')), option('yes', L('Sollevata', 'Lifted'))]),
+      ],
+      render: (s) => ({
+        html: s.raised === 'yes' ? oneCard.replace(`class="${n.card}"`, `class="${n.card} ${L('sollevata', 'lifted')}"`) : oneCard,
+        css: `.${n.card} {\n  transition: ${s.transition};\n}\n.${L('sollevata', 'lifted')} {\n  transform: translateY(-16px);\n}\n@media (prefers-reduced-motion: reduce) {\n  .${n.card} { transition: none; }\n}`,
+        activeLines: [1],
+        note: s.transition === 'none'
+          ? L('Senza transizione la scheda cambia posto di colpo. Prova a sollevarla e a rimetterla giù.', 'Without a transition the card changes place at once. Try lifting it and putting it back.')
+          : L('Il punto di arrivo è lo stesso, ma la scheda ci mette 300 millisecondi. Se hai chiesto al dispositivo di ridurre i movimenti, continua a scattare.', 'The destination is the same, but the card takes 300 milliseconds to get there. If your device is set to reduce motion, it still jumps.'),
+      }),
+      sync: (doc, s) => doc.querySelector(`.${n.card}`).classList.toggle(L('sollevata', 'lifted'), s.raised === 'yes'),
     },
   };
 }

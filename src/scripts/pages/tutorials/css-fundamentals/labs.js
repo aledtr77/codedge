@@ -2,18 +2,25 @@ import Prism from "./syntax.js";
 import { cssExperiments } from "./experiments.js";
 
 const words = {
-  it: { reset: "Ripristina", css: "CSS", html: "HTML dell’esempio", base: "Stili di base dell’anteprima", scaled: "Anteprima ridotta per entrare nello spazio disponibile. Le misure indicate sono in pixel CSS della finestra dell’esempio.", result: "Risultato spiegato", before: "Valore iniziale", changed: "Valore modificato", lines: "CSS dell’esempio" },
-  en: { reset: "Reset", css: "CSS", html: "Example HTML", base: "Preview base styles", scaled: "Preview scaled down to fit the available space. Measurements are CSS pixels in the example viewport.", result: "Result explained", before: "Initial value", changed: "Changed value", lines: "Example CSS" },
+  it: { reset: "Ripristina", css: "CSS", html: "HTML dell’esempio", base: "Stili di base dell’anteprima", scaled: "Anteprima ridotta per entrare nello spazio disponibile. Le misure indicate sono in pixel CSS della finestra dell’esempio.", result: "Che cosa è successo", before: "Valore iniziale", changed: "Valore modificato", lines: "CSS dell’esempio" },
+  en: { reset: "Reset", css: "CSS", html: "Example HTML", base: "Preview base styles", scaled: "Preview scaled down to fit the available space. Measurements are CSS pixels in the example viewport.", result: "What happened", before: "Initial value", changed: "Changed value", lines: "Example CSS" },
 };
 
 // Fixed examples only; no scripts run inside the previews. Each document has
 // an independent viewport, so media queries and relative units are real CSS.
 const baseCSS = `
-  html { color-scheme: dark; background: #0c111b; }
-  body { margin: 0; padding: 12px; color: #e4eaf2; font: 16px/1.5 system-ui, sans-serif; }
+  html { background: #fff8ec; }
+  body { margin: 0; padding: 12px; color: #3b2a20; font: 16px/1.5 Georgia, serif; }
   p { margin: 0; }
-  input { box-sizing: border-box; font: inherit; color: inherit; background: #182538; }
+  input { box-sizing: border-box; width: 100%; margin-bottom: 12px; font: inherit; }
 `;
+// The first preview shows what the browser does on its own, so it starts bare.
+const bareCSS = `
+  html { background: white; }
+`;
+// A bare "#section" inside srcdoc resolves against the guide's own address and
+// would load the guide inside its preview.
+const keepLinksInPreview = (html) => html.replaceAll('href="#', 'href="about:srcdoc#');
 
 function showCode(code, source, result) {
   code.replaceChildren();
@@ -68,7 +75,6 @@ export default function initCssLabs(savedStates = readTransferredStates()) {
     const body = document.createElement("div");
     body.className = "css-lab__interactive";
     body.innerHTML = `
-      <div class="css-lab__html"><strong>${w.html}</strong><pre tabindex="0" role="region" aria-label="HTML"><code></code></pre></div>
       <div class="css-lab__workspace">
         <div class="css-lab__visual">
           <div class="css-lab__window-bar"><span class="css-lab__window-dot" aria-hidden="true"></span><span class="css-lab__window-name"></span></div>
@@ -76,17 +82,20 @@ export default function initCssLabs(savedStates = readTransferredStates()) {
           <div class="css-lab__readings" aria-live="off"></div>
         </div>
         <div class="css-lab__tools">
+          <div class="css-lab__choose">
+            <form><div class="css-lab__controls"></div><button type="reset" class="css-lab__reset">↺ ${w.reset}</button></form>
+            <div class="css-lab__feedback"><strong>${w.result}</strong><p aria-live="polite" aria-atomic="true"></p></div>
+          </div>
           <div class="css-lab__source"><div class="css-lab__source-heading"><span>${w.css}</span><span class="css-lab__state"></span></div><pre tabindex="0" role="region" aria-label="${w.lines}"><code></code></pre></div>
-          <form><div class="css-lab__controls"></div><button type="reset" class="css-lab__reset">↺ ${w.reset}</button></form>
         </div>
+        <div class="css-lab__html"><strong>${w.html}</strong><pre tabindex="0" role="region" aria-label="HTML"><code></code></pre></div>
       </div>
       <p class="css-lab__scale-note" hidden>${w.scaled}</p>
-      <div class="css-lab__feedback"><strong>${w.result}</strong><p aria-live="polite" aria-atomic="true"></p></div>
       <details class="css-lab__base"><summary>${w.base}</summary><pre tabindex="0" role="region" aria-label="${w.base}"><code></code></pre></details>
     `;
     body.querySelector(".css-lab__window-name").textContent = experiment.scene;
-    body.querySelector(".css-lab__base code").textContent = baseCSS.trim();
-    if (key === "selectors") body.querySelector(".css-lab__base").remove();
+    const previewCSS = `${experiment.preserveBrowserStyles ? bareCSS : baseCSS}${experiment.base || ""}`;
+    body.querySelector(".css-lab__base code").textContent = previewCSS.trim().replace(/^ {2}/gm, "");
     body.querySelector("form").hidden = experiment.controls.length === 0;
     const controls = body.querySelector(".css-lab__controls");
     const syncControls = [];
@@ -184,7 +193,7 @@ export default function initCssLabs(savedStates = readTransferredStates()) {
       body.querySelector(".css-lab__scale-note").hidden = scale === 1;
       frame.style.width = `${width}px`;
       frame.style.height = `${experiment.height}px`;
-      const height = Math.max(experiment.height, Math.ceil(frame.contentDocument?.body?.getBoundingClientRect().height || 0));
+      const height = Math.max(experiment.height, Math.ceil(frame.contentDocument?.documentElement?.getBoundingClientRect().height || 0));
       frame.style.height = `${height}px`;
       frame.style.transform = `scale(${scale})`;
       frame.style.marginLeft = `${Math.max(0, (available - width * scale) / 2)}px`;
@@ -222,7 +231,7 @@ export default function initCssLabs(savedStates = readTransferredStates()) {
       experiment.bind?.(frame.contentDocument, change, state);
       update();
     });
-    frame.srcdoc = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${baseCSS}${experiment.base || ""}</style><style id="experiment">${initial.css}</style></head><body>${initial.html}</body></html>`;
+    frame.srcdoc = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${previewCSS}</style><style id="experiment">${initial.css}</style></head><body>${keepLinksInPreview(initial.html)}</body></html>`;
     body.querySelector("form").addEventListener("submit", (event) => event.preventDefault());
     body.querySelector("form").addEventListener("reset", (event) => {
       event.preventDefault();
