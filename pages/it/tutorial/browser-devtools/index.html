@@ -8,16 +8,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="/critical.css" />
-  <title>Browser e DevTools | Guida pratica | Codedge</title>
+  <title>DevTools: guarda dentro la pagina | Codedge</title>
   <meta
     name="description"
-    content="Guida pratica a browser e DevTools: inspector, console, Sources, Network, storage, Performance, Memory, Lighthouse e routine di debug front-end.">
+    content="Impara a usare le DevTools del browser con esempi dal vivo: Elements, Console, Network, Application e una routine semplice per capire perché una pagina non funziona.">
   <link rel="canonical" href="https://codedge.it/it/tutorial/browser-devtools/">
   <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
-  <meta property="og:title" content="Browser e DevTools | Guida pratica | Codedge" />
-  <meta property="og:description" content="Guida pratica a browser e DevTools: inspector, console, Sources, Network, storage, Performance, Memory, Lighthouse e routine di debug front-end." />
+  <meta property="og:title" content="DevTools: guarda dentro la pagina | Codedge" />
+  <meta property="og:description" content="Impara a usare le DevTools del browser con esempi dal vivo: Elements, Console, Network, Application e una routine semplice per capire perché una pagina non funziona." />
   <meta property="og:url" content="https://codedge.it/it/tutorial/browser-devtools/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Anteprima guida Browser e DevTools" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Browser e DevTools | Guida pratica | Codedge" />
-  <meta name="twitter:description" content="Guida pratica a browser e DevTools: inspector, console, Sources, Network, storage, Performance, Memory, Lighthouse e routine di debug front-end." />
+  <meta name="twitter:title" content="DevTools: guarda dentro la pagina | Codedge" />
+  <meta name="twitter:description" content="Impara a usare le DevTools del browser con esempi dal vivo: Elements, Console, Network, Application e una routine semplice per capire perché una pagina non funziona." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -46,10 +46,13 @@
     .guide-content .guide-subchapter li {
       max-width: 74ch;
     }
+    .guide-content {
+      --guide-pre-border: rgba(250, 196, 100, 0.18);
+    }
   </style>
 </head>
 
-<body>
+<body class="learning-guide">
   <header>
     <nav class="navbar" aria-label="Navigazione principale">
       <!-- Stub: la navbar servita viene interamente sostituita da src/partials/navbar.html
@@ -66,286 +69,695 @@
         <aside class="guide-toc" aria-label="Indice navigabile guida Browser e DevTools">
           <h2>Indice guida</h2>
           <ol class="guide-toc-list">
-            <li><a href="#chapter-01">Nota iniziale</a></li>
-            <li><a href="#chapter-02">1. Il browser non è una scatola nera</a></li>
-            <li><a href="#chapter-03">2. Inspector: HTML e CSS reali</a></li>
-            <li><a href="#chapter-04">3. Console: errori e prove rapide</a></li>
-            <li><a href="#chapter-05">4. Network: richieste, asset e API</a></li>
-            <li><a href="#chapter-06">5. Application: storage e cache</a></li>
-            <li><a href="#chapter-07">6. Sources, Performance, Memory e Lighthouse</a></li>
-            <li><a href="#chapter-08">7. Routine minima di debug</a></li>
-            <li><a href="#chapter-09">8. Da qui in poi</a></li>
-            <li><a href="#chapter-cheatsheet">9. Sintassi rapida (Cheat Sheet)</a></li>
-            <li><a href="#chapter-challenge">10. Sfida pratica: Mettiti alla prova</a></li>
-            <li><a href="#chapter-quiz">11. Verifica la preparazione (Quiz)</a></li>
-          </ol>
+<li><a href="#chapter-01">Nota iniziale</a></li>
+<li><a href="#chapter-open">1. Apri il cruscotto</a></li>
+<li><a href="#chapter-elements">2. Elements: provare i vestiti prima di comprarli</a></li>
+<li><a href="#chapter-cascade">3. Perché questa riga è barrata?</a></li>
+<li><a href="#chapter-box">4. Da dove arriva quello spazio?</a></li>
+<li><a href="#chapter-device">5. Vedere la pagina da telefono</a></li>
+<li><a href="#chapter-console">6. Console: leggere un errore con calma</a></li>
+<li><a href="#chapter-ask">7. Fare domande alla pagina</a></li>
+<li><a href="#chapter-network">8. Network: è arrivato tutto?</a></li>
+<li><a href="#chapter-application">9. Application: che cosa si ricorda il sito</a></li>
+<li><a href="#chapter-sources">10. Sources: il fermo immagine</a></li>
+<li><a href="#chapter-speed">11. Lighthouse: la pagella della pagina</a></li>
+<li><a href="#chapter-routine">12. Da dove comincio? La routine</a></li>
+<li><a href="#chapter-cheatsheet">13. Sintassi rapida (Cheat Sheet)</a></li>
+<li><a href="#chapter-challenge">14. Sfida pratica: ripara la pagina</a></li>
+<li><a href="#chapter-quiz">15. Quiz</a></li>
+</ol>
         </aside>
 
         <article class="guide-content" aria-label="Contenuto guida Browser e DevTools">
-          <section id="chapter-01" class="guide-block guide-chapter">
-            <div class="guide-intro-layout">
-              <div class="guide-intro-copy">
-                <p class="guide-intro-kicker">Guida pratica per leggere cosa succede nel front-end</p>
-                <h2>Nota iniziale</h2>
-              <section class="guide-subchapter">
-                <p>Quando una pagina non si comporta come ti aspetti, la tentazione è cambiare codice a caso finché qualcosa torna a posto.</p>
-                <p>Le DevTools servono proprio a evitare quel modo di lavorare. Ti aiutano a guardare il browser mentre interpreta HTML, CSS, JavaScript, immagini, richieste di rete e dati salvati.</p>
-                <p>Questa guida non vuole coprire ogni pannello in profondità. L'obiettivo è darti una routine semplice per capire dove guardare quando layout, script, immagini, chiamate API o prestazioni non funzionano.</p>
-              </section>
-              </div>
-              <figure class="guide-figure guide-figure--editorial">
-                <img src="/images/percorsi-apprendimento/browser-devtools/copertina-editoriale.webp" alt="Illustrazione di apertura della guida Browser e DevTools" decoding="async" width="864" height="1080">
-              </figure>
-            </div>
-          </section>
 
-          <section id="chapter-02" class="guide-block guide-chapter">
-            <h2>1. Il browser non è una scatola nera</h2>
-            <figure class="guide-figure">
-              <img src="/images/percorsi-apprendimento/browser-devtools/panoramica-browser-devtools.svg" alt="Panoramica dei pannelli principali delle DevTools del browser" loading="lazy" decoding="async" width="1200" height="520">
-              <figcaption>I pannelli principali servono a separare i problemi: struttura, stile, script, richieste, dati locali e prestazioni.</figcaption>
-            </figure>
-            <section class="guide-subchapter">
-              <p>Una pagina web non è solo il file che hai scritto. Nel browser diventa una combinazione viva di DOM, CSS calcolato, JavaScript eseguito, asset caricati e stato della sessione.</p>
-              <p>Per questo le DevTools sono fondamentali: mostrano la versione che il browser sta davvero usando, non solo quella che pensi di aver creato nel progetto.</p>
-              <p>All'inizio ti basta conoscere bene questi pannelli:</p>
-              <ul class="guide-list">
-                <li><strong>Elements</strong>: struttura HTML, classi, attributi e CSS applicato.</li>
-                <li><strong>Console</strong>: errori JavaScript, avvisi e prove veloci.</li>
-                <li><strong>Sources</strong>: file caricati, breakpoint e debug passo passo.</li>
-                <li><strong>Network</strong>: file caricati, richieste API, status code e tempi.</li>
-                <li><strong>Application</strong>: <a href="/it/risorse/glossario-js/?q=localStorage">localStorage</a>, <a href="/it/risorse/glossario-js/?q=sessionStorage">sessionStorage</a>, cookie, cache e service worker.</li>
-                <li><strong>Performance, Memory e Lighthouse</strong>: analisi più mirate su velocità, memoria e qualità generale.</li>
-              </ul>
-              <p>Non serve aprire tutto ogni volta. Serve sapere quale pannello risponde alla domanda che hai in testa.</p>
-            </section>
-          </section>
+<details class="guide-mobile-toc"><summary>Apri l’indice della guida</summary><nav aria-label="Apri l’indice della guida"><ol>
+<li><a href="#chapter-01">Nota iniziale</a></li>
+<li><a href="#chapter-open">1. Apri il cruscotto</a></li>
+<li><a href="#chapter-elements">2. Elements: provare i vestiti prima di comprarli</a></li>
+<li><a href="#chapter-cascade">3. Perché questa riga è barrata?</a></li>
+<li><a href="#chapter-box">4. Da dove arriva quello spazio?</a></li>
+<li><a href="#chapter-device">5. Vedere la pagina da telefono</a></li>
+<li><a href="#chapter-console">6. Console: leggere un errore con calma</a></li>
+<li><a href="#chapter-ask">7. Fare domande alla pagina</a></li>
+<li><a href="#chapter-network">8. Network: è arrivato tutto?</a></li>
+<li><a href="#chapter-application">9. Application: che cosa si ricorda il sito</a></li>
+<li><a href="#chapter-sources">10. Sources: il fermo immagine</a></li>
+<li><a href="#chapter-speed">11. Lighthouse: la pagella della pagina</a></li>
+<li><a href="#chapter-routine">12. Da dove comincio? La routine</a></li>
+<li><a href="#chapter-cheatsheet">13. Sintassi rapida (Cheat Sheet)</a></li>
+<li><a href="#chapter-challenge">14. Sfida pratica: ripara la pagina</a></li>
+<li><a href="#chapter-quiz">15. Quiz</a></li>
+</ol></nav></details>
+<section id="chapter-01" class="guide-block guide-chapter">
+<div class="guide-intro-layout">
+<div class="guide-intro-copy">
+<p class="guide-intro-kicker">Capire che cosa non va, senza tirare a indovinare</p>
+<h2>Nota iniziale</h2>
+<section class="guide-subchapter">
+<p>Quando in macchina si accende una spia, non smonti il motore. Guardi il cruscotto: benzina, olio, temperatura. La spia ti dice da dove cominciare.</p>
+<p>Anche il browser ha un cruscotto. Si chiama <strong>DevTools</strong> ed è già installato. Ti mostra perché un pulsante è storto, perché un’immagine manca o perché un clic non fa niente.</p>
+<p>Non devi imparare ogni pannello. Te ne bastano quattro o cinque, e di ognuno basta sapere a quale domanda risponde. Quasi ovunque trovi una finestra di prova: usala, qui non si rompe niente.</p>
+</section>
+</div>
+<figure class="guide-figure guide-figure--editorial">
+<img src="/images/percorsi-apprendimento/browser-devtools/copertina-editoriale.webp" alt="Copertina della guida alle DevTools." decoding="async" width="864" height="1080">
+</figure>
+</div>
+</section>
 
-          <section id="chapter-03" class="guide-block guide-chapter">
-            <h2>2. Inspector: HTML e CSS reali</h2>
-            <section class="guide-subchapter">
-              <p>Il pannello Elements è il punto di partenza quando qualcosa visivamente non torna: spazio, colore, allineamento, font, dimensioni, hover, classi mancanti.</p>
-              <p>La cosa più importante da capire è questa: non stai guardando il file HTML originale, ma il DOM dopo che il browser e JavaScript lo hanno costruito.</p>
-              <p>Usalo per rispondere a domande molto concrete:</p>
-              <ul class="guide-checklist">
-                <li>l'elemento esiste davvero nella pagina?</li>
-                <li>ha la classe che mi aspetto?</li>
-                <li>quale regola CSS sta vincendo?</li>
-                <li>una proprietà è barrata perché sovrascritta?</li>
-                <li>il box model spiega margini, padding o dimensioni strane?</li>
-              </ul>
-              <p>Una buona abitudine: prima ispezioni l'elemento, poi modifichi temporaneamente CSS e classi nelle DevTools. Quando hai capito la correzione, la riporti nel file vero.</p>
-            </section>
-          </section>
+<section id="chapter-open" class="guide-block guide-chapter">
+<h2>1. Apri il cruscotto</h2>
+<section class="guide-subchapter">
+<p>Fai clic destro su un punto qualsiasi di una pagina e scegli <strong>Ispeziona</strong>. Si apre un riquadro di lato o in basso: sono le DevTools.</p>
+<p>Puoi usare anche la tastiera: <kbd>F12</kbd> su Windows e Linux, <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> su Mac. Su Safari vanno prima attivate: Impostazioni, Avanzate, mostra le funzionalità per sviluppatori web.</p>
+<p>In alto ci sono le schede. Ognuna risponde a una domanda diversa.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-panels" aria-labelledby="explorer-panels-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-panels-title">Quattro schede, quattro domande</h3>
+<p>Scegli una scheda e guarda che cosa ti racconta della stessa pagina.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Quattro schede, quattro domande">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Elements</strong><small>Com’è fatta?</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Console</strong><small>Ci sono errori?</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Network</strong><small>È arrivato tutto?</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>Application</strong><small>Che cosa si ricorda?</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><div class="tool-window__code"><p>&lt;h1&gt;Orari dei treni&lt;/h1&gt;</p><p>&lt;button class="pulsante"&gt;Cerca&lt;/button&gt;</p></div></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab is-active">Console</span><span class="tool-window__tab">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><div class="tool-window__code"><p><span class="is-bad">ReferenceError: orari is not defined</span></p><p><span class="tool-window__hint">script.js:12</span></p></div></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab is-active">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Status</th></tr></thead><tbody><tr><td>index.html</td><td><span class="is-good">200</span></td></tr><tr><td>style.css</td><td><span class="is-good">200</span></td></tr><tr><td>treno.jpg</td><td><span class="is-bad">404</span></td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab">Network</span><span class="tool-window__tab is-active">Application</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Chiave</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>tema</td><td>scuro</td></tr><tr><td>stazione</td><td>Bologna</td></tr></tbody></table></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>La struttura e l’aspetto.</strong><p>Vedi l’HTML e il CSS che il browser sta usando adesso. Aprila quando qualcosa è storto, nascosto o del colore sbagliato.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>I messaggi di JavaScript.</strong><p>Se un pulsante non risponde, spesso qui c’è una riga rossa che spiega perché e dice dove guardare.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Le consegne.</strong><p>Ogni file che la pagina ha chiesto, con l’esito. Qui la foto del treno non è stata trovata.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="4"><strong>La memoria del sito.</strong><p>I dati che il sito ha salvato nel tuo browser. Utile quando la pagina si comporta come se fosse rimasta a ieri.</p></div>
+</div>
+</div>
+<p>Se le schede hanno un nome italiano, come Elementi o Rete, sono le stesse. Se non le vedi tutte, il simbolo <code>»</code> mostra quelle che non ci stanno.</p>
+</section>
+</section>
 
-          <section id="chapter-04" class="guide-block guide-chapter">
-            <h2>3. Console: errori e prove rapide</h2>
-            <section class="guide-subchapter">
-              <p>La Console è il posto in cui il browser ti parla in modo più diretto. Se JavaScript si rompe, spesso il primo indizio serio è lì.</p>
-              <p>Non limitarti a leggere "rosso = panico". Guarda tre cose: il messaggio, il file coinvolto e la riga indicata. Sono già una piccola mappa.</p>
-              <p>Puoi usarla anche per fare prove rapide:</p>
-              <pre><code class="language-javascript">document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"h1"</span><span class="token punctuation">)</span>
-document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">".button-simple"</span><span class="token punctuation">)</span><span class="token operator">?.</span>textContent
-localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">"tema"</span><span class="token punctuation">)</span></code></pre>
-              <p>Queste prove non sostituiscono il codice del progetto, ma ti aiutano a capire se il selettore è giusto, se un elemento esiste o se un dato è davvero salvato.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Quando un errore sembra oscuro</h3>
-              <p>Parti dal tipo di errore, non dalla paura che provoca.</p>
-              <dl class="guide-glossary">
-                <div>
-                  <dt>ReferenceError</dt>
-                  <dd>stai usando un nome che JavaScript non conosce in quel punto.</dd>
-                </div>
-                <div>
-                  <dt>TypeError</dt>
-                  <dd>stai facendo un'operazione su un valore del tipo sbagliato, spesso <code>null</code> o <code>undefined</code>.</dd>
-                </div>
-                <div>
-                  <dt>SyntaxError</dt>
-                  <dd>il codice non è scritto in una forma valida: parentesi, virgole, virgolette o struttura.</dd>
-                </div>
-              </dl>
-            </section>
-          </section>
+<section id="chapter-elements" class="guide-block guide-chapter">
+<h2>2. Elements: provare i vestiti prima di comprarli</h2>
+<section class="guide-subchapter">
+<p>In un negozio provi una giacca, ti guardi allo specchio e poi decidi. Se non ti piace la rimetti a posto. Elements è il camerino della pagina: cambi un colore o uno spazio e vedi subito l’effetto.</p>
+<p>A sinistra c’è l’HTML. Clicca un elemento e, nel riquadro <strong>Styles</strong>, trovi il CSS che lo riguarda. Fai clic su un valore per cambiarlo. Togli la spunta accanto a una riga per spegnerla.</p>
+<p>La freccia in alto a sinistra nelle DevTools è comodissima: premila, poi clicca un punto della pagina. Ti porta dritto al suo codice.</p>
+<div class="code-explorer" id="explorer-elements" aria-labelledby="explorer-elements-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-elements-title">Un pulsante nel camerino</h3>
+<p>Cambia i valori qui, come faresti nel riquadro Styles.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Un pulsante nel camerino">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Guarda</strong><small>Il pulsante com’è</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Prova</strong><small>Più aria e angoli morbidi</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Spegni</strong><small>Una riga alla volta</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>Ricarichi e sparisce tutto</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__card">
+<div class="code-explorer__card-header"><i class="fas fa-code" aria-hidden="true"></i><span>Quello che hai scritto</span></div>
+<div class="code-explorer__html code-explorer__panel is-active" data-piece="1">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>pulsante<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Prenota<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="2">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>pulsante<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Prenota<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="3">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>pulsante<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Prenota<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="4">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>pulsante<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Prenota<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<p class="code-explorer__label code-explorer__edit-label">CSS: modificalo qui</p>
+<pre class="code-explorer__code code-explorer__panel is-active" data-piece="1"><code class="language-css"><span class="token selector">.pulsante</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">inline-block</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">4px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="2"><code class="language-css"><span class="token selector">.pulsante</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">inline-block</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">14px 24px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
+  <span class="token property">border-radius</span><span class="token punctuation">:</span> <span class="token value">8px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="3"><code class="language-css"><span class="token selector">.pulsante</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">inline-block</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">14px 24px</span><span class="token punctuation">;</span>
+  <span class="token comment">/* background-color: #1e3a5f; */</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="4"><code class="language-css"><span class="token selector">.pulsante</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">inline-block</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">4px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button type="button" class="code-explorer__reset">Ripristina il codice</button>
+</div>
+<div class="code-explorer__card code-explorer__page">
+<div class="code-explorer__card-header"><i class="fas fa-eye" aria-hidden="true"></i><span class="code-explorer__page-title">Che cosa succede</span></div>
+<div class="code-explorer__viewport"></div>
+</div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Il testo è appiccicato ai bordi.</strong><p>La riga che conta è <code>padding: 4px</code>. Prova a scrivere 20px.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Due modifiche, subito visibili.</strong><p>Il file del sito non è cambiato. Stai solo guardando come starebbe.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Senza quella riga lo sfondo sparisce.</strong><p>Nelle DevTools basta togliere la spunta. È il modo più rapido per scoprire a che cosa serve una riga che non conosci.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>Il pulsante è tornato come prima.</strong><p>Le modifiche nelle DevTools durano fino a quando ricarichi la pagina, e le vedi solo tu. Quando hai trovato i valori giusti, copiali nel tuo file CSS.</p></div>
+</div>
+</div>
+</section>
+</section>
 
-          <section id="chapter-05" class="guide-block guide-chapter">
-            <h2>4. Network: richieste, asset e API</h2>
-            <figure class="guide-figure">
-              <img src="/images/percorsi-apprendimento/browser-devtools/workflow-network-browser.svg" alt="Schema del percorso di una richiesta dal browser al server e ritorno" loading="lazy" decoding="async" width="1200" height="500">
-              <figcaption>Network mostra cosa viene richiesto, cosa risponde il server e quanto tempo serve.</figcaption>
-            </figure>
-            <section class="guide-subchapter">
-              <p>Quando immagini, CSS, script o dati non arrivano, il pannello Network è spesso più utile della Console.</p>
-              <p>Qui puoi vedere ogni richiesta fatta dalla pagina: file statici, font, immagini, fetch verso API, risposte JSON, redirect e fallimenti.</p>
-              <p>I controlli più importanti sono pochi:</p>
-              <ul class="guide-list">
-                <li><strong>Status</strong>: <code>200</code> ok, <code>404</code> non trovato, <code>500</code> errore server, <code>403</code> accesso negato.</li>
-                <li><strong>Type</strong>: ti dice se è document, script, stylesheet, image, fetch o altro.</li>
-                <li><strong>Preview/Response</strong>: ti mostra cosa è arrivato davvero.</li>
-                <li><strong>Headers</strong>: utile per URL, metodo, content type, cache e autorizzazioni.</li>
-              </ul>
-              <p>Se una chiamata API "non funziona", prima controlla se parte davvero. Poi guarda URL, status code e risposta. Solo dopo ha senso tornare al codice.</p>
-            </section>
-          </section>
+<section id="chapter-cascade" class="guide-block guide-chapter">
+<h2>3. Perché questa riga è barrata?</h2>
+<section class="guide-subchapter">
+<p>Nel riquadro Styles vedrai righe barrate. Pensa a una lista della spesa: «mele», poi qualcuno le cancella e scrive «pere». La prima voce si legge ancora, ma nessuno la compra.</p>
+<p>Una riga barrata è una regola che ha perso. Le DevTools mettono in alto quelle che vincono.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-struck" aria-labelledby="explorer-struck-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-struck-title">Chi decide il colore?</h3>
+<p>Cerca la riga barrata, poi leggi chi l’ha battuta.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Chi decide il colore?">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Una sola regola</strong><small>Nessuna sfida</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Vince l’ultima</strong><small>Stessa forza</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Vince il più preciso</strong><small>Due classi contro una</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>Barrata con un triangolo</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Styles</span><span class="tool-window__tab">Computed</span></div><div class="tool-window__body"><div class="tool-window__code"><p><strong>.pulsante</strong> {</p><p>&nbsp;&nbsp;color: white;</p><p>}</p></div></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Styles</span><span class="tool-window__tab">Computed</span></div><div class="tool-window__body"><div class="tool-window__code"><p><strong>.pulsante</strong> {</p><p>&nbsp;&nbsp;color: orange;</p><p>}</p><p><strong>.pulsante</strong> {</p><p>&nbsp;&nbsp;<del>color: white;</del></p><p>}</p></div></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Styles</span><span class="tool-window__tab">Computed</span></div><div class="tool-window__body"><div class="tool-window__code"><p><strong>.menu .pulsante</strong> {</p><p>&nbsp;&nbsp;color: orange;</p><p>}</p><p><strong>.pulsante</strong> {</p><p>&nbsp;&nbsp;<del>color: white;</del></p><p>&nbsp;&nbsp;padding: 14px;</p><p>}</p></div></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Styles</span><span class="tool-window__tab">Computed</span></div><div class="tool-window__body"><div class="tool-window__code"><p><strong>.pulsante</strong> {</p><p>&nbsp;&nbsp;<span class="is-warning">⚠</span> <del>colr: white;</del></p><p>}</p></div></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Il testo è bianco.</strong><p>Nessun’altra regola parla del colore, quindi vince questa.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Il testo è arancione.</strong><p>I due selettori sono uguali. In questo caso conta l’ordine nel file: vince quello scritto più in basso.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Il testo è arancione, il padding resta.</strong><p>Perde solo la riga che riguarda la stessa cosa. Il <code>padding</code> non ha rivali, quindi vale ancora.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>Qui non ha perso: è scritta male.</strong><p>Il triangolo giallo vuol dire che il browser non capisce la riga. Manca una lettera: <code>color</code>.</p></div>
+</div>
+</div>
+<p>E se la tua regola non compare affatto? Allora il selettore non trova l’elemento, oppure il file CSS non è arrivato. Per la seconda ipotesi c’è Network, tra poco.</p>
+</section>
+</section>
 
-          <section id="chapter-06" class="guide-block guide-chapter">
-            <h2>5. Application: storage e cache</h2>
-            <section class="guide-subchapter">
-              <p>Alcuni problemi non stanno nel codice appena scritto, ma nello stato che il browser conserva.</p>
-              <p>Il pannello Application ti aiuta a controllare:</p>
-              <ul class="guide-list">
-                <li><code>localStorage</code>: dati che restano anche dopo aver chiuso il browser;</li>
-                <li><code>sessionStorage</code>: dati validi per la sessione corrente;</li>
-                <li>cookie: spesso usati per preferenze, sessioni e tracciamento;</li>
-                <li>cache e service worker: possono servire file vecchi se configurati male.</li>
-              </ul>
-              <p>Se una modifica sembra ignorata, prova a ricaricare senza cache o a controllare se un service worker sta ancora servendo una versione precedente.</p>
-            </section>
-          </section>
+<section id="chapter-box" class="guide-block guide-chapter">
+<h2>4. Da dove arriva quello spazio?</h2>
+<section class="guide-subchapter">
+<p>Prendi un quadro appeso al muro. C’è la foto, il passepartout intorno, la cornice e la distanza dal quadro vicino. Ogni elemento della pagina è fatto così.</p>
+<div class="box-model"><div>margin<div>border<div>padding<div>contenuto</div></div></div></div></div>
+<p>Lo stesso disegno è nella scheda <strong>Computed</strong>, con le misure vere dell’elemento scelto. Passa il mouse sulle fasce: la zona corrispondente si colora nella pagina.</p>
+<ul class="guide-list"><li>Lo spazio è <strong>dentro</strong> lo sfondo colorato? È <code>padding</code>.</li><li>È <strong>fuori</strong>, tra un elemento e l’altro? Di solito è <code>margin</code>, o il <code>gap</code> del contenitore.</li><li>Non è tuo? Controlla il vicino: lo spazio potrebbe essere il suo.</li></ul>
+</section>
+</section>
 
-          <section id="chapter-07" class="guide-block guide-chapter">
-            <h2>6. Sources, Performance, Memory e Lighthouse</h2>
-            <section class="guide-subchapter">
-              <p>Questi pannelli sono molto utili, ma non sempre sono il primo posto da aprire. Conviene considerarli strumenti mirati, da usare quando la domanda è più precisa.</p>
-              <dl class="guide-glossary">
-                <div>
-                  <dt>Sources</dt>
-                  <dd>ti permette di vedere i file caricati dal browser, mettere breakpoint, fermare JavaScript e seguire il codice passo dopo passo.</dd>
-                </div>
-                <div>
-                  <dt>Performance</dt>
-                  <dd>serve quando una pagina sembra lenta: registra caricamento, rendering, script pesanti, layout e momenti in cui il thread principale è occupato.</dd>
-                </div>
-                <div>
-                  <dt>Memory</dt>
-                  <dd>diventa utile quando sospetti consumi anomali, leak o oggetti che restano in memoria anche dopo che non dovrebbero più servire.</dd>
-                </div>
-                <div>
-                  <dt>Lighthouse</dt>
-                  <dd>fa un audit rapido su performance, accessibilità, best practice e SEO. È una bussola, non una sentenza assoluta.</dd>
-                </div>
-              </dl>
-              <p>Per iniziare bene, la priorità resta capire Elements, Console e Network. Poi questi pannelli ti aiutano a fare un salto di qualità quando il problema non è più solo "non funziona", ma "perché è lento", "dove si blocca" o "cosa posso migliorare".</p>
-            </section>
-          </section>
+<section id="chapter-device" class="guide-block guide-chapter">
+<h2>5. Vedere la pagina da telefono</h2>
+<section class="guide-subchapter">
+<p>Le DevTools hanno un pulsante con un telefono e un tablet: premilo e la pagina si stringe come su uno schermo piccolo. La scorciatoia è <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>, su Mac <kbd>Cmd</kbd> al posto di <kbd>Ctrl</kbd>.</p>
+<p>È come provare se il divano passa dalla porta prima di portarlo su per le scale.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-device" aria-labelledby="explorer-device-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-device-title">Il divano passa dalla porta?</h3>
+<p>Muovi il cursore da largo a stretto.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Il divano passa dalla porta?">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Rigido</strong><small>width: 600px</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Affiancati</strong><small>display: flex</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Uno sotto l’altro</strong><small>@media (max-width: 500px)</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>Il mouse che non c’è</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__card">
+<div class="code-explorer__card-header"><i class="fas fa-code" aria-hidden="true"></i><span>Quello che hai scritto</span></div>
+<div class="code-explorer__html code-explorer__panel is-active" data-piece="1">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>orari<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Andata: ore 8:30, binario 4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Ritorno: ore 18:10, binario 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="2">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>orari<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Andata: ore 8:30, binario 4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Ritorno: ore 18:10, binario 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="3">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>orari<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Andata: ore 8:30, binario 4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Ritorno: ore 18:10, binario 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="4">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>orari<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Andata: ore 8:30, binario 4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Ritorno: ore 18:10, binario 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<p class="code-explorer__label code-explorer__edit-label">CSS: modificalo qui</p>
+<pre class="code-explorer__code code-explorer__panel is-active" data-piece="1"><code class="language-css"><span class="token selector">.orari</span> <span class="token punctuation">{</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> <span class="token value">600px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 
-          <section id="chapter-08" class="guide-block guide-chapter">
-            <h2>7. Routine minima di debug</h2>
-            <section class="guide-subchapter">
-              <p>Quando qualcosa non funziona, una routine semplice vale più di dieci tentativi casuali.</p>
-              <ol class="guide-number-list">
-                <li>Riproduci il problema con un passaggio preciso.</li>
-                <li>Apri Console e controlla errori o warning.</li>
-                <li>Se è un problema visivo, ispeziona l'elemento in Elements.</li>
-                <li>Se mancano dati o asset, passa a Network.</li>
-                <li>Se JavaScript si comporta in modo strano, usa Sources con un breakpoint.</li>
-                <li>Se la pagina è lenta, guarda Performance o Lighthouse.</li>
-                <li>Se il problema sembra "bloccato nel passato", controlla cache, storage e service worker.</li>
-                <li>Fai una modifica piccola, verifica, poi passa alla successiva.</li>
-              </ol>
-              <p>Questo metodo non rende i bug magicamente facili, ma ti impedisce di mischiare troppi problemi insieme.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Una checklist veloce</h3>
-              <ul class="guide-checklist">
-                <li>la pagina carica il CSS giusto?</li>
-                <li>il selettore JS trova davvero l'elemento?</li>
-                <li>la richiesta API parte e riceve una risposta?</li>
-                <li>l'URL dell'asset è corretto anche online?</li>
-                <li>un breakpoint in Sources conferma il flusso previsto?</li>
-                <li>Lighthouse segnala problemi reali o solo rifiniture?</li>
-                <li>la cache sta mostrando una versione vecchia?</li>
-              </ul>
-            </section>
-          </section>
+<span class="token selector">.orari p</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="2"><code class="language-css"><span class="token selector">.orari</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">flex</span><span class="token punctuation">;</span>
+  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 
-          <section id="chapter-09" class="guide-block guide-chapter">
-            <h2>8. Da qui in poi</h2>
-            <section class="guide-subchapter">
-              <p>Le DevTools diventano davvero utili quando smetti di vederle come un pannello tecnico e inizi a usarle come strumento di lettura.</p>
-              <p>Ogni volta che qualcosa non torna, il browser contiene già molti indizi: HTML reale, CSS calcolato, errori, richieste, tempi, dati salvati, file caricati e metriche.</p>
-              <p>Per consolidare il percorso, queste guide si incastrano bene:</p>
-              <ul class="guide-list">
-                <li><a href="/it/tutorial/vscode-essenziale/">VSCode essenziale</a>: per collegare debug, terminale e progetto locale.</li>
-                <li><a href="/it/tutorial/deploy-base/">Deploy base</a>: per capire cosa cambia quando la pagina passa online.</li>
-                <li><a href="/it/tutorial/git-pratico-senza-panico/">Git pratico senza panico</a>: per salvare progressi e tornare indietro quando serve.</li>
-                <li><a href="/it/tutorial/">Tutti i tutorial</a>: per seguire gli altri contenuti disponibili.</li>
-              </ul>
-            </section>
-          </section>
-        
-          <!-- SEZIONE QUIZ INTERATTIVO -->
-          
-          <!-- SEZIONE SINTASSI RAPIDA / CHEAT SHEET -->
-          <section id="chapter-cheatsheet" class="guide-block guide-chapter">
-            <h2>9. Sintassi rapida (Cheat Sheet)</h2>
-            <section class="guide-subchapter">
-              
-              <p>Ecco i pannelli diagnostici principali e quando usarli:</p>
-              <div class="table-wrapper">
-                <table class="guide-table">
-                  <thead>
-                    <tr>
-                      <th>Pannello</th>
-                      <th class="is-accent">Cosa analizza</th>
-                      <th>Caso d'uso principale</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="is-strong">Elements (Elementi)</td>
-                      <td>Struttura HTML (DOM) e stili CSS attivi.</td>
-                      <td>Modificare i colori o allineamenti CSS in tempo reale prima di scrivere il codice sorgente.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-strong">Console</td>
-                      <td>Errori, warning ed esecuzione JS.</td>
-                      <td>Verificare se ci sono errori bloccanti di caricamento o variabili non definite.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-strong">Network (Rete)</td>
-                      <td>Richieste HTTP di tutte le risorse del sito.</td>
-                      <td>Individuare immagini rotte (errore 404) o risorse pesanti che rallentano la pagina.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-strong">Application (Applicazione)</td>
-                      <td>LocalStorage, SessionStorage, Cookie.</td>
-                      <td>Ispezionare i dati salvati dal sito o cancellare i cookie di sessione per testare il login.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-    
-            </section>
-          </section>
+<span class="token selector">.orari p</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="3"><code class="language-css"><span class="token selector">.orari</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> <span class="token value">flex</span><span class="token punctuation">;</span>
+  <span class="token property">gap</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 
-          <!-- SEZIONE SFIDA PRATICA -->
-          <section id="chapter-challenge" class="guide-block guide-chapter">
-            <h2>10. Sfida pratica: Mettiti alla prova</h2>
-            <section class="guide-subchapter">
-              
-              <p>Metti in pratica le tue abilità di ispezione usando il tuo browser preferito:</p>
-              <div class="alert alert--note">
-                <strong>Obiettivo della sfida:</strong>
-                <p style="margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.6;">Fai un debug visivo modificando temporaneamente una regola CSS ed analizza le chiamate di rete attive.</p>
-                <strong>Istruzioni passo-passo:</strong>
-                <ol style="margin-top: 0.5rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6;">
-                  <li>Apri gli strumenti sviluppatori (<code class="language-text">F12</code>) su questa pagina web.</li>
-                  <li>Attiva lo strumento di selezione elementi ed evidenzia il titolo principale della guida.</li>
-                  <li>Nel pannello laterale degli stili CSS, aggiungi una regola temporanea <code class="language-css">color: red;</code> e verifica la modifica immediata dello stile a schermo.</li>
-                  <li>Spostati nel pannello *Network*, seleziona il filtro *Img* e ricarica la pagina (<code class="language-text">F5</code>) per controllare il caricamento di tutte le immagini della pagina con la rispettiva dimensione.</li>
-                </ol>
-              </div>
-    
-            </section>
-          </section>
+<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">max-width</span><span class="token punctuation">:</span> 500px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+  <span class="token selector">.orari</span> <span class="token punctuation">{</span>
+    <span class="token property">flex-direction</span><span class="token punctuation">:</span> <span class="token value">column</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
 
-          <section id="chapter-quiz" data-quiz-id="browser-devtools" class="guide-block guide-chapter quiz-section">
-            <h2>11. Verifica la tua preparazione (Quiz)</h2>
-            <p class="quiz-intro">Metti alla prova quello che hai imparato in questa guida con questo rapido test di 10 domande a scelta multipla.</p>
-            <div id="quiz-wrapper"></div>
-          </section>
+<span class="token selector">.orari p</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="4"><code class="language-css"><span class="token selector">.orari p</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">transparent</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.orari p:hover</span> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token value">white</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.orari p</span> <span class="token punctuation">{</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token value">12px</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token value">#1e3a5f</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button type="button" class="code-explorer__reset">Ripristina il codice</button>
+</div>
+<div class="code-explorer__card code-explorer__page">
+<div class="code-explorer__card-header"><i class="fas fa-eye" aria-hidden="true"></i><span class="code-explorer__page-title">Che cosa succede</span></div>
+<label class="code-explorer__width"><span>Larghezza della finestra</span><input type="range" min="280" max="800" step="10" value="360"><output>360px</output></label>
+<div class="code-explorer__viewport"></div>
+</div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Sotto i 600 pixel non ci sta più.</strong><p>Una misura fissa non segue lo schermo. Sul telefono compare lo scorrimento di lato.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Si stringono insieme allo schermo.</strong><p>Non esce più niente, ma da stretti i due riquadri diventano scomodi da leggere.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Sotto i 500 pixel cambia disposizione.</strong><p>Muovi il cursore vicino a 500 e cerca il punto esatto in cui scatta.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>Gli orari appaiono solo con il mouse sopra.</strong><p>Un telefono non ha il mouse. Il simulatore ti mostra le dimensioni, ma non è un telefono vero: prima di pubblicare, prova anche su uno reale.</p></div>
+</div>
+</div>
+</section>
+</section>
+
+<section id="chapter-console" class="guide-block guide-chapter">
+<h2>6. Console: leggere un errore con calma</h2>
+<section class="guide-subchapter">
+<p>Una riga rossa non è un rimprovero. È un biglietto lasciato sul tavolo: «qui è successo questo». Leggilo in tre pezzi: <strong>il tipo</strong>, <strong>il messaggio</strong>, <strong>la riga</strong>.</p>
+<p>Qui sotto gli errori sono veri. Leggi il messaggio, vai alla riga indicata e correggi: la console si aggiorna da sola.</p>
+<div class="code-explorer code-explorer--script" id="explorer-console" aria-labelledby="explorer-console-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-console-title">Quattro problemi da risolvere</h3>
+<p>Prova a trovare la correzione prima di leggere la spiegazione.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Quattro problemi da risolvere">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Un nome che non esiste</strong><small>ReferenceError</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Una cosa che manca</strong><small>TypeError</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Una frase a metà</strong><small>SyntaxError</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>Nessun errore, conto sbagliato</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__card">
+<div class="code-explorer__card-header"><i class="fas fa-code" aria-hidden="true"></i><span>Quello che hai scritto</span></div>
+<div class="code-explorer__html code-explorer__panel is-active" data-piece="1">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>insegna<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Chiuso<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="2">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>insegna<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Chiuso<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="3">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>insegna<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Chiuso<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="4">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>insegna<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Chiuso<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<p class="code-explorer__label code-explorer__edit-label">JavaScript: modificalo qui</p>
+<pre class="code-explorer__code code-explorer__panel is-active" data-piece="1"><code class="language-javascript"><span class="token keyword">const</span> prezzo <span class="token operator">=</span> <span class="token number">20</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>prezz<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="2"><code class="language-javascript"><span class="token keyword">const</span> insegna <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"#cartello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+insegna<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Aperto"</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="3"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Aperto"</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="4"><code class="language-javascript"><span class="token keyword">const</span> adulti <span class="token operator">=</span> <span class="token string">"2"</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> bambini <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>adulti <span class="token operator">+</span> bambini<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button type="button" class="code-explorer__reset">Ripristina il codice</button>
+</div>
+<div class="code-explorer__card code-explorer__page">
+<div class="code-explorer__card-header"><i class="fas fa-eye" aria-hidden="true"></i><span class="code-explorer__page-title">Che cosa succede</span></div>
+<div class="code-explorer__viewport"></div>
+<div class="code-explorer__console">
+<p class="code-explorer__label">Console</p>
+<ol class="code-explorer__log" role="log"></ol>
+<p class="code-explorer__quiet">Ancora nessun messaggio.</p>
+</div>
+<button type="button" class="code-explorer__restart">Riavvia la pagina</button>
+</div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>«Non conosco questo nome.»</strong><p>Quasi sempre è un errore di battitura. La variabile si chiama <code>prezzo</code>: aggiungi la lettera che manca nella riga 2.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>«Qui non c’è niente su cui lavorare.»</strong><p><code>null</code> vuol dire «non trovato». L’errore scatta alla riga 2, ma la causa è alla riga 1: nell’HTML l’id è <code>insegna</code>.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>«Non riesco nemmeno a leggerlo.»</strong><p>Manca la parentesi che chiude. Con questo errore non parte nessuna riga del file, neanche quelle giuste.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>Dovrebbe fare 3, invece scrive 21.</strong><p>JavaScript non si lamenta: <code>"2"</code> è un testo e <code>+</code> lo ha attaccato. Togli le virgolette. Console vuota non vuol dire che è tutto giusto.</p></div>
+</div>
+</div>
+<p>Se gli errori sono tanti, parti dal <strong>primo in alto</strong>. Spesso gli altri sono solo conseguenze, come una fila di tessere del domino.</p>
+</section>
+</section>
+
+<section id="chapter-ask" class="guide-block guide-chapter">
+<h2>7. Fare domande alla pagina</h2>
+<section class="guide-subchapter">
+<p>La Console non serve solo ad ascoltare. Puoi scriverci una riga di JavaScript, premere Invio e avere subito la risposta. È come chiedere a qualcuno in negozio: «ne avete ancora?».</p>
+<div class="code-explorer code-explorer--script" id="explorer-ask" aria-labelledby="explorer-ask-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-ask-title">Domande rapide</h3>
+<p>Nella Console vera puoi scrivere solo la parte tra le parentesi di <code>console.log</code>.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Domande rapide">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Che cosa c’è scritto?</strong><small>textContent</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Quanti sono?</strong><small>querySelectorAll</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Esiste?</strong><small>null vuol dire no</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>Un cambio che non resta</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__card">
+<div class="code-explorer__card-header"><i class="fas fa-code" aria-hidden="true"></i><span>Quello che hai scritto</span></div>
+<div class="code-explorer__html code-explorer__panel is-active" data-piece="1">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Linea 12<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>fermate<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Stazione<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Ospedale<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Mercato<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="2">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Linea 12<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>fermate<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Stazione<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Ospedale<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Mercato<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="3">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Linea 12<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>fermate<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Stazione<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Ospedale<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Mercato<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="4">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Linea 12<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>fermate<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Stazione<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Ospedale<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Mercato<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<p class="code-explorer__label code-explorer__edit-label">JavaScript: modificalo qui</p>
+<pre class="code-explorer__code code-explorer__panel is-active" data-piece="1"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"h3"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="2"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>document<span class="token punctuation">.</span><span class="token function">querySelectorAll</span><span class="token punctuation">(</span><span class="token string">"li"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>length<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="3"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"#fermate"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="4"><code class="language-javascript">document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"h3"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Linea 99"</span><span class="token punctuation">;</span></code></pre>
+<button type="button" class="code-explorer__reset">Ripristina il codice</button>
+</div>
+<div class="code-explorer__card code-explorer__page">
+<div class="code-explorer__card-header"><i class="fas fa-eye" aria-hidden="true"></i><span class="code-explorer__page-title">Che cosa succede</span></div>
+<div class="code-explorer__viewport"></div>
+<div class="code-explorer__console">
+<p class="code-explorer__label">Console</p>
+<ol class="code-explorer__log" role="log"></ol>
+<p class="code-explorer__quiet">Ancora nessun messaggio.</p>
+</div>
+<button type="button" class="code-explorer__restart">Riavvia la pagina</button>
+</div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Legge il testo del titolo.</strong><p>Cambia <code>h3</code> con <code>li</code>: ti risponde con la prima fermata.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Conta le fermate.</strong><p>Comodo quando un elenco sembra incompleto: scopri se le voci mancano davvero o sono solo nascoste.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Risposta: <code>null</code>, non c’è.</strong><p>Nell’HTML <code>fermate</code> è una classe, non un id. Metti un punto al posto di <code>#</code>, poi aggiungi <code>.children.length</code> dopo la parentesi: risponde 3.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>Il titolo è cambiato, ma solo per te.</strong><p>Anche dalla Console le modifiche spariscono quando ricarichi. E non incollare mai codice che non capisci: potrebbe rubare l’accesso ai tuoi account.</p></div>
+</div>
+</div>
+</section>
+</section>
+
+<section id="chapter-network" class="guide-block guide-chapter">
+<h2>8. Network: è arrivato tutto?</h2>
+<section class="guide-subchapter">
+<p>Al ristorante ordini tre piatti e ne arrivano due. Prima di dare la colpa al cuoco controlli il conto: il terzo è stato ordinato? Era finito? È ancora in cucina?</p>
+<p>Una pagina fa lo stesso: chiede al server l’HTML, i CSS, le immagini, i dati. Network è l’elenco degli ordini. Aprilo e <strong>poi ricarica la pagina</strong>, perché registra solo mentre è aperto.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-network" aria-labelledby="explorer-network-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-network-title">Il conto del ristorante</h3>
+<p>In ogni vista cerca la riga diversa dalle altre.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Il conto del ristorante">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Tutto bene</strong><small>200</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Non trovato</strong><small>404</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Server in difficoltà</strong><small>500</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>La riga che manca</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab is-active">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Status</th><th scope="col">Tempo</th></tr></thead><tbody><tr><td>index.html</td><td><span class="is-good">200</span></td><td>40 ms</td></tr><tr><td>style.css</td><td><span class="is-good">200</span></td><td>25 ms</td></tr><tr><td>spiaggia.jpg</td><td><span class="is-good">200</span></td><td>180 ms</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab is-active">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Status</th><th scope="col">Tempo</th></tr></thead><tbody><tr><td>index.html</td><td><span class="is-good">200</span></td><td>40 ms</td></tr><tr><td>style.css</td><td><span class="is-good">200</span></td><td>25 ms</td></tr><tr><td>spiaggia.jpeg</td><td><span class="is-bad">404</span></td><td>30 ms</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab is-active">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Status</th><th scope="col">Tempo</th></tr></thead><tbody><tr><td>index.html</td><td><span class="is-good">200</span></td><td>40 ms</td></tr><tr><td>style.css</td><td><span class="is-good">200</span></td><td>25 ms</td></tr><tr><td>prezzi</td><td><span class="is-bad">500</span></td><td>900 ms</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Elements</span><span class="tool-window__tab">Console</span><span class="tool-window__tab is-active">Network</span><span class="tool-window__tab">Application</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Status</th><th scope="col">Tempo</th></tr></thead><tbody><tr><td>index.html</td><td><span class="is-good">200</span></td><td>40 ms</td></tr><tr><td>style.css</td><td><span class="is-good">200</span></td><td>25 ms</td></tr></tbody></table></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Tre richieste, tre consegne.</strong><p><code>200</code> vuol dire «ecco qui». Se la pagina è sbagliata lo stesso, il problema non è la consegna.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Il piatto non è nel menù.</strong><p>Di solito il nome o la cartella sono sbagliati. Qui il file si chiama <code>spiaggia.jpg</code>, ma la pagina chiede <code>.jpeg</code>.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Problemi in cucina.</strong><p>La richiesta è giusta, ma il server si è rotto mentre rispondeva. Cambiare il CSS o l’HTML non serve.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>I dati <code>prezzi</code> non ci sono proprio.</strong><p>Nessuno li ha mai ordinati. La richiesta non è partita: torna alla Console, probabilmente c’è un errore prima.</p></div>
+</div>
+</div>
+<p>Clicca una riga per i dettagli: <strong>Headers</strong> mostra l’indirizzo chiesto, <strong>Response</strong> quello che è arrivato davvero.</p>
+<div class="table-wrapper table-wrapper--two-columns" tabindex="0" role="region" aria-label="Codici di stato"><table><thead><tr><th scope="col">Codice</th><th scope="col">In parole povere</th></tr></thead><tbody><tr><td>200</td><td>Ecco qui</td></tr><tr><td>301, 302</td><td>Si è spostato, ti porto là</td></tr><tr><td>304</td><td>Hai già la versione giusta</td></tr><tr><td>403</td><td>Non hai il permesso</td></tr><tr><td>404</td><td>Non esiste</td></tr><tr><td>500</td><td>Il server ha un problema</td></tr></tbody></table></div>
+</section>
+</section>
+
+<section id="chapter-application" class="guide-block guide-chapter">
+<h2>9. Application: che cosa si ricorda il sito</h2>
+<section class="guide-subchapter">
+<p>Il barista che ti conosce ti prepara «il solito» senza chiedere. Anche i siti lo fanno: salvano nel browser il tema scelto, il carrello, il fatto che sei già entrato.</p>
+<p>Se però «il solito» è cambiato, il sito va avanti con il ricordo vecchio. Nella scheda Application vedi quei ricordi e puoi cancellarli.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-memory" aria-labelledby="explorer-memory-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-memory-title">Dove finiscono i ricordi</h3>
+<p>Apri i tre cassetti, poi guarda che cosa succede se li svuoti.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Dove finiscono i ricordi">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Local storage</strong><small>Resta</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Session storage</strong><small>Fino a fine visita</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Cookies</strong><small>Viaggiano con te</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>La trappola</strong><small>Clear site data</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Local storage</span><span class="tool-window__tab">Session storage</span><span class="tool-window__tab">Cookies</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Chiave</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>tema</td><td>scuro</td></tr><tr><td>lingua</td><td>italiano</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Local storage</span><span class="tool-window__tab is-active">Session storage</span><span class="tool-window__tab">Cookies</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Chiave</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>passo</td><td>2 di 4</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Local storage</span><span class="tool-window__tab">Session storage</span><span class="tool-window__tab is-active">Cookies</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Chiave</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>sessione</td><td>a81f…</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Storage</span></div><div class="tool-window__body"><p>0 dati salvati</p><p class="tool-window__hint">Clear site data</p></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Un appunto sul frigorifero.</strong><p>Resta anche se chiudi il browser, finché qualcuno non lo toglie.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Il numero preso in farmacia.</strong><p>Vale per questa scheda del browser. Quando la chiudi, sparisce.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Il braccialetto del concerto.</strong><p>A ogni richiesta il browser lo mostra al server, che così sa chi sei senza chiederti di nuovo la password.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>Memoria pulita, ma devi rientrare.</strong><p>Cancella anche carrello e accesso. Per vedere il sito come un nuovo visitatore basta spesso una finestra in incognito.</p></div>
+</div>
+</div>
+<p>Hai cambiato un file ma vedi ancora quello vecchio? È la <strong>cache</strong>, la copia che il browser tiene per fare prima. Apri Network, spunta <strong>Disable cache</strong> e ricarica con le DevTools aperte.</p>
+</section>
+</section>
+
+<section id="chapter-sources" class="guide-block guide-chapter">
+<h2>10. Sources: il fermo immagine</h2>
+<section class="guide-subchapter">
+<p>Quando nello sport c’è un dubbio si guarda il replay: si ferma l’azione e si va avanti un fotogramma alla volta. Nella scheda <strong>Sources</strong> puoi fare lo stesso con JavaScript.</p>
+<p>Apri il file e clicca sul numero di una riga. Hai messo un <strong>breakpoint</strong>: quando il codice arriva lì, si ferma e ti mostra i valori.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-sources" aria-labelledby="explorer-sources-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-sources-title">Venti meno cinque fa venticinque?</h3>
+<p>Segui la riga evidenziata, un passo alla volta.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="Venti meno cinque fa venticinque?">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Il problema</strong><small>Il conto non torna</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Fermo</strong><small>Breakpoint alla riga 3</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Un passo</strong><small>Step over</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>Corretto</strong><small>Meno al posto di più</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Sources</span></div><div class="tool-window__body"><div class="tool-window__code"><p>1&nbsp;&nbsp;const prezzo = 20;</p><p>2&nbsp;&nbsp;const sconto = 5;</p><p>3&nbsp;&nbsp;const totale = prezzo + sconto;</p><p>4&nbsp;&nbsp;console.log(totale);</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Valori</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>prezzo</td><td>?</td></tr><tr><td>sconto</td><td>?</td></tr><tr><td>totale</td><td>25</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Sources</span></div><div class="tool-window__body"><div class="tool-window__code"><p>1&nbsp;&nbsp;const prezzo = 20;</p><p>2&nbsp;&nbsp;const sconto = 5;</p><p class="is-paused">3&nbsp;&nbsp;const totale = prezzo + sconto;</p><p>4&nbsp;&nbsp;console.log(totale);</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Valori</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>prezzo</td><td>20</td></tr><tr><td>sconto</td><td>5</td></tr><tr><td>totale</td><td>non ancora calcolato</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Sources</span></div><div class="tool-window__body"><div class="tool-window__code"><p>1&nbsp;&nbsp;const prezzo = 20;</p><p>2&nbsp;&nbsp;const sconto = 5;</p><p>3&nbsp;&nbsp;const totale = prezzo + sconto;</p><p class="is-paused">4&nbsp;&nbsp;console.log(totale);</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Valori</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>prezzo</td><td>20</td></tr><tr><td>sconto</td><td>5</td></tr><tr><td>totale</td><td><span class="is-bad">25</span></td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Sources</span></div><div class="tool-window__body"><div class="tool-window__code"><p>1&nbsp;&nbsp;const prezzo = 20;</p><p>2&nbsp;&nbsp;const sconto = 5;</p><p>3&nbsp;&nbsp;const totale = prezzo - sconto;</p><p class="is-paused">4&nbsp;&nbsp;console.log(totale);</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Valori</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Nome</th><th scope="col">Valore</th></tr></thead><tbody><tr><td>prezzo</td><td>20</td></tr><tr><td>sconto</td><td>5</td></tr><tr><td>totale</td><td><span class="is-good">15</span></td></tr></tbody></table></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Con lo sconto dovrebbe fare 15.</strong><p>Nessun errore in Console. Per capire dove si sbaglia, fermiamo il codice alla riga 3.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Fin qui è tutto giusto.</strong><p>La riga evidenziata non è ancora stata eseguita. I due numeri di partenza sono corretti.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>L’errore è nella riga appena passata.</strong><p>Il totale è diventato 25 proprio lì. Guarda bene il segno.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="4"><strong>Ora il conto torna.</strong><p>Non hai tirato a indovinare: hai visto il punto esatto in cui il valore si è rovinato.</p></div>
+</div>
+</div>
+</section>
+</section>
+
+<section id="chapter-speed" class="guide-block guide-chapter">
+<h2>11. Lighthouse: la pagella della pagina</h2>
+<section class="guide-subchapter">
+<p>Nella scheda <strong>Lighthouse</strong> premi un pulsante e dopo poco ricevi una pagella, con voti da 0 a 100 e consigli su come migliorare.</p>
+<div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Lighthouse</span></div><div class="tool-window__body"><p>Performance: <strong>55</strong> <span class="tool-window__meter"><span class="is-low"></span></span></p><p>Accessibility: <strong>95</strong> <span class="tool-window__meter"><span></span></span></p><p>Best Practices: <strong>95</strong> <span class="tool-window__meter"><span></span></span></p><p>SEO: <strong>95</strong> <span class="tool-window__meter"><span></span></span></p></div></div>
+<p>Qui il punto debole è la velocità. Il voto non serve per vantarsi: leggi i consigli sotto. Spesso il primo è «immagini troppo pesanti». Il voto cambia un po’ a ogni prova, quindi non inseguire il singolo punto.</p>
+<p>Esistono anche <strong>Performance</strong>, che mostra che cosa rallenta la pagina, e <strong>Memory</strong>, che mostra se ne usa sempre di più. Ora ti basta sapere che ci sono.</p>
+</section>
+</section>
+
+<section id="chapter-routine" class="guide-block guide-chapter">
+<h2>12. Da dove comincio? La routine</h2>
+<section class="guide-subchapter">
+<p>Hai perso le chiavi di casa: non butti all’aria tutto. Ripensi all’ultima volta che le avevi, poi controlli un posto alla volta. Con una pagina rotta fai uguale.</p>
+<ol class="guide-list"><li><strong>Rifallo succedere.</strong> Che cosa hai premuto? Succede sempre?</li><li><strong>Apri Console.</strong> C’è del rosso? Parti dal primo errore.</li><li><strong>Apri Network e ricarica.</strong> Manca qualcosa? C’è un 404?</li><li><strong>Apri Elements.</strong> L’elemento c’è? La regola giusta sta vincendo?</li><li><strong>Cambia una cosa sola, poi riprova.</strong> Se ne cambi tre insieme, non saprai quale ha funzionato.</li></ol>
+<div class="alert alert--warning">
+<strong>Bloccato? Spiegalo ad alta voce</strong>
+<p>«Mi aspettavo questo, invece succede quello.» Dirlo a qualcuno, o anche solo scriverlo, spesso basta per vedere l’errore.</p></div>
+</section>
+</section>
+
+<section id="chapter-cheatsheet" class="guide-block guide-chapter">
+<h2>13. Sintassi rapida (Cheat Sheet)</h2>
+<section class="guide-subchapter">
+<p>Parti da quello che vedi e apri la scheda giusta.</p>
+<div class="table-wrapper table-wrapper--two-columns" tabindex="0" role="region" aria-label="Dal sintomo alla scheda"><table><thead><tr><th scope="col">Che cosa vedi</th><th scope="col">Dove guardare</th></tr></thead><tbody><tr><td>Colore o spazio sbagliato</td><td>Elements → Styles</td></tr><tr><td>Un pulsante non risponde</td><td>Console</td></tr><tr><td>Un’immagine non si vede</td><td>Network, filtro Img</td></tr><tr><td>I dati non arrivano</td><td>Network, filtro Fetch/XHR</td></tr><tr><td>Vedo ancora la versione vecchia</td><td>Network → Disable cache</td></tr><tr><td>Il sito ricorda una scelta vecchia</td><td>Application</td></tr><tr><td>Un conto è sbagliato, senza errori</td><td>Sources, breakpoint</td></tr><tr><td>La pagina è lenta</td><td>Lighthouse</td></tr></tbody></table></div>
+</section>
+</section>
+
+<section id="chapter-challenge" class="guide-block guide-chapter">
+<h2>14. Sfida pratica: ripara la pagina</h2>
+<section class="guide-subchapter">
+<p>Un biglietto del cinema costa 8 euro. Ogni clic dovrebbe aggiungere un biglietto e aggiornare il totale. Invece non succede niente.</p>
+<p>I guasti sono due. Quando risolvi il primo, compare il secondo.</p>
+<ol class="guide-list"><li>Premi il pulsante e leggi la console.</li><li>Trova l’id sbagliato e correggilo.</li><li>Premi di nuovo: il totale di un biglietto è davvero 8?</li></ol>
+<div class="code-explorer code-explorer--script" id="explorer-challenge" aria-labelledby="explorer-challenge-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Esempio interattivo</p>
+<h3 id="explorer-challenge-title">La cassa del cinema</h3>
+<p>Prova da solo. Se ti blocchi, apri la seconda vista.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="La cassa del cinema">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Da riparare</strong><small>Due guasti</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Una soluzione</strong><small>Da confrontare con la tua</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__card">
+<div class="code-explorer__card-header"><i class="fas fa-code" aria-hidden="true"></i><span>Quello che hai scritto</span></div>
+<div class="code-explorer__html code-explorer__panel is-active" data-piece="1">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Biglietti del cinema<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>aggiungi<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Aggiungi un biglietto<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>totale<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Totale: 0 euro<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<div class="code-explorer__html code-explorer__panel" data-piece="2">
+<p class="code-explorer__label">HTML</p>
+<pre><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Biglietti del cinema<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>aggiungi<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Aggiungi un biglietto<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>totale<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Totale: 0 euro<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
+</div>
+<p class="code-explorer__label code-explorer__edit-label">JavaScript: modificalo qui</p>
+<pre class="code-explorer__code code-explorer__panel is-active" data-piece="1"><code class="language-javascript"><span class="token keyword">const</span> pulsante <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"#aggiungi"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> totale <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"#totalei"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> prezzo <span class="token operator">=</span> <span class="token string">"8"</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> biglietti <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+pulsante<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+  biglietti <span class="token operator">=</span> biglietti <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  totale<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Totale: "</span> <span class="token operator">+</span> biglietti <span class="token operator">+</span> prezzo <span class="token operator">+</span> <span class="token string">" euro"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class="code-explorer__code code-explorer__panel" data-piece="2"><code class="language-javascript"><span class="token keyword">const</span> pulsante <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"#aggiungi"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> totale <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"#totale"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> prezzo <span class="token operator">=</span> <span class="token string">"8"</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> biglietti <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+pulsante<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+  biglietti <span class="token operator">=</span> biglietti <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  totale<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Totale: "</span> <span class="token operator">+</span> biglietti <span class="token operator">*</span> prezzo <span class="token operator">+</span> <span class="token string">" euro"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button type="button" class="code-explorer__reset">Ripristina il codice</button>
+</div>
+<div class="code-explorer__card code-explorer__page">
+<div class="code-explorer__card-header"><i class="fas fa-eye" aria-hidden="true"></i><span class="code-explorer__page-title">Che cosa succede</span></div>
+<div class="code-explorer__viewport"></div>
+<div class="code-explorer__console">
+<p class="code-explorer__label">Console</p>
+<ol class="code-explorer__log" role="log"></ol>
+<p class="code-explorer__quiet">Ancora nessun messaggio.</p>
+</div>
+<button type="button" class="code-explorer__restart">Riavvia la pagina</button>
+</div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>Comincia dalla riga rossa.</strong><p>Il primo guasto si vede in console dopo un clic. Il secondo no: devi guardare il risultato.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>Un nome e un segno.</strong><p>L’id giusto è <code>totale</code>. E il totale è una moltiplicazione: con <code>+</code> i valori si attaccavano, come 1 e 8 che diventano 18.</p></div>
+</div>
+</div>
+<p>Poi fallo dal vero: apri le DevTools su questa pagina, scegli il titolo con la freccia e cambiagli colore. Ricarica e tutto torna com’era.</p>
+</section>
+</section>
+
+<section id="chapter-quiz" data-quiz-id="browser-devtools" class="guide-block guide-chapter quiz-section">
+<h2>15. Quiz</h2>
+<section class="guide-subchapter">
+<p class="quiz-intro">Dieci domande per vedere che cosa ti è rimasto.</p><div id="quiz-wrapper"></div>
+</section>
+</section>
+
+
 </article>
       </div>
     </section>

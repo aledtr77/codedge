@@ -13,9 +13,7 @@ import "@/scripts/components/navbar-loader.js";
 import "@/scripts/components/button.js";
 import "@/scripts/components/footer.js";
 
-import Prism from "prismjs";
-import initCodeExplorers from "@/scripts/components/code-explorer.js";
-import createJavaScriptPreview from "./preview.js";
+import initCodeExplorers from "@/scripts/components/code-explorer/index.js";
 
 import initGuideToc from "@/scripts/components/guide-toc.js";
 import initGuideQuiz from "@/scripts/components/guide-quiz.js";
@@ -25,8 +23,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initGuideToc();
   initGuideQuiz();
   initGuidePlayground();
-  initCodeExplorers({
-    highlight: (code) => Prism.highlight(code, Prism.languages.javascript, "javascript"),
-    createPreview: createJavaScriptPreview,
-  });
+  initCodeExplorers();
 });

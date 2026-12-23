@@ -13,6 +13,7 @@ const checks = [
   ['Security and offline behaviour', ['run', 'test:security']],
   ['CSS labs', ['run', 'test:css-labs']],
   ['JavaScript labs', ['run', 'test:js-labs']],
+  ['DevTools, Git and GitHub labs', ['run', 'test:tool-labs']],
   ['Language switching', ['run', 'i18n:swap']],
   ['Language preferences', ['run', 'test:language']],
   ['Accessibility', ['run', 'test:a11y']],

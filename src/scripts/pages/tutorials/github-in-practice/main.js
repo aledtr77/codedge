@@ -6,11 +6,17 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 
 import "@/styles/pages/tutorials/git-without-panic/index.css";
 import "@/styles/components/playground.css";
+import "@/styles/components/code-explorer.css";
+import "@/styles/components/tool-window.css";
+import "@/styles/components/git-lab.css";
 
 import "@/scripts/components/navbar.js";
 import "@/scripts/components/navbar-loader.js";
 import "@/scripts/components/button.js";
 import "@/scripts/components/footer.js";
+
+import initCodeExplorers from "@/scripts/components/code-explorer/index.js";
+import initGitLabs from "@/scripts/components/git-lab/index.js";
 
 import initGuideToc from "@/scripts/components/guide-toc.js";
 import initGuideQuiz from "@/scripts/components/guide-quiz.js";
@@ -20,4 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initGuideToc();
   initGuideQuiz();
   initGuidePlayground();
+  initCodeExplorers();
+  initGitLabs();
 });

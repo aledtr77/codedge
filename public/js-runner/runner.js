@@ -43,7 +43,7 @@
   // The sandbox forbids dialogs, which would also block every keystroke.
   window.alert = (message) => log("log", String(message));
 
-  // src/scripts/pages/tutorials/javascript-fundamentals/loop-guard.js puts a
+  // src/scripts/components/code-explorer/loop-guard.js puts a
   // call to this at the start of every loop body.
   const loopStopped = new Error("Loop stopped");
   let turns = 0;
@@ -54,7 +54,11 @@
     throw loopStopped;
   };
 
-  const withoutPrefix = (message) => message.replace(/^Uncaught (\(in promise\) )?/, "");
+  // A script added by hand reports its syntax errors with the name of the method
+  // that added it: the reader should see what the browser says on a normal page.
+  const withoutPrefix = (message) => message
+    .replace(/^Uncaught (\(in promise\) )?/, "")
+    .replace(/Failed to execute '\w+' on '\w+': (?=.)/, (prefix, position, whole) => (whole.startsWith("SyntaxError") ? "" : prefix));
   window.addEventListener("error", (event) => {
     if (event.error !== loopStopped) log("error", withoutPrefix(event.message), event.lineno);
   });

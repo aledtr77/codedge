@@ -8,16 +8,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="/critical.css" />
-  <title>Git pratico senza panico | Guida base | Codedge</title>
+  <title>Git senza panico: salvare, sbagliare, tornare indietro | Codedge</title>
   <meta
     name="description"
-    content="Guida pratica a Git per iniziare da zero: workflow quotidiano, commit chiari, branch, merge, remoti e recupero errori senza panico.">
+    content="Impara Git da zero con finestre in cui provare i comandi senza rischi: commit, branch, merge, conflitti e come tornare indietro quando sbagli.">
   <link rel="canonical" href="https://codedge.it/it/tutorial/git-pratico-senza-panico/">
   <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
-  <meta property="og:title" content="Git pratico senza panico | Guida base | Codedge" />
-  <meta property="og:description" content="Guida pratica a Git per iniziare da zero: workflow quotidiano, commit chiari, branch, merge, remoti e recupero errori senza panico." />
+  <meta property="og:title" content="Git senza panico: salvare, sbagliare, tornare indietro | Codedge" />
+  <meta property="og:description" content="Impara Git da zero con finestre in cui provare i comandi senza rischi: commit, branch, merge, conflitti e come tornare indietro quando sbagli." />
   <meta property="og:url" content="https://codedge.it/it/tutorial/git-pratico-senza-panico/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Anteprima guida Git pratico senza panico" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Git pratico senza panico | Guida base | Codedge" />
-  <meta name="twitter:description" content="Guida pratica a Git per iniziare da zero: workflow quotidiano, commit chiari, branch, merge, remoti e recupero errori senza panico." />
+  <meta name="twitter:title" content="Git senza panico: salvare, sbagliare, tornare indietro | Codedge" />
+  <meta name="twitter:description" content="Impara Git da zero con finestre in cui provare i comandi senza rischi: commit, branch, merge, conflitti e come tornare indietro quando sbagli." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -41,9 +41,18 @@
   <meta name="theme-color" content="#00A8FF" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    .guide-content .guide-subchapter p,
+    .guide-content .guide-subchapter li {
+      max-width: 74ch;
+    }
+    .guide-content {
+      --guide-pre-border: rgba(250, 196, 100, 0.18);
+    }
+  </style>
 </head>
 
-<body>
+<body class="learning-guide">
   <header>
     <nav class="navbar" aria-label="Navigazione principale">
       <!-- Stub: la navbar servita viene interamente sostituita da src/partials/navbar.html
@@ -60,763 +69,432 @@
         <aside class="guide-toc" aria-label="Indice navigabile guida Git">
           <h2>Indice guida</h2>
           <ol class="guide-toc-list">
-            <li><a href="#chapter-01">1. Prima di iniziare e storia di Git</a></li>
-            <li><a href="#chapter-02">2. Perché Git e GitHub</a></li>
-            <li><a href="#chapter-03">3. Modello mentale e aree di lavoro</a></li>
-            <li><a href="#chapter-04">4. Setup iniziale e primo repository</a></li>
-            <li><a href="#chapter-05">5. Workflow quotidiano e commit puliti</a></li>
-            <li><a href="#chapter-06">6. Branch merge e remoti</a></li>
-            <li><a href="#chapter-07">7. Recupero errori e reflog</a></li>
-            <li><a href="#chapter-08">8. Laboratorio guidato</a></li>
-            <li><a href="#chapter-09">9. Checklist e glossario</a></li>
-            <li><a href="#chapter-10">10. Git + AI in assistenza</a></li>
-            <li><a href="#chapter-11">11. Nota finale</a></li>
-            <li><a href="#chapter-cheatsheet">12. Sintassi rapida (Cheat Sheet)</a></li>
-            <li><a href="#chapter-challenge">13. Sfida pratica: Mettiti alla prova</a></li>
-            <li><a href="#chapter-quiz">14. Verifica la preparazione (Quiz)</a></li>
-          </ol>
+<li><a href="#chapter-01">Nota iniziale</a></li>
+<li><a href="#chapter-why">1. Perché serve Git</a></li>
+<li><a href="#chapter-areas">2. Scrivania, vassoio, archivio</a></li>
+<li><a href="#chapter-setup">3. Installare Git e presentarsi</a></li>
+<li><a href="#chapter-daily">4. Il giro di tutti i giorni</a></li>
+<li><a href="#chapter-gitignore">5. Quello che Git non deve vedere</a></li>
+<li><a href="#chapter-branch">6. I branch: una strada parallela</a></li>
+<li><a href="#chapter-merge">7. Il merge: unire le strade</a></li>
+<li><a href="#chapter-conflict">8. I conflitti: due versioni, decidi tu</a></li>
+<li><a href="#chapter-undo">9. Tornare indietro senza danni</a></li>
+<li><a href="#chapter-reflog">10. «Ho perso tutto»: quasi mai</a></li>
+<li><a href="#chapter-remote">11. E GitHub?</a></li>
+<li><a href="#chapter-ai">12. Git quando usi l’AI</a></li>
+<li><a href="#chapter-cheatsheet">13. Sintassi rapida (Cheat Sheet)</a></li>
+<li><a href="#chapter-challenge">14. Sfida pratica: fai tutto da solo</a></li>
+<li><a href="#chapter-quiz">15. Quiz</a></li>
+</ol>
         </aside>
 
         <article class="guide-content" aria-label="Contenuto guida Git">
-          <section id="chapter-01" class="guide-block guide-chapter">
-            <div class="guide-intro-layout">
-              <div class="guide-intro-copy">
-                <p class="guide-intro-kicker">Guida essenziale per iniziare da zero</p>
-                <h2>1. Prima di iniziare e storia di Git</h2>
-              <section class="guide-subchapter">
-                <h3>Prima di iniziare davvero</h3>
-                <p>Questa guida è pensata per chi parte da zero e vuole iniziare subito a usare Git in modo semplice, pratico e senza farsi schiacciare da spiegazioni troppo tecniche.</p>
-                <p>L’obiettivo non è trasformarti in un esperto in pochi giorni. L’obiettivo è molto più concreto: capire come funziona Git, iniziare a usarlo davvero in un progetto, evitare gli errori più comuni e costruire da subito un metodo di lavoro più ordinato.</p>
-                <p>Qui troverai i concetti fondamentali, i comandi davvero utili all’inizio e un piccolo percorso pratico per prendere confidenza con Git senza panico.</p>
-                <p>Per comprendere Git più a fondo esistono testi più completi, documentazioni ufficiali e molti altri strumenti validi. Ma soprattutto serve una cosa: pratica sul campo. Git si capisce davvero quando lo usi, sbagli, controlli, correggi e riprovi.</p>
-                <p>Se questa guida riuscirà a farti passare dal caos dei file sparsi a un modo di lavorare più chiaro e consapevole, allora avrà fatto il suo lavoro.</p>
-              </section>
-              </div>
-              <figure class="guide-figure guide-figure--editorial">
-                <img src="/images/percorsi-apprendimento/git-pratico-senza-panico/copertina-editoriale.webp" alt="Illustrazione di apertura della guida Git pratico senza panico" decoding="async" width="864" height="1080">
-              </figure>
-            </div>
-            <figure class="guide-figure">
-              <img src="/images/percorsi-apprendimento/git-pratico-senza-panico/panoramica-git-pratica.svg" alt="Panoramica del percorso Git con i blocchi fondamentali" loading="lazy" decoding="async" width="1200" height="520">
-              <figcaption>Panoramica rapida del percorso: dalla storia fino all'uso con AI in assistenza.</figcaption>
-            </figure>
-            <section class="guide-subchapter">
-              <h3>Da dove arriva Git</h3>
-              <p>Git nasce nel 2005 durante lo sviluppo del kernel Linux.</p>
-              <p>Il progetto Linux era enorme, distribuito e con una quantità enorme di modifiche continue. Serviva un sistema veloce, affidabile e robusto per gestire il lavoro.</p>
-              <p>Linus Torvalds, il creatore del kernel Linux, sviluppò Git con alcuni obiettivi molto chiari:</p>
-              <ul class="guide-list">
-                <li>velocità;</li>
-                <li>integrità dei dati;</li>
-                <li>capacità di lavorare bene anche su progetti molto grandi;</li>
-                <li>affidabilità.</li>
-              </ul>
-              <p>Questa origine spiega una cosa importante: Git non nasce come strumento pensato per coccolare il principiante. Nasce per reggere lavoro serio.</p>
-              <p>Ecco perché all’inizio può sembrare un po’ ruvido. Non perché sia fatto male, ma perché è stato progettato con priorità molto pratiche.</p>
-              <p>La buona notizia è che tu non hai bisogno di conoscere ogni angolo di Git per usarlo bene. Ti basta costruire un buon modello mentale e imparare bene il nucleo essenziale.</p>
-              <p>Oggi Git è lo standard di fatto nel controllo di versione. Viene usato da freelance, team, startup, grandi aziende e progetti open source giganteschi.</p>
-              <p>Impararlo non è tempo perso su uno strumento di nicchia. È una competenza centrale nel lavoro di sviluppo.</p>
-            </section>
-          </section>
-          <section id="chapter-02" class="guide-block guide-chapter">
-            <h2>2. Perché Git e GitHub</h2>
-            <section class="guide-subchapter">
-              <h3>Perché Git ti cambia il modo di lavorare</h3>
-              <p>Git è un sistema che tiene traccia delle modifiche fatte ai file di un progetto nel tempo.</p>
-              <p>Detto così sembra una definizione da manuale. In pratica significa questo: Git ti aiuta a lavorare senza perderti.</p>
-              <p>Quando non usi Git, spesso succede sempre la stessa scena. Crei una cartella progetto, poi ne fai una copia chiamata progetto-finale, poi una seconda chiamata progetto-finale-vero, poi magari progetto-finale-vero-definitivo. Dopo qualche giorno non sai più quale versione è quella giusta. Se qualcosa si rompe, non sai bene quando è successo. Se vuoi tornare indietro, ti arrangi come puoi.</p>
-              <p>Git nasce proprio per evitare questo caos.</p>
-              <p>Con Git il progetto non è più una massa confusa di file. Diventa una storia fatta di tappe. Ogni tappa importante può essere salvata con un commit. Ogni commit ha un messaggio che spiega cosa hai fatto. In questo modo non stai più lavorando alla cieca: stai costruendo una cronologia leggibile.</p>
-              <p>Git è utile anche se lavori da solo. Anzi, spesso all’inizio è utilissimo proprio per chi lavora da solo, perché mentre impari fai molte prove, sbagli, cambi idea, sistemi, rompi, ricostruisci. Avere uno strumento che ti permette di salvare tappe sensate e di recuperare una situazione stabile è una mano enorme.</p>
-              <p>Git ti dà soprattutto tre cose:</p>
-              <ul class="guide-list">
-                <li>sicurezza, perché puoi recuperare molto più spesso di quanto immagini;</li>
-                <li>ordine, perché le modifiche vengono registrate con senso;</li>
-                <li>libertà, perché puoi sperimentare senza la paura costante di distruggere tutto.</li>
-              </ul>
-              <p>La cosa importante da capire fin da subito è questa: Git non è solo una collezione di comandi. È un modo di pensare il progetto nel tempo.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Git e GitHub non sono la stessa cosa</h3>
-              <p>Questa è una delle confusioni più comuni.</p>
-              <p>Git e GitHub non sono la stessa cosa.</p>
-              <p>Git è il programma che lavora sul tuo computer e gestisce la cronologia del progetto.</p>
-              <p>GitHub è una piattaforma online che ospita repository Git e aggiunge funzioni come condivisione, backup remoto, collaborazione, pull request e visibilità pubblica.</p>
-              <p>Una metafora semplice può essere questa:</p>
-              <div class="guide-compare-grid">
-                <article class="guide-compare-card">
-                  <h4>Git</h4>
-                  <p>Git è il motore.</p>
-                </article>
-                <article class="guide-compare-card">
-                  <h4>GitHub</h4>
-                  <p>GitHub è il garage online.</p>
-                </article>
-              </div>
-              <figure class="guide-figure guide-figure--teaching">
-                <img src="/images/percorsi-apprendimento/git-pratico-senza-panico/git-vs-github-chiaro.svg" alt="Confronto semplice tra Git locale e GitHub remoto" loading="lazy" decoding="async" width="1200" height="560">
-                <figcaption>Visuale rapida: Git gestisce la storia sul tuo computer, GitHub la ospita e la sincronizza online.</figcaption>
-              </figure>
-              <p>Con Git puoi inizializzare un repository, creare commit, fare branch, fare merge e vedere la storia del progetto anche senza internet.</p>
-              <p>Con GitHub puoi pubblicare quella storia online, avere una copia remota, collaborare con altre persone e usare il repository anche come portfolio.</p>
-              <p>Questa distinzione è importante perché ti aiuta anche a capire meglio i problemi.</p>
-              <p>Se il problema riguarda i commit, la cronologia, i branch o i file locali, stai parlando di Git.</p>
-              <p>Se il problema riguarda sincronizzazione, push, pull, repository remoto o permessi, probabilmente stai parlando di GitHub o comunque di una piattaforma remota simile.</p>
-              <p>All’inizio la cosa migliore è questa: prima impari Git bene, poi GitHub diventa molto più semplice. Quando vuoi fare il passaggio alla parte online puoi continuare con la guida <a href="/it/tutorial/github-operativo/">GitHub operativo</a>.</p>
-            </section>
-          </section>
-          <section id="chapter-03" class="guide-block guide-chapter">
-            <h2>3. Modello mentale e aree di lavoro</h2>
-            <section class="guide-subchapter">
-              <h3>Il modello mentale giusto: snapshot, commit, hash e HEAD</h3>
-              <figure class="guide-figure">
-<img src="/images/percorsi-apprendimento/git-pratico-senza-panico/modello-mentale-git.svg" alt="Schema visuale dei concetti Snapshot Commit Hash e HEAD" loading="lazy" decoding="async" width="1200" height="520">
-<figcaption>Mappa visiva dei concetti base: snapshot, commit, hash, HEAD.</figcaption>
+
+<details class="guide-mobile-toc"><summary>Apri l’indice della guida</summary><nav aria-label="Apri l’indice della guida"><ol>
+<li><a href="#chapter-01">Nota iniziale</a></li>
+<li><a href="#chapter-why">1. Perché serve Git</a></li>
+<li><a href="#chapter-areas">2. Scrivania, vassoio, archivio</a></li>
+<li><a href="#chapter-setup">3. Installare Git e presentarsi</a></li>
+<li><a href="#chapter-daily">4. Il giro di tutti i giorni</a></li>
+<li><a href="#chapter-gitignore">5. Quello che Git non deve vedere</a></li>
+<li><a href="#chapter-branch">6. I branch: una strada parallela</a></li>
+<li><a href="#chapter-merge">7. Il merge: unire le strade</a></li>
+<li><a href="#chapter-conflict">8. I conflitti: due versioni, decidi tu</a></li>
+<li><a href="#chapter-undo">9. Tornare indietro senza danni</a></li>
+<li><a href="#chapter-reflog">10. «Ho perso tutto»: quasi mai</a></li>
+<li><a href="#chapter-remote">11. E GitHub?</a></li>
+<li><a href="#chapter-ai">12. Git quando usi l’AI</a></li>
+<li><a href="#chapter-cheatsheet">13. Sintassi rapida (Cheat Sheet)</a></li>
+<li><a href="#chapter-challenge">14. Sfida pratica: fai tutto da solo</a></li>
+<li><a href="#chapter-quiz">15. Quiz</a></li>
+</ol></nav></details>
+<section id="chapter-01" class="guide-block guide-chapter">
+<div class="guide-intro-layout">
+<div class="guide-intro-copy">
+<p class="guide-intro-kicker">Salvare, sbagliare e tornare indietro</p>
+<h2>Nota iniziale</h2>
+<section class="guide-subchapter">
+<p>Nei videogiochi salvi prima del mostro finale. Se va male riparti da lì, non dall’inizio. Git fa questo con i tuoi file: ogni volta che qualcosa funziona, salvi il punto. Se poi rompi tutto, torni indietro.</p>
+<p>In questa guida trovi finestre in cui dare i comandi e vedere dove finiscono i file. Puoi premere i pulsanti o scrivere tu. È tutto finto: non tocca il tuo computer e un pulsante ricomincia da capo.</p>
+<p>Non serve imparare tutto a memoria. Con sei o sette comandi fai quasi tutto.</p>
+</section>
+</div>
+<figure class="guide-figure guide-figure--editorial">
+<img src="/images/percorsi-apprendimento/git-pratico-senza-panico/copertina-editoriale.webp" alt="Copertina della guida a Git." decoding="async" width="864" height="1080">
 </figure>
-              <p>Per capire Git bene, devi prima capire quattro parole chiave.</p>
-              <h4>Snapshot</h4>
-              <p>Git ragiona per snapshot.</p>
-              <p>Detto nel modo più semplice possibile: lo snapshot è il contenuto dei file in un certo momento.</p>
-              <p>In pratica risponde a una domanda sola: adesso, in questo istante, com&#x27;è fatto il progetto?</p>
-              <p>Se in quel momento <code>index.html</code> contiene una hero nuova, <code>style.css</code> ha padding diversi e <code>main.js</code> non è cambiato, lo snapshot è esattamente quello stato dei file.</p>
-              <h4>Commit</h4>
-              <p>Il commit è l&#x27;evento storico che salva quello snapshot nella cronologia di Git.</p>
-              <p>Quindi snapshot e commit sono collegati, ma non sono la stessa cosa.</p>
-              <p>Lo snapshot è il contenuto. Il commit è il salvataggio ufficiale di quel contenuto nella storia del progetto, con messaggio, autore, data e hash.</p>
-              <p>Quando fai un commit, Git prende lo stato che hai preparato nello staging e lo registra come nuova tappa della cronologia.</p>
-              <p>Per esempio:</p>
-              <ul class="guide-list">
-                <li>Aggiunge la sezione servizi nella home</li>
-                <li>Corregge il menu mobile</li>
-                <li>Migliora il layout della hero su mobile</li>
-              </ul>
-              <p>La distinzione pratica è questa:</p>
-              <ul class="guide-list">
-                <li>snapshot = il contenuto dei file;</li>
-                <li>commit = l&#x27;evento storico che salva quel contenuto.</li>
-              </ul>
-              <p>Ed ecco il punto che all&#x27;inizio confonde quasi tutti: uno snapshot non lo tocchi quasi mai come oggetto separato.</p>
-              <p>Tu, nella pratica, tocchi i file, lo staging e i commit.</p>
-              <p>Per esempio:</p>
-              <ul class="guide-list">
-                <li>modifichi i file nel working tree;</li>
-                <li>metti nello staging quello che vuoi salvare;</li>
-                <li>fai un commit per registrare quello stato nella cronologia.</li>
-              </ul>
-              <p>In strumenti come VS Code, le righe colorate e le lettere sui file non sono lo snapshot: sono il modo con cui l&#x27;editor ti mostra le differenze e lo stato delle modifiche.</p>
-              <p>Se fai commit piccoli e chiari, la storia diventa leggibile.</p>
-              <h4>Hash</h4>
-              <p>Ogni commit ha un identificatore univoco chiamato hash.</p>
-              <p>Non devi impararlo a memoria. Ti basta sapere che Git usa questo codice per riferirsi in modo preciso a un commit specifico.</p>
-              <h4>HEAD</h4>
-              <p>HEAD è un puntatore. In parole semplici, indica dove ti trovi adesso nella cronologia.</p>
-              <p>Se sei sull’ultimo commit del branch main, HEAD punta lì.</p>
-              <p>Se fai un nuovo commit, HEAD si sposta avanti.</p>
-              <p>Se cambi branch, HEAD segue il branch su cui ti trovi.</p>
-              <h4>Riassunto semplice</h4>
-              <ul class="guide-list">
-                <li>snapshot = contenuto dei file fotografato in quel momento;</li>
-                <li>commit = salvataggio storico che registra quello snapshot;</li>
-                <li>hash = identificatore del commit;</li>
-                <li>HEAD = punto in cui ti trovi adesso.</li>
-              </ul>
-              <p>Quando questi concetti iniziano a essere chiari, Git smette di sembrare magia nera.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Working tree, staging area e repository</h3>
-              <figure class="guide-figure">
-<img src="/images/percorsi-apprendimento/git-pratico-senza-panico/aree-git-workflow.svg" alt="Diagramma del flusso Working tree Staging area Repository" loading="lazy" decoding="async" width="1200" height="500">
-<figcaption>Flusso pratico: dal file modificato al commit.</figcaption>
-</figure>
-              <p>Uno dei punti più importanti per un principiante è capire che in Git esistono tre zone.</p>
-              <h4>Working tree</h4>
-              <p>Il working tree è la tua cartella di lavoro reale. È il posto dove modifichi i file.</p>
-              <p>Per esempio:</p>
-              <ul class="guide-list">
-                <li>index.html</li>
-                <li>style.css</li>
-                <li>main.js</li>
-              </ul>
-              <h4>Staging area</h4>
-              <p>La staging area è una zona intermedia.</p>
-              <p>Qui prepari le modifiche che vuoi inserire nel prossimo commit.</p>
-              <p>È come un vassoio dove metti solo le cose pronte per essere spedite.</p>
-              <h4>Repository</h4>
-              <p>Il repository è la cronologia vera e propria dei commit già salvati.</p>
-              <h4>Perché la staging area è importante</h4>
-              <p>All’inizio può sembrare una complicazione inutile. In realtà è uno dei superpoteri di Git.</p>
-              <p>Ti permette di decidere con precisione cosa entra nel prossimo commit.</p>
-              <p>Esempio molto realistico:</p>
-              <p>Hai modificato style.css per sistemare la hero. Hai anche toccato main.js, ma lì stai ancora facendo una prova che non funziona bene.</p>
-              <p>Con Git puoi mettere in staging solo style.css e fare un commit pulito sul layout. main.js resta fuori finché non è pronto.</p>
-              <p>Questo ti permette di fare commit più chiari e una cronologia molto più leggibile.</p>
-              <h4>Immagine mentale utile</h4>
-              <p>Pensa così:</p>
-              <ul class="guide-list">
-                <li>working tree = scrivania;</li>
-                <li>staging area = vassoio prima della spedizione;</li>
-                <li>repository = archivio.</li>
-              </ul>
-              <p>Se questa immagine ti entra bene in testa, metà della confusione iniziale sparisce.</p>
-            </section>
-          </section>
-          <section id="chapter-04" class="guide-block guide-chapter">
-            <h2>4. Setup iniziale e primo repository</h2>
-            <section class="guide-subchapter">
-              <h3>Installazione e configurazione iniziale</h3>
-              <p>Installare Git oggi è abbastanza semplice.</p>
-              <p>Su Windows puoi usare Git for Windows.</p>
-              <p>Su macOS puoi usare Homebrew o gli strumenti Apple.</p>
-              <p>Su Linux lo trovi quasi sempre nei repository della distribuzione.</p>
-              <p>La prima cosa da fare dopo l’installazione è controllare che Git funzioni.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token parameter variable">--version</span></code></pre>
-              <p>Poi conviene impostare almeno nome ed email, perché Git userà questi dati nei commit.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> config <span class="token parameter variable">--global</span> user.name <span class="token string">"Il Tuo Nome"</span>
-<span class="token command">git</span> config <span class="token parameter variable">--global</span> user.email <span class="token string">"tuamail@example.com"</span>
-<span class="token command">git</span> config <span class="token parameter variable">--global</span> init.defaultBranch main</code></pre>
-              <p>Se usi Visual Studio Code, può essere utile anche impostarlo come editor predefinito:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> config <span class="token parameter variable">--global</span> core.editor <span class="token string">"code --wait"</span></code></pre>
-              <p>Per vedere la configurazione corrente:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> config <span class="token parameter variable">--list</span></code></pre>
-              <p>Questa fase è semplice ma importante. Meglio fare queste cose subito invece di arrivare al primo commit e scoprire che Git si lamenta perché mancano nome ed email.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Il primo repository da zero</h3>
-              <p>Qui iniziamo davvero.</p>
-              <p>Immagina di avere una cartella con un piccolo progetto, magari un sito statico.</p>
-              <p>Entri nella cartella e inizializzi Git.</p>
-              <pre><code class="language-bash"><span class="token command">cd</span> mio-progetto
+</div>
+</section>
+
+<section id="chapter-why" class="guide-block guide-chapter">
+<h2>1. Perché serve Git</h2>
+<section class="guide-subchapter">
+<p>Hai mai avuto una cartella così?</p>
+<div class="tool-window"><div class="tool-window__body"><div class="tool-window__code"><p>relazione.docx</p><p>relazione-finale.docx</p><p>relazione-finale-2.docx</p><p>relazione-finale-DAVVERO.docx</p></div></div></div>
+<p>Qual è quella buona? Che cosa cambia tra una e l’altra? Non lo sa più nessuno.</p>
+<p>Con Git il file resta uno solo. Accanto, Git tiene un diario: che cosa è cambiato, quando e perché. Ogni pagina del diario si chiama <strong>commit</strong>, e puoi tornare a ognuna.</p>
+<div class="compare"><div class="compare__item"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>
+<p><strong>Torni indietro</strong></p>
+<p>Ieri funzionava? Recuperi la versione di ieri.</p></div><div class="compare__item"><i class="fas fa-flask" aria-hidden="true"></i>
+<p><strong>Provi senza paura</strong></p>
+<p>Fai esperimenti a parte, senza toccare la versione buona.</p></div><div class="compare__item"><i class="fas fa-users" aria-hidden="true"></i>
+<p><strong>Lavori con altri</strong></p>
+<p>Ognuno fa la sua parte, poi Git mette insieme i pezzi.</p></div></div>
+</section>
+</section>
+
+<section id="chapter-areas" class="guide-block guide-chapter">
+<h2>2. Scrivania, vassoio, archivio</h2>
+<section class="guide-subchapter">
+<p>Tutto Git sta in tre posti. Immagina un ufficio.</p>
+<div class="compare"><div class="compare__item"><i class="fas fa-pen-ruler" aria-hidden="true"></i>
+<p><strong>La scrivania</strong></p>
+<p>I file su cui stai lavorando. Git la chiama <em>working tree</em>.</p></div><div class="compare__item"><i class="fas fa-inbox" aria-hidden="true"></i>
+<p><strong>Il vassoio</strong></p>
+<p>Quello che hai scelto di salvare. Git lo chiama <em>staging area</em>.</p></div><div class="compare__item"><i class="fas fa-box-archive" aria-hidden="true"></i>
+<p><strong>L’archivio</strong></p>
+<p>Quello che è salvato per davvero. Git lo chiama <em>repository</em>.</p></div></div>
+<p><code>git add</code> sposta dalla scrivania al vassoio. <code>git commit</code> porta il vassoio in archivio. Prova: premi i comandi uno dopo l’altro e guarda i file che si spostano.</p>
+<div class="git-lab" id="lab-first" aria-labelledby="lab-first-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-first-title">I tuoi primi due commit</h3>
+<p>Premi i comandi in ordine, oppure scrivili nel terminale.</p>
+</div>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git init</code> <small>Apri l’archivio</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git status</code> <small>Chiedi com’è la situazione</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git add index.html</code> <small>Un file sul vassoio</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Aggiungi la pagina iniziale"</code> <small>In archivio</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git add .</code> <small>Tutto il resto sul vassoio</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Aggiungi lo stile"</code> <small>In archivio</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git log --oneline</code> <small>Rileggi il diario</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Per ora è una cartella normale, con due file.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p>Perché il vassoio? Perché a volte hai cambiato tre cose e ne vuoi salvare una sola. Metti sul vassoio solo quella, e il commit resta ordinato.</p>
+</section>
+</section>
+
+<section id="chapter-setup" class="guide-block guide-chapter">
+<h2>3. Installare Git e presentarsi</h2>
+<section class="guide-subchapter">
+<p>Git si usa dal <strong>terminale</strong>, la finestra in cui scrivi i comandi. In VS Code la apri dal menu Terminale, Nuovo terminale. Controlla se Git c’è già:</p>
+<pre><code class="language-bash"><span class="token command">git</span> <span class="token parameter variable">--version</span></code></pre>
+<p>Se risponde con un numero, sei a posto. Altrimenti scaricalo da <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">git-scm.com</a> e lascia le opzioni come sono.</p>
+<p>Poi presentati. È come scrivere il nome sulla prima pagina del diario: serve a firmare i commit. Lo fai una volta sola.</p>
+<pre><code class="language-bash"><span class="token command">git</span> config <span class="token parameter variable">--global</span> user.name <span class="token string">"Il tuo nome"</span>
+<span class="token command">git</span> config <span class="token parameter variable">--global</span> user.email <span class="token string">"tu@esempio.it"</span>
+<span class="token command">git</span> config <span class="token parameter variable">--global</span> init.defaultBranch main
+<span class="token command">git</span> config <span class="token parameter variable">--global</span> pull.rebase <span class="token boolean">false</span></code></pre>
+<p>Le ultime due righe evitano sorprese: il ramo principale si chiamerà <code>main</code> e, quando scarichi il lavoro degli altri, Git lo unirà al tuo senza farti domande.</p>
+<p>Ora entra nella cartella del progetto con <code>cd</code> e apri l’archivio:</p>
+<pre><code class="language-bash"><span class="token command">cd</span> il-mio-sito
 <span class="token command">git</span> init</code></pre>
-              <p>Da quel momento quella cartella non è più solo una cartella. È diventata un repository Git.</p>
-              <p>Subito dopo conviene controllare lo stato:</p>
-              <h4>git status</h4>
-              <p>Questo comando è uno dei più importanti in assoluto. Ti dice:</p>
-              <ul class="guide-list">
-                <li>su quale branch sei;</li>
-                <li>quali file sono nuovi;</li>
-                <li>quali sono modificati;</li>
-                <li>quali sono pronti per il commit.</li>
-              </ul>
-              <p>Poi puoi aggiungere i file e fare il primo commit:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Primo commit: struttura iniziale del progetto"</span></code></pre>
-              <h4>Cosa hai fatto davvero</h4>
-              <p>Hai fatto quattro cose fondamentali:</p>
-              <ul class="guide-list">
-                <li>hai creato un repository locale;</li>
-                <li>hai controllato lo stato iniziale del progetto;</li>
-                <li>hai messo nello staging la versione attuale dei file che vuoi salvare;</li>
-                <li>hai creato il primo commit, che registra il primo snapshot del progetto nella cronologia.</li>
-              </ul>
-              <figure class="guide-figure guide-figure--teaching">
-                <img src="/images/percorsi-apprendimento/git-pratico-senza-panico/primo-repository-passi.svg" alt="Sequenza dei passaggi per creare il primo repository Git" loading="lazy" decoding="async" width="1200" height="480">
-                <figcaption>Sequenza minima da memorizzare: repository, controllo stato, staging, primo commit.</figcaption>
-              </figure>
-              <p>Questo passaggio va capito bene, perché lo ripeterai in ogni progetto futuro.</p>
-            </section>
-          </section>
-          <section id="chapter-05" class="guide-block guide-chapter">
-            <h2>5. Workflow quotidiano e commit puliti</h2>
-            <section class="guide-subchapter">
-              <h3>Il flusso pratico per fare un commit pulito</h3>
-              <p>La maggior parte del lavoro quotidiano con Git gira attorno a pochi comandi.</p>
-              <p>Se impari bene questi, hai già il cuore dell’uso pratico.</p>
-              <h4>git status</h4>
-              <p>Ti mostra la situazione attuale.</p>
-              <p>È il comando che ti impedisce di lavorare bendato.</p>
-              <p>Usalo spesso.</p>
-              <h4>git diff</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">diff</span></code></pre>
-              <p>Ti mostra le righe cambiate nei file non ancora staged. È il controllo più pratico prima di decidere cosa mettere nel commit.</p>
-              <h4>git add</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> style.css</code></pre>
-              <p>Serve a mettere nello staging la versione attuale dei file che vuoi includere nel prossimo commit.</p>
-              <p>Puoi usarlo su file specifici oppure, se ha senso, su tutto il progetto.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span></code></pre>
-              <p>Ma attenzione: git add . non è il male assoluto, però usato sempre senza pensare può mischiare modifiche che sarebbe meglio tenere separate.</p>
-              <h4>git commit</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Migliora il layout mobile della hero"</span></code></pre>
-              <p>Crea un commit nella cronologia usando quello che hai preparato in staging.</p>
-              <p>In altre parole: prende lo stato staged dei file, ne registra uno snapshot e lo salva come nuova tappa della storia.</p>
-              <h4>git log quando devi ricostruire la storia</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> log <span class="token parameter variable">--oneline</span> <span class="token parameter variable">--graph</span> <span class="token parameter variable">--decorate</span> <span class="token parameter variable">--all</span></code></pre>
-              <p>Non è un passaggio obbligatorio dopo ogni commit. È utile quando vuoi capire come si è evoluto il progetto o ritrovare una tappa precisa.</p>
-              <h4>Il flusso mentale giusto</h4>
-              <div class="guide-qa-card">
-                <p class="guide-question">Prima di fare add, chiediti: Quali modifiche voglio davvero salvare in questo commit?</p>
-                <p class="guide-question">Prima di fare commit, chiediti: Il messaggio racconta una cosa chiara?</p>
-              </div>
-              <figure class="guide-figure guide-figure--teaching">
-                <img src="/images/percorsi-apprendimento/git-pratico-senza-panico/workflow-quotidiano-git.svg" alt="Checklist visuale per preparare un commit Git pulito" loading="lazy" decoding="async" width="1200" height="560">
-                <figcaption>Mini procedura pratica: controlla lo stato, guarda il diff, aggiungi solo i file pronti e salva una tappa chiara.</figcaption>
-              </figure>
-              <p>Questa piccola abitudine cambia moltissimo la qualità del lavoro.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Come scrivere messaggi di commit che abbiano senso</h3>
-              <p>Il messaggio di commit è l’etichetta della tappa che stai aggiungendo alla cronologia.</p>
-              <p>Se il messaggio è chiaro, il futuro te capirà subito cosa hai fatto. Se è vago, la cronologia diventa un pantano.</p>
-              <h4>Messaggi buoni</h4>
-              <ul class="guide-list guide-list-good">
-                <li>Aggiunge la sezione servizi nella home</li>
-                <li>Corregge il bug del menu mobile</li>
-                <li>Migliora il contrasto dei pulsanti nel footer</li>
-                <li>Riorganizza i file della navbar</li>
-              </ul>
-              <h4>Messaggi deboli</h4>
-              <ul class="guide-list guide-list-bad">
-                <li>update</li>
-                <li>fix</li>
-                <li>varie cose</li>
-                <li>tentativo</li>
-                <li>boh</li>
-              </ul>
-              <h4>Regola pratica</h4>
-              <p>Un commit dovrebbe raccontare una sola intenzione.</p>
-              <p>Se per descriverlo ti viene da dire “ho fatto un po’ di tutto”, probabilmente hai accumulato troppe modifiche insieme.</p>
-              <p>Commit più piccoli e più chiari quasi sempre battono commit enormi e confusi.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>.gitignore spiegato bene</h3>
-              <p>.gitignore è il file in cui dici a Git quali file o cartelle ignorare.</p>
-              <p>Non tutto deve entrare nella cronologia.</p>
-              <p>In un progetto frontend tipico, spesso conviene ignorare cose come:</p>
-              <pre><code class="language-ignore"><span class="token value">node_modules/</span>
+<div class="alert alert--warning">
+<strong>Controlla di essere nella cartella giusta</strong>
+<p><code>git init</code> vale per la cartella in cui ti trovi e per tutto quello che contiene. Non darlo sul Desktop o nella cartella Documenti.</p></div>
+</section>
+</section>
+
+<section id="chapter-daily" class="guide-block guide-chapter">
+<h2>4. Il giro di tutti i giorni</h2>
+<section class="guide-subchapter">
+<p>Prima di uscire di casa controlli di avere chiavi, telefono e portafoglio. Dopo un po’ lo fai senza pensarci. Con Git è lo stesso: modifichi, guardi, salvi.</p>
+<div class="git-lab" id="lab-daily" aria-labelledby="lab-daily-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-daily-title">Modifica, guarda, salva</h3>
+<p>Il primo pulsante finge che tu abbia cambiato un file nell’editor.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step" data-action="edit index.html"><button type="button">Modifica index.html <small>Lavori come sempre</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git status</code> <small>Che cosa è cambiato?</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git diff</code> <small>Quali righe?</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git add index.html</code> <small>Questo lo tengo</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Cambia il titolo"</code> <small>Salvato</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git status</code> <small>Tutto a posto?</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">È tutto salvato. Comincia modificando un file.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p>Se hai un dubbio, scrivi <code>git status</code>. Non cambia niente e ti dice sempre dove sei.</p>
+<h3>Un messaggio che capirai tra sei mesi</h3>
+<p>Il messaggio è l’etichetta sul barattolo. «Roba» non aiuta nessuno, «Sugo, 12 marzo» sì. Di’ che cosa fa la modifica, in poche parole.</p>
+<div class="table-wrapper table-wrapper--two-columns" tabindex="0" role="region" aria-label="Messaggi a confronto"><table><thead><tr><th scope="col">Non aiuta</th><th scope="col">Aiuta</th></tr></thead><tbody><tr><td>modifiche</td><td>Aggiungi il numero di telefono</td></tr><tr><td>fix</td><td>Correggi il menu su telefono</td></tr><tr><td>ultima versione</td><td>Alleggerisci le foto della home</td></tr></tbody></table></div>
+<p>Quando salvare? Ogni volta che una piccola cosa funziona. Meglio dieci commit piccoli che uno enorme.</p>
+</section>
+</section>
+
+<section id="chapter-gitignore" class="guide-block guide-chapter">
+<h2>5. Quello che Git non deve vedere</h2>
+<section class="guide-subchapter">
+<p>Quando fai la valigia non ci metti il frigorifero, e nemmeno il PIN del bancomat scritto su un foglio. Anche in un progetto ci sono cose da lasciare fuori.</p>
+<p>Crea un file chiamato <code>.gitignore</code> e scrivi una riga per ogni cosa da ignorare:</p>
+<pre><code class="language-ignore"><span class="token comment"># Si reinstalla con npm install</span>
+<span class="token value">node_modules/</span>
+
+<span class="token comment"># Si ricrea a ogni build</span>
 <span class="token value">dist/</span>
-<span class="token value">.env</span>
-<span class="token value">.DS_Store</span>
-<span class="token value">Thumbs.db</span>
-<span class="token value">.vscode/</span></code></pre>
-              <h4>Perché è importante</h4>
-              <p>Un buon .gitignore:</p>
-              <ul class="guide-list">
-                <li>tiene pulita la cronologia;</li>
-                <li>evita rumore inutile;</li>
-                <li>riduce i rischi;</li>
-                <li>impedisce di versionare file sensibili per sbaglio.</li>
-              </ul>
-              <h4>Attenzione importante</h4>
-              <p>Se un file è già stato tracciato, aggiungerlo dopo a .gitignore non basta a farlo sparire dal repository.</p>
-              <p>In quel caso devi prima rimuoverlo dall’indice:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">rm</span> <span class="token parameter variable">--cached</span> nomefile</code></pre>
-              <p>Poi fai un commit.</p>
-              <p>Questo punto confonde tantissimi principianti.</p>
-            </section>
-          </section>
-          <section id="chapter-06" class="guide-block guide-chapter">
-            <h2>6. Branch merge e remoti</h2>
-            <section class="guide-subchapter">
-              <h3>Branch: cosa sono davvero</h3>
-              <figure class="guide-figure">
-<img src="/images/percorsi-apprendimento/git-pratico-senza-panico/branch-merge-git.svg" alt="Schema branch e merge" loading="lazy" decoding="async" width="1200" height="500">
-<figcaption>Branch e merge: lavori separato, integri quando pronto.</figcaption>
-</figure>
-              <p>Un branch è una linea di lavoro separata.</p>
-              <p>Ti permette di sviluppare una modifica senza sporcare subito il branch principale, che di solito si chiama main.</p>
-              <p>Per esempio, se vuoi provare una nuova navbar mobile, invece di lavorare direttamente su main puoi creare un branch dedicato.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> switch <span class="token parameter variable">-c</span> feature/navbar-mobile</code></pre>
-              <p>Da quel momento lavori lì dentro.</p>
-              <h4>Perché servono</h4>
-              <p>I branch ti permettono di:</p>
-              <ul class="guide-list">
-                <li>sperimentare senza caos;</li>
-                <li>separare meglio il lavoro;</li>
-                <li>tenere main più pulito;</li>
-                <li>unire il risultato solo quando è pronto.</li>
-              </ul>
-              <h4>Nomi utili per i branch</h4>
-              <ul class="guide-list">
-                <li><code>feature/navbar-mobile</code></li>
-                <li><code>fix/footer-link</code></li>
-                <li><code>refactor/cards-layout</code></li>
-                <li><code>docs/setup-guide</code></li>
-              </ul>
-              <p>Evita nomi confusi tipo prova, test2, nuovo, boh.</p>
-              <h4>Una cosa utile da sapere</h4>
-              <p>I branch non sono copie pesanti del progetto. Sono puntatori intelligenti alla storia. Per questo crearli è leggero e normale.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Merge e conflitti senza panico</h3>
-              <p>Quando hai finito di lavorare su un branch, puoi unirlo a main.</p>
-              <p>Questo si chiama merge.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> switch main
-<span class="token command">git</span> merge feature/navbar-mobile</code></pre>
-              <p>Se Git riesce a combinare tutto da solo, il merge fila via tranquillo.</p>
-              <p>Se invece due linee di lavoro hanno modificato la stessa parte di uno stesso file in modi incompatibili, nasce un conflitto.</p>
-              <h4>Il conflitto non è una tragedia</h4>
-              <p>Il conflitto non è Git che si rompe.</p>
-              <p>È Git che ti dice:</p>
-              <p>Qui non posso decidere da solo. Dimmi tu quale versione tenere.</p>
-              <p>Nel file vedrai marcatori di questo tipo:</p>
-              <pre><code class="language-markup">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nav</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>main-nav dark<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-=======
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nav</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>main-nav glass<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/header-style</code></pre>
-              <p>Tu devi leggere, capire le due versioni e scegliere cosa tenere oppure combinarle manualmente.</p>
-              <p>Poi salvi il file, lo aggiungi di nuovo e completi il processo:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> index.html
-<span class="token command">git</span> commit</code></pre>
-              <figure class="guide-figure guide-figure--teaching">
-                <img src="/images/percorsi-apprendimento/git-pratico-senza-panico/conflitto-merge-risoluzione.svg" alt="Conflitto Git tra branch main e branch alternativo sulla stessa riga" loading="lazy" decoding="async" width="1200" height="560">
-                <figcaption>Idea semplice: branch main e branch alternativo hanno cambiato la stessa riga; scegli una versione finale pulita e completi il commit.</figcaption>
-              </figure>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Remoti: clone, fetch, pull e push</h3>
-              <p>Un remoto è una copia del repository ospitata altrove, per esempio su GitHub.</p>
-              <p>Il nome convenzionale del remoto principale è spesso origin.</p>
-              <h4>Collegare un repository locale a GitHub</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> remote <span class="token function">add</span> origin https://github.com/tuonome/nome-repo.<span class="token command">git</span>
-<span class="token command">git</span> remote <span class="token parameter variable">-v</span>
-<span class="token command">git</span> push <span class="token parameter variable">-u</span> origin main</code></pre>
-              <h4>I quattro verbi da capire bene</h4>
-              <h4>clone</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> clone https://github.com/utente/progetto.<span class="token command">git</span></code></pre>
-              <p>Scarica in locale un repository remoto già esistente.</p>
-              <h4>fetch</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> fetch origin</code></pre>
-              <p>Aggiorna le informazioni dal remoto, ma senza integrare automaticamente nel branch corrente.</p>
-              <p>È molto utile perché ti fa vedere prima e decidere poi.</p>
-              <h4>pull</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> pull origin main</code></pre>
-              <p>Scarica e integra nel branch corrente.</p>
-              <p>Nella configurazione più comune equivale a fetch più merge. In alcuni workflow può integrare usando rebase, quindi è bene sapere come è configurato il tuo ambiente.</p>
-              <h4>push</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> push origin main</code></pre>
-              <p>Pubblica sul remoto i commit che hai fatto in locale.</p>
-              <figure class="guide-figure">
-<img src="/images/percorsi-apprendimento/git-pratico-senza-panico/remoti-git-sync.svg" alt="Schema repository locale e remoto" loading="lazy" decoding="async" width="1200" height="500">
-<figcaption>Schema riassuntivo dopo i verbi: push manda online, fetch controlla il remoto, pull scarica e integra.</figcaption>
-</figure>
-              <h4>Consiglio pratico</h4>
-              <p>All’inizio non usare pull come un pulsante automatico premuto a occhi chiusi. Meglio capire cosa stai facendo. A volte fetch prima di integrare ti dà più controllo e meno ansia.</p>
-            </section>
-          </section>
-          <section id="chapter-07" class="guide-block guide-chapter">
-            <h2>7. Recupero errori e reflog</h2>
-            <section class="guide-subchapter">
-              <h3>Tornare indietro: restore, reset e revert</h3>
-              <p>Questa è una delle zone che spaventa di più i principianti.</p>
-              <p>In realtà basta capire che questi tre comandi non fanno la stessa cosa.</p>
-              <h4>restore</h4>
-              <p>Serve soprattutto a scartare modifiche locali o a ripristinare un file.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> restore style.css</code></pre>
-              <p>Se hai pasticciato un file e vuoi annullare le modifiche locali non ancora committate, restore è spesso la scelta più semplice.</p>
-              <p>Di default <code>git restore style.css</code> riporta il file allo stato attualmente registrato nell'index. Se non hai nulla in staging, per un principiante questo di solito coincide con l'ultimo commit. Se vuoi essere esplicito puoi anche indicare la sorgente:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> restore <span class="token parameter variable">--source</span><span class="token operator">=</span>HEAD -- style.css</code></pre>
-              <h4>reset</h4>
-              <p>reset è più potente e più delicato.</p>
-              <p>Può spostare il puntatore della cronologia e, a seconda dell’opzione usata, influenzare staging area e working tree.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> reset <span class="token parameter variable">--soft</span> HEAD~1
-<span class="token command">git</span> reset <span class="token parameter variable">--hard</span> HEAD~1</code></pre>
-              <ul class="guide-list">
-                <li><code>--soft</code> torna indietro nella cronologia ma mantiene le modifiche nello staging;</li>
-                <li><code>--hard</code> riallinea cronologia, staging e working tree in modo drastico e può eliminare modifiche non salvate.</li>
-              </ul>
-              <p>Quindi: utile, ma da usare con cervello.</p>
-              <h4>revert</h4>
-              <p>revert è diverso.</p>
-              <p>Non cancella un commit dalla storia. Crea un nuovo commit che annulla l’effetto del commit scelto.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> revert abc1234</code></pre>
-              <p>Per questo è spesso la scelta più sicura quando la cronologia è già stata pubblicata.</p>
-              <h4>Schema mentale rapido</h4>
-              <ul class="guide-list">
-                <li>restore = scarto o ripristino file;</li>
-                <li>reset = riposiziono la cronologia;</li>
-                <li>revert = annullo un commit senza riscrivere il passato.</li>
-              </ul>
-              <figure class="guide-figure">
-<img src="/images/percorsi-apprendimento/git-pratico-senza-panico/recupero-errori-git.svg" alt="Confronto restore reset revert" loading="lazy" decoding="async" width="1200" height="520">
-<figcaption>Riassunto dopo la spiegazione: restore lavora sui file, reset sposta la cronologia, revert crea un commit di annullamento.</figcaption>
-</figure>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Reflog: il paracadute nascosto</h3>
-              <p>git reflog è uno dei comandi più rassicuranti di Git.</p>
-              <p>Registra i movimenti di HEAD e di altri riferimenti. In pratica ti aiuta a ritrovare punti della cronologia che sembravano spariti.</p>
-              <p>Molte volte quando uno dice “ho perso tutto”, Git risponde: “forse no”.</p>
-              <h4>Esempio</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> reflog
-<span class="token command">git</span> reset <span class="token parameter variable">--hard</span> HEAD@<span class="token punctuation">{</span><span class="token number">2</span><span class="token punctuation">}</span></code></pre>
-              <p>Con reflog guardi i movimenti recenti. Poi puoi decidere di tornare a un punto precedente.</p>
-              <p>Non è magia eterna e non sostituisce il buon senso, ma sapere che esiste cambia tantissimo il rapporto psicologico con Git.</p>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Errori classici dei principianti</h3>
-              <p>Chi inizia con Git inciampa spesso negli stessi punti.</p>
-              <ol class="guide-number-list">
-                <li><strong>Fare commit giganteschi.</strong> Se in un solo commit metti HTML, CSS, JavaScript, immagini, prove e cambiamenti scollegati, poi capire o correggere diventa molto più difficile.</li>
-                <li><strong>Usare messaggi vaghi.</strong> update non racconta niente.</li>
-                <li><strong>Lavorare sempre su main.</strong> Per modifiche piccole può anche capitare, ma come regola generale è molto meglio usare branch sensati.</li>
-                <li><strong>Dimenticare .gitignore.</strong> Poi ti ritrovi a tracciare roba inutile o sensibile.</li>
-                <li><strong>Usare pull senza capire.</strong> Meglio sapere almeno mentalmente che cosa sta entrando nel tuo progetto.</li>
-                <li><strong>Usare reset --hard con leggerezza.</strong> Quel comando non è una caramella.</li>
-                <li><strong>Andare nel panico davanti a un conflitto.</strong> Il conflitto non è la fine del mondo. È una scelta manuale che Git ti chiede.</li>
-                <li><strong>Non controllare status.</strong> git status è il tuo cruscotto. Se lo ignori, lavori mezzo bendato.</li>
-              </ol>
-            </section>
-          </section>
-          <section id="chapter-08" class="guide-block guide-chapter">
-            <h2>8. Laboratorio guidato</h2>
-            <section class="guide-subchapter">
-              <h3>Mini laboratorio guidato</h3>
-              <p>Facciamo un piccolo percorso realistico.</p>
-              <p>Immagina di avere una cartella con questi file:</p>
-              <ul class="guide-list">
-                <li>index.html</li>
-                <li>style.css</li>
-                <li>main.js</li>
-                <li>images/</li>
-              </ul>
-              <h4>Passo 1: inizializza Git</h4>
-              <pre><code class="language-bash"><span class="token command">cd</span> sito-vetrina
-<span class="token command">git</span> init
-<span class="token command">git</span> status</code></pre>
-              <h4>Passo 2: crea .gitignore se serve</h4>
-              <p>Per esempio, se è un progetto con build o dipendenze:</p>
-              <pre><code class="language-ignore"><span class="token value">node_modules/</span>
-<span class="token value">dist/</span>
+
+<span class="token comment"># Password e chiavi segrete</span>
 <span class="token value">.env</span></code></pre>
-              <h4>Passo 3: primo commit</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Primo commit: struttura iniziale del sito"</span></code></pre>
-              <h4>Passo 4: fai una modifica mirata</h4>
-              <p>Immagina di migliorare il titolo hero e il padding della navbar.</p>
-              <p>Controlla cosa è cambiato:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> status
-<span class="token command">git</span> <span class="token function">diff</span></code></pre>
-              <p>Se tutto è coerente:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> index.html style.css
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Aggiorna hero e migliora spacing della navbar"</span></code></pre>
-              <h4>Passo 5: crea un branch per una nuova funzione</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> switch <span class="token parameter variable">-c</span> feature/testimonials</code></pre>
-              <p>Aggiungi una nuova sezione e fai un commit dedicato:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> index.html
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Aggiunge markup sezione testimonials"</span></code></pre>
-              <p>Poi magari aggiungi lo stile:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> style.css
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Aggiunge stile responsive per testimonials"</span></code></pre>
-              <h4>Passo 6: torna su main e fai merge</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> switch main
-<span class="token command">git</span> merge feature/testimonials</code></pre>
-              <h4>Passo 7: collega GitHub e fai push</h4>
-              <pre><code class="language-bash"><span class="token command">git</span> remote <span class="token function">add</span> origin https://github.com/utente/sito-vetrina.<span class="token command">git</span>
-<span class="token command">git</span> push <span class="token parameter variable">-u</span> origin main</code></pre>
-              <h4>Cosa hai fatto davvero</h4>
-              <p>Hai già usato il cuore pratico di Git:</p>
-              <ul class="guide-list">
-                <li>init;</li>
-                <li>status;</li>
-                <li>add;</li>
-                <li>commit;</li>
-                <li>branch;</li>
-                <li>merge;</li>
-                <li>push.</li>
-              </ul>
-              <p>Se rifai questo laboratorio due o tre volte su progetti piccoli, inizi davvero a sentirti meno spaesato.</p>
-            </section>
-          </section>
-          <section id="chapter-09" class="guide-block guide-chapter">
-            <h2>9. Checklist e glossario</h2>
-            <section class="guide-subchapter">
-              <h3>Checklist di sopravvivenza</h3>
-              <h4>Prima di fare commit</h4>
-              <ul class="guide-checklist">
-                <li>Ho capito quali modifiche voglio davvero salvare.</li>
-                <li>Questo commit racconta una sola intenzione.</li>
-                <li>Il messaggio è chiaro.</li>
-                <li>Non sto includendo file inutili o sensibili.</li>
-                <li>Ho controllato git status o git diff.</li>
-              </ul>
-              <h4>Prima di fare push</h4>
-              <ul class="guide-checklist">
-                <li>Sto lavorando sul branch giusto.</li>
-                <li>La cronologia è sensata.</li>
-                <li>Non sto pubblicando roba rotta per sbaglio.</li>
-                <li>So cosa sto mandando sul remoto.</li>
-              </ul>
-              <h4>Quando qualcosa va storto</h4>
-              <ul class="guide-checklist">
-                <li>Non panico.</li>
-                <li>Leggo git status.</li>
-                <li>Cerco di capire dove sono: working tree, staging, repository o remoto.</li>
-                <li>Se ho paura di perdere qualcosa, controllo reflog.</li>
-                <li>Se la cronologia è già pubblica, valuto revert prima di fare danni peggiori.</li>
-              </ul>
-            </section>
-            <section class="guide-subchapter">
-              <h3>Glossario essenziale</h3>
-              <dl class="guide-glossary">
-                <div><dt>Repository</dt><dd>il progetto con la sua cronologia Git.</dd></div>
-                <div><dt>Commit</dt><dd>una tappa salvata nella storia.</dd></div>
-                <div><dt>Branch</dt><dd>una linea di sviluppo separata.</dd></div>
-                <div><dt>Merge</dt><dd>unione di due linee di lavoro.</dd></div>
-                <div><dt>Remote</dt><dd>copia del repository ospitata altrove.</dd></div>
-                <div><dt>Origin</dt><dd>nome convenzionale del remoto principale.</dd></div>
-                <div><dt>HEAD</dt><dd>puntatore alla posizione attuale nella cronologia.</dd></div>
-                <div><dt>Hash</dt><dd>identificatore univoco di un commit.</dd></div>
-                <div><dt>Staging area</dt><dd>zona intermedia tra modifiche locali e commit.</dd></div>
-                <div><dt>Working tree</dt><dd>i file reali su cui stai lavorando.</dd></div>
-              </dl>
-            </section>
-          </section>
-          <section id="chapter-10" class="guide-block guide-chapter">
-            <h2>10. Git + AI in assistenza</h2>
-            <section class="guide-subchapter">
-              <h3>Metodo pratico: manuale con criterio + AI in assistenza</h3>
-              <p>Il punto non è lasciare tutto in mano all&#x27;AI. Il punto è usare l&#x27;AI come copilota operativo, mentre tu tieni la direzione: intenzione del commit, confini, rischi, ordine logico.</p>
-              <p>Regola semplice: prima chiedi analisi e proposta, poi approvi azione. Così eviti commit sporchi, push impulsivi e correzioni dolorose.</p>
+<div class="alert alert--warning">
+<strong>Vale solo per i file nuovi</strong>
+<p>Se un file è già in archivio, aggiungerlo a <code>.gitignore</code> non lo toglie. Serve <code>git rm --cached nome-del-file</code> e poi un commit. Se era una password, cambiala: nel diario si legge ancora.</p></div>
+</section>
+</section>
 
-              <h4>Schema operativo: cosa fai tu e cosa delegi</h4>
-              <div class="guide-ai-grid">
-                <article class="guide-ai-card">
-                  <h5>Lo decidi tu</h5>
-                  <ul>
-                    <li>Obiettivo del lavoro (cosa vuoi davvero consegnare).</li>
-                    <li>Scope del commit (quali file dentro e quali fuori).</li>
-                    <li>Momento del push (solo dopo verifica rischi).</li>
-                  </ul>
-                </article>
-                <article class="guide-ai-card">
-                  <h5>Lo fa bene l&#x27;AI</h5>
-                  <ul>
-                    <li>Leggere lo stato e riassumere il contesto.</li>
-                    <li>Preparare staging selettivo e diff leggibile.</li>
-                    <li>Guidarti su conflitti e checklist pre-push.</li>
-                  </ul>
-                </article>
-              </div>
+<section id="chapter-branch" class="guide-block guide-chapter">
+<h2>6. I branch: una strada parallela</h2>
+<section class="guide-subchapter">
+<p>Vuoi cambiare la disposizione del salotto, ma non sei sicuro. Se potessi avere due salotti, uno intatto e uno per le prove, sposteresti i mobili senza pensieri.</p>
+<p>Con Git puoi. Un <strong>branch</strong> è una strada parallela: parte da dove sei e va per conto suo. Quella principale si chiama <code>main</code>.</p>
+<div class="git-lab" id="lab-branch" aria-labelledby="lab-branch-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-branch-title">Il file che appare e scompare</h3>
+<p>Guarda la scrivania quando cambi branch: negli ultimi due passi succede una cosa curiosa.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git switch -c menu</code> <small>Crea la strada e ci sali</small></button></li>
+<li class="git-lab__step" data-action="edit menu.html"><button type="button">Crea menu.html <small>Un file nuovo</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git add .</code> <small>Sul vassoio</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Aggiungi il menu"</code> <small>Salvato su menu</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git switch main</code> <small>Torni alla strada principale</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git switch menu</code> <small>E di nuovo sull’altra</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Sei su main. L’etichetta piena è il branch in cui ti trovi.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p><code>menu.html</code> non è andato perso: su <code>main</code> semplicemente non esiste ancora. Git cambia i file sulla scrivania in base alla strada su cui sei.</p>
+<p>In guide più vecchie trovi <code>git checkout -b menu</code>: fa la stessa cosa di <code>git switch -c menu</code>.</p>
+</section>
+</section>
 
-              <h4>Workflow completo su progetto reale</h4>
-              <ol class="guide-ai-steps">
-                <li>
-                  <strong>Imposta il progetto:</strong> fai inizializzazione e verifica stato iniziale.
-                  <pre><code class="language-text">Inizializza il repository Git in questa cartella, configura main se necessario e spiegami in modo sintetico cosa hai fatto.</code></pre>
-                </li>
-                <li>
-                  <strong>Separa i lavori per argomento:</strong> prima capire, poi toccare staging.
-                  <pre><code class="language-text">Analizza le modifiche e dividile per blocchi: contenuti guida, stile, script, altro.</code></pre>
-                </li>
-                <li>
-                  <strong>Prepara commit pulito:</strong> un intento unico, niente rumore.
-                  <pre><code class="language-text">Prepara un commit solo dei file legati alla guida Git, escludi il resto, poi mostrami file staged, diff staged e messaggio commit proposto.</code></pre>
-                </li>
-                <li>
-                  <strong>Gestisci conflitti in sicurezza:</strong> mai scorciatoie distruttive.
-                  <pre><code class="language-text">Guidami nella risoluzione dei conflitti mantenendo le parti utili. Non usare reset --hard o comandi distruttivi.</code></pre>
-                </li>
-                <li>
-                  <strong>Fai quality gate prima del push:</strong> solo se tutto è coerente.
-                  <pre><code class="language-text">Prima del push fai checklist rischi: branch corretto, commit sensati, diff pulito, nessun file sensibile, working tree pulito. Mostrami il riepilogo e aspetta conferma prima di procedere.</code></pre>
-                </li>
-              </ol>
+<section id="chapter-merge" class="guide-block guide-chapter">
+<h2>7. Il merge: unire le strade</h2>
+<section class="guide-subchapter">
+<p>La prova è riuscita e vuoi portarla nella versione buona. Si fa in due mosse: vai sul branch che deve <strong>ricevere</strong>, poi chiama quello da unire.</p>
+<div class="git-lab" id="lab-merge" aria-labelledby="lab-merge-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-merge-title">Il menu arriva su main</h3>
+<p>Sei già su main. Guarda dove si sposta l’etichetta.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li><li><code>git switch -c menu</code></li><li data-action="edit menu.html">Crei menu.html</li><li><code>git add .</code></li><li><code>git commit -m "Aggiungi il menu"</code></li><li><code>git switch main</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git merge menu</code> <small>Porta qui il lavoro di menu</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git log --oneline</code> <small>Il commit ora è anche qui</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git branch -d menu</code> <small>La strada non serve più</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Il commit arancione è sulla strada menu. Su main non c’è ancora.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p>L’errore più comune è unire dalla parte sbagliata. Prima di un merge guarda sempre su quale branch sei, con <code>git status</code>.</p>
+</section>
+</section>
 
-              <h4>Esempio concreto: dal manuale all&#x27;AI</h4>
-              <p>Manuale classico: <code>git status</code> -> <code>git add -p</code> -> <code>git diff --staged</code> -> <code>git commit</code> -> <code>git push</code>.</p>
-              <p>Versione assistita: chiedi lo stesso flusso in linguaggio naturale, ma imponi sempre vincoli chiari su scope e sicurezza.</p>
+<section id="chapter-conflict" class="guide-block guide-chapter">
+<h2>8. I conflitti: due versioni, decidi tu</h2>
+<section class="guide-subchapter">
+<p>Due persone prenotano lo stesso tavolo alla stessa ora. Il cameriere non può indovinare: chiede. Un <strong>conflitto</strong> è questo: due branch hanno cambiato le stesse righe e Git chiede a te.</p>
+<p>Non hai rotto niente. Nel file Git scrive tutte e due le versioni, una sopra l’altra:</p>
+<div class="tool-window"><div class="tool-window__body"><div class="tool-window__code"><p><span class="is-warning">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span></p><p>&lt;h1&gt;Benvenuti&lt;/h1&gt;</p><p><span class="is-warning">=======</span></p><p>&lt;h1&gt;Il nostro menu&lt;/h1&gt;</p><p><span class="is-warning">&gt;&gt;&gt;&gt;&gt;&gt;&gt; menu</span></p></div></div></div>
+<p>Sopra c’è la versione del branch in cui sei, sotto quella che arriva. Tieni quella giusta, o scrivine una terza, e <strong>cancella le tre righe con i simboli</strong>.</p>
+<div class="git-lab" id="lab-conflict" aria-labelledby="lab-conflict-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-conflict-title">Un conflitto, dall’inizio alla fine</h3>
+<p>Fallo scoppiare qui, dove non fa male.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li><li><code>git switch -c menu</code></li><li data-action="edit index.html">Su menu cambi index.html</li><li><code>git add .</code></li><li><code>git commit -m "Aggiungi il menu"</code></li><li><code>git switch main</code></li><li data-action="edit index.html">Su main cambi lo stesso punto</li><li><code>git add .</code></li><li><code>git commit -m "Cambia il titolo"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git merge menu</code> <small>Git si ferma e chiede</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git status</code> <small>Quale file?</small></button></li>
+<li class="git-lab__step" data-action="solve index.html"><button type="button">Scegli la versione giusta in index.html <small>Lo fai nell’editor</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git add index.html</code> <small>«Questo è a posto»</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Unisci il menu"</code> <small>Merge finito</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">main e menu hanno cambiato tutti e due index.html.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p>Hai aperto un conflitto e non è il momento? <code>git merge --abort</code> annulla e rimette tutto com’era prima. Ricomincia da capo la finestra e prova anche questa uscita.</p>
+</section>
+</section>
 
-              <h4>Prompt pratici da usare subito</h4>
-              <pre><code class="language-text">Controlla lo stato Git del progetto e riassumilo in 3 righe.</code></pre>
-              <pre><code class="language-text">Prepara un commit solo dei file della guida Git, escludi tutto il resto e mostrami il diff.</code></pre>
-              <pre><code class="language-text">Guidami nella risoluzione di questo conflitto senza usare comandi distruttivi.</code></pre>
-              <pre><code class="language-text">Prima di pushare fammi checklist rischi, mostrami cosa stai per inviare e aspetta la mia conferma.</code></pre>
+<section id="chapter-undo" class="guide-block guide-chapter">
+<h2>9. Tornare indietro senza danni</h2>
+<section class="guide-subchapter">
+<p>Se sbagli una parola a matita usi la gomma. Se la lettera è già partita, ne mandi un’altra che corregge. Anche con Git il rimedio dipende da <strong>dove è arrivato l’errore</strong>.</p>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Quale comando per tornare indietro"><table><thead><tr><th scope="col">Dov’è l’errore</th><th scope="col">Comando</th><th scope="col">Che cosa fa</th></tr></thead><tbody><tr><td>Sulla scrivania</td><td><code>git restore file</code></td><td>Butta via le modifiche</td></tr><tr><td>Sul vassoio</td><td><code>git restore --staged file</code></td><td>Lo toglie dal vassoio, le modifiche restano</td></tr><tr><td>In archivio</td><td><code>git revert commit</code></td><td>Aggiunge un commit che fa il contrario</td></tr></tbody></table></div>
+<div class="git-lab" id="lab-undo" aria-labelledby="lab-undo-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-undo-title">Prima del commit</h3>
+<p>Due errori diversi, due rimedi diversi.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step" data-action="edit index.html"><button type="button">Rovina index.html</button></li>
+<li class="git-lab__step"><button type="button"><code>git restore index.html</code> <small>Torna com’era</small></button></li>
+<li class="git-lab__step" data-action="edit style.css"><button type="button">Modifica style.css</button></li>
+<li class="git-lab__step"><button type="button"><code>git add style.css</code> <small>Sul vassoio, ma era presto</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git restore --staged style.css</code> <small>Giù dal vassoio</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">È tutto salvato. Rovina pure un file.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<div class="alert alert--warning">
+<strong>git restore non chiede conferma</strong>
+<p>Le modifiche mai salvate spariscono davvero, e Git non può restituirtele. Prima guardale con <code>git diff</code>.</p></div>
+<div class="git-lab" id="lab-revert" aria-labelledby="lab-revert-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-revert-title">Dopo il commit</h3>
+<p>L’offerta era sbagliata. Annullala senza strappare pagine dal diario.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li><li data-action="edit offer.html">Crei offer.html</li><li><code>git add .</code></li><li><code>git commit -m "Pubblica l’offerta"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git log --oneline</code> <small>Quale commit è?</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git revert --no-edit HEAD</code> <small>Fai il contrario dell’ultimo</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git log --oneline</code> <small>Ci sono tutti e due</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">L’ultimo commit ha aggiunto offer.html. Vogliamo toglierla.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p><code>HEAD</code> vuol dire «il commit in cui sono adesso». Al suo posto puoi usare il codice che vedi in <code>git log</code>. <code>git revert</code> è il rimedio giusto anche quando il lavoro è già online: gli altri non si ritrovano una storia diversa.</p>
+</section>
+</section>
 
-              <p>Regola d&#x27;oro finale: delega velocità e ripetizione, non la comprensione. Se resti tu a guidare la logica, l&#x27;AI ti fa lavorare meglio, non a caso.</p>
-            </section>
-          </section>
-          <section id="chapter-11" class="guide-block guide-chapter">
-            <h2>11. Nota finale</h2>
-            <section class="guide-subchapter">
-              <h3>Nota finale</h3>
-              <p>Arrivato qui non hai visto tutto Git, e va bene così.</p>
-              <p>Hai visto la parte più utile per iniziare davvero: capire la logica di Git, usare il flusso base, fare commit più puliti, lavorare con più ordine, evitare alcuni errori classici e recuperare con più calma quando qualcosa va storto.</p>
-              <p>Per andare più a fondo esistono argomenti che qui sono stati solo accennati o lasciati fuori, come rebase, stash, cherry-pick, tag, pull request avanzate e altri strumenti più specialistici. Sono utili, ma non servono per muovere i primi passi in modo solido.</p>
-              <p>La verità è semplice: Git non si impara leggendo una volta sola. Si impara usandolo. Più farai piccoli esperimenti su progetti veri, più i concetti ti sembreranno naturali. E più i comandi smetteranno di sembrare magia nera e inizieranno a diventare strumenti normali di lavoro.</p>
-              <p>Non serve sapere tutto subito. Serve iniziare bene. E iniziare bene, con Git, vuol dire meno confusione, meno panico e molto più controllo su quello che stai costruendo.</p>
-              <p>Questa guida vuole fare esattamente questo: darti una base pratica, chiara e umana da cui partire.</p>
-              <p>Adesso il passo successivo non è rileggere tutto dieci volte. È aprire un progetto, inizializzare Git e cominciare a usarlo davvero.</p>
-              <h3>Guide correlate</h3>
-              <ul class="guide-list">
-                <li><a href="/it/tutorial/github-operativo/">GitHub operativo</a>: repository remoti, push/pull, pull request, issue e workflow collaborativo.</li>
-                <li><a href="/it/tutorial/">Tutti i tutorial</a>: elenco aggiornato delle guide disponibili.</li>
-              </ul>
-            </section>
-          </section>
-        
-          <!-- SEZIONE QUIZ INTERATTIVO -->
-          
-          <!-- SEZIONE SINTASSI RAPIDA / CHEAT SHEET -->
-          <section id="chapter-cheatsheet" class="guide-block guide-chapter">
-            <h2>12. Sintassi rapida (Cheat Sheet)</h2>
-            <section class="guide-subchapter">
-              
-              <p>Ecco l'elenco dei comandi Git locali fondamentali da tenere sempre a mente:</p>
-              <div class="table-wrapper">
-                <table class="guide-table">
-                  <thead>
-                    <tr>
-                      <th>Comando</th>
-                      <th class="is-accent">Cosa fa</th>
-                      <th>Quando usarlo</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="is-code is-strong">git init</td>
-                      <td>Inizializza un nuovo repository Git locale.</td>
-                      <td>All'avvio di un nuovo progetto da tracciare.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-code is-strong">git status</td>
-                      <td>Mostra lo stato corrente di working directory e staging area.</td>
-                      <td>Costantemente, prima di ogni add o commit.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-code is-strong">git add .</td>
-                      <td>Sposta tutte le modifiche correnti nella Staging Area.</td>
-                      <td>Quando le modifiche sono pronte per essere committate.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-code is-strong">git commit -m "msg"</td>
-                      <td>Salva definitivamente lo snapshot in staging nella cronologia.</td>
-                      <td>Dopo aver aggiunto i file in staging area.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-    
-            </section>
-          </section>
+<section id="chapter-reflog" class="guide-block guide-chapter">
+<h2>10. «Ho perso tutto»: quasi mai</h2>
+<section class="guide-subchapter">
+<p>Esiste un comando più brusco, <code>git reset --hard</code>. Riporta branch e file a un commit precedente, e il resto sparisce. Sembra la fine, ma Git tiene un secondo diario: ogni tuo spostamento. Si chiama <strong>reflog</strong>.</p>
+<p>È come la cronologia del telefono: hai chiuso la pagina, ma puoi riaprirla.</p>
+<div class="git-lab" id="lab-reflog" aria-labelledby="lab-reflog-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-reflog-title">Perdere un commit e ritrovarlo</h3>
+<p>Fai il danno, poi rimedia.</p>
+</div>
+<details class="git-lab__before"><summary>Che cosa è già stato fatto</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "Prima versione"</code></li><li data-action="edit offer.html">Crei offer.html</li><li><code>git add .</code></li><li><code>git commit -m "Pubblica l’offerta"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git reset --hard HEAD~1</code> <small>Un passo indietro, di colpo</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git log --oneline</code> <small>Non c’è più</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git reflog</code> <small>E invece eccolo</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git reset --hard HEAD@{1}</code> <small>Torna a dov’eri prima</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">In archivio ci sono due commit.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<p>In PowerShell metti le virgolette: <code>git reset --hard "HEAD@{1}"</code>. Il reflog sta solo sul tuo computer e dopo qualche mese dimentica. E ritrova solo quello che avevi salvato con un commit: un motivo in più per farne spesso.</p>
+</section>
+</section>
 
-          <!-- SEZIONE SFIDA PRATICA -->
-          <section id="chapter-challenge" class="guide-block guide-chapter">
-            <h2>13. Sfida pratica: Mettiti alla prova</h2>
-            <section class="guide-subchapter">
-              
-              <p>Apri il tuo terminale ed esegui i passaggi per creare un flusso di lavoro pulito:</p>
-              <div class="alert alert--note">
-                <strong>Obiettivo della sfida:</strong>
-                <p>Crea un repository Git locale, crea un branch di sviluppo parallelo ed esegui un commit pulito di un nuovo file.</p>
-                <strong>Istruzioni passo-passo:</strong>
-                <ol>
-                  <li>Apri la cartella del tuo progetto nel terminale integrato e digita <code class="language-bash">git init</code>.</li>
-                  <li>Crea un nuovo branch di sviluppo con il comando <code class="language-bash">git checkout -b feature/prova-sfida</code>.</li>
-                  <li>Crea un file di testo <code class="language-text">sfida.txt</code> al cui interno scrivi "Sfida completata".</li>
-                  <li>Digita <code class="language-bash">git status</code>, poi sposta il file in staging con <code class="language-bash">git add sfida.txt</code> ed effettua il commit scrivendo il messaggio in lingua inglese.</li>
-                </ol>
-              </div>
-    
-            </section>
-          </section>
+<section id="chapter-remote" class="guide-block guide-chapter">
+<h2>11. E GitHub?</h2>
+<section class="guide-subchapter">
+<p>Fin qui è successo tutto sul tuo computer, senza internet. <strong>GitHub</strong> è un sito in cui metti una copia dell’archivio: per non perderla se si rompe il portatile e per lavorare con altri.</p>
+<p>È la differenza tra le foto sul telefono e quelle in un album condiviso. <code>git push</code> manda i tuoi commit, <code>git pull</code> scarica quelli nuovi.</p>
+<p>Ne parliamo con calma nella <a href="/it/tutorial/github-operativo/">guida a GitHub</a>, con altre finestre da provare.</p>
+</section>
+</section>
 
-          <section id="chapter-quiz" data-quiz-id="git-pratico-senza-panico" class="guide-block guide-chapter quiz-section">
-            <h2>14. Verifica la tua preparazione (Quiz)</h2>
-            <p class="quiz-intro">Metti alla prova quello che hai imparato in questa guida con questo rapido test di 10 domande a scelta multipla.</p>
-            <div id="quiz-wrapper"></div>
-          </section>
+<section id="chapter-ai" class="guide-block guide-chapter">
+<h2>12. Git quando usi l’AI</h2>
+<section class="guide-subchapter">
+<p>Un assistente AI può cambiare dieci file in pochi secondi. È come far verniciare una stanza a qualcuno che non conosci: prima fai una foto, poi controlli il lavoro.</p>
+<ol class="guide-list"><li><strong>Prima</strong> fai un commit: è la foto.</li><li><strong>Dopo</strong> leggi <code>git diff</code>, riga per riga.</li><li>Ti convince? Commit. Non ti convince? <code>git restore .</code> e, se ci sono file nuovi, cancellali.</li></ol>
+</section>
+</section>
 
-          <!-- Invito ai template a fine guida (stile pulito .guide-next-step, condiviso) -->
+<section id="chapter-cheatsheet" class="guide-block guide-chapter">
+<h2>13. Sintassi rapida (Cheat Sheet)</h2>
+<section class="guide-subchapter">
+<p>I comandi che userai davvero.</p>
+<div class="table-wrapper table-wrapper--two-columns" tabindex="0" role="region" aria-label="Comandi Git"><table><thead><tr><th scope="col">Voglio…</th><th scope="col">Comando</th></tr></thead><tbody><tr><td>Cominciare</td><td><code>git init</code></td></tr><tr><td>Sapere dove sono</td><td><code>git status</code></td></tr><tr><td>Vedere le righe cambiate</td><td><code>git diff</code></td></tr><tr><td>Scegliere che cosa salvare</td><td><code>git add file</code></td></tr><tr><td>Salvare</td><td><code>git commit -m "Messaggio"</code></td></tr><tr><td>Rileggere la storia</td><td><code>git log --oneline</code></td></tr><tr><td>Creare un branch</td><td><code>git switch -c nome</code></td></tr><tr><td>Cambiare branch</td><td><code>git switch nome</code></td></tr><tr><td>Unire un branch a questo</td><td><code>git merge nome</code></td></tr><tr><td>Buttare modifiche non salvate</td><td><code>git restore file</code></td></tr><tr><td>Annullare un commit</td><td><code>git revert commit</code></td></tr><tr><td>Ritrovare un commit perso</td><td><code>git reflog</code></td></tr></tbody></table></div>
+</section>
+</section>
+
+<section id="chapter-challenge" class="guide-block guide-chapter">
+<h2>14. Sfida pratica: fai tutto da solo</h2>
+<section class="guide-subchapter">
+<p>Niente pulsanti con la soluzione, stavolta. Scrivi i comandi nel terminale: gli obiettivi si spuntano da soli.</p>
+<div class="git-lab" id="lab-challenge" aria-labelledby="lab-challenge-title" role="group" data-files="index.html style.css">
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Prova dal vivo</p>
+<h3 id="lab-challenge-title">Dalla cartella vuota al merge</h3>
+<p>Se ti blocchi, <code>git status</code> ti dice dove sei.</p>
+</div>
+<ul class="git-lab__goals"><li data-goal="repository">Trasforma la cartella in un repository.</li><li data-goal="commit">Salva i due file con un commit.</li><li data-goal="branch">Crea un branch, modifica menu.html e salvalo lì.</li><li data-goal="merged">Torna su main e unisci il branch.</li></ul>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step" data-action="edit menu.html"><button type="button">Crea o modifica menu.html <small>Usalo quando sei sul nuovo branch</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Hai una cartella con due file. Il resto tocca a te.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Ricomincia da capo</button>
+</div>
+<details><summary>Mostra una soluzione</summary>
+<pre><code class="language-bash"><span class="token command">git</span> init
+<span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Prima versione"</span>
+<span class="token command">git</span> switch <span class="token parameter variable">-c</span> menu
+<span class="token comment"># premi il pulsante di menu.html</span>
+<span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Aggiungi il menu"</span>
+<span class="token command">git</span> switch main
+<span class="token command">git</span> merge menu</code></pre>
+</details>
+<p>Poi rifallo dal vero, in una cartella di prova sul tuo computer. I comandi sono gli stessi.</p>
+</section>
+</section>
+
+<section id="chapter-quiz" data-quiz-id="git-pratico-senza-panico" class="guide-block guide-chapter quiz-section">
+<h2>15. Quiz</h2>
+<section class="guide-subchapter">
+<p class="quiz-intro">Dieci domande per vedere che cosa ti è rimasto.</p><div id="quiz-wrapper"></div>
+</section>
+</section>
+
+
           <aside class="guide-next-step" aria-labelledby="next-step-title">
             <div class="guide-next-step__icon" aria-hidden="true">
               <i class="fa-solid fa-code-branch"></i>

@@ -8,16 +8,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="/critical.css" />
-  <title>GitHub in practice | Practical guide | Codedge</title>
+  <title>GitHub: your project online | Codedge</title>
   <meta
     name="description"
-    content="A practical guide to GitHub for working better with repositories, push/pull, pull requests, issues and a day-to-day collaborative workflow.">
+    content="Learn to use GitHub with examples to try: repositories, push and pull, README, pull requests, issues and GitHub Pages, explained simply.">
   <link rel="canonical" href="https://codedge.it/tutorials/github-in-practice/">
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
-  <meta property="og:title" content="GitHub in practice | Practical guide | Codedge" />
-  <meta property="og:description" content="A practical guide to GitHub for working better with repositories, push/pull, pull requests, issues and a day-to-day collaborative workflow." />
+  <meta property="og:title" content="GitHub: your project online | Codedge" />
+  <meta property="og:description" content="Learn to use GitHub with examples to try: repositories, push and pull, README, pull requests, issues and GitHub Pages, explained simply." />
   <meta property="og:url" content="https://codedge.it/tutorials/github-in-practice/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="GitHub in practice guide preview" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GitHub in practice | Practical guide | Codedge" />
-  <meta name="twitter:description" content="A practical guide to GitHub for working better with repositories, push/pull, pull requests, issues and a day-to-day collaborative workflow." />
+  <meta name="twitter:title" content="GitHub: your project online | Codedge" />
+  <meta name="twitter:description" content="Learn to use GitHub with examples to try: repositories, push and pull, README, pull requests, issues and GitHub Pages, explained simply." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -42,37 +42,17 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <style>
-    .guide-content .guide-subchapter p {
-      max-width: 72ch;
-      line-height: 1.75;
-      margin: 0 0 1rem;
+    .guide-content .guide-subchapter p,
+    .guide-content .guide-subchapter li {
+      max-width: 74ch;
     }
-
-    .guide-content .guide-subchapter ul,
-    .guide-content .guide-subchapter ol {
-      margin: 0 0 1rem 1.25rem;
-      line-height: 1.7;
-    }
-
-    .guide-content .guide-subchapter li + li {
-      margin-top: 0.35rem;
-    }
-
-    .guide-content .guide-subchapter h4 {
-      margin-top: 1.1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .guide-content .guide-subchapter pre {
-      margin: 0.9rem 0 1rem;
-      padding: 0.85rem 1rem;
-      overflow: auto;
-      max-width: 100%;
+    .guide-content {
+      --guide-pre-border: rgba(250, 196, 100, 0.18);
     }
   </style>
 </head>
 
-<body>
+<body class="learning-guide">
   <header>
     <nav class="navbar" aria-label="Main navigation">
       <!-- Stub: the navbar served here is replaced wholesale by src/partials/navbar.html
@@ -89,656 +69,375 @@
         <aside class="guide-toc" aria-label="Navigable index for the GitHub guide">
           <h2>Guide contents</h2>
           <ol class="guide-toc-list">
-            <li><a href="#chapter-01">Before we start</a></li>
-            <li><a href="#chapter-02">1. What GitHub is</a></li>
-            <li><a href="#chapter-03">2. Git vs GitHub</a></li>
-            <li><a href="#chapter-04">3. Why use it even on your own</a></li>
-            <li><a href="#chapter-05">4. Creating a GitHub account</a></li>
-            <li><a href="#chapter-06">5. What a repository is</a></li>
-            <li><a href="#chapter-08">6. The repository screen</a></li>
-            <li><a href="#chapter-09">7. Creating a repository on GitHub</a></li>
-            <li><a href="#chapter-10">8. Connecting your local project</a></li>
-            <li><a href="#chapter-11">9. Push and Pull</a></li>
-            <li><a href="#chapter-12">10. Pull Requests</a></li>
-            <li><a href="#chapter-13">11. README and Markdown</a></li>
-            <li><a href="#chapter-15">12. Branches</a></li>
-            <li><a href="#chapter-17">13. Commits and history</a></li>
-            <li><a href="#chapter-18">14. Editing from the browser</a></li>
-            <li><a href="#chapter-20">15. Clone and Fork</a></li>
-            <li><a href="#chapter-22">16. GitHub's extra features</a></li>
-            <li><a href="#chapter-23">17. Conclusions</a></li>
-            <li><a href="#chapter-cheatsheet">18. Quick reference (cheat sheet)</a></li>
-            <li><a href="#chapter-challenge">19. Practical challenge: put yourself to the test</a></li>
-            <li><a href="#chapter-quiz">20. Check what you have learned (quiz)</a></li>
-          </ol>
+<li><a href="#chapter-01">Before you start</a></li>
+<li><a href="#chapter-what">1. Git and GitHub are not the same thing</a></li>
+<li><a href="#chapter-account">2. Create your account and lock the door</a></li>
+<li><a href="#chapter-repository">3. The repository: your project’s home</a></li>
+<li><a href="#chapter-page">4. What is on that crowded page</a></li>
+<li><a href="#chapter-push">5. Push: send your work online</a></li>
+<li><a href="#chapter-pull">6. Pull: get the latest</a></li>
+<li><a href="#chapter-readme">7. The README: the sign at the entrance</a></li>
+<li><a href="#chapter-pull-request">8. The pull request: “what do you think?”</a></li>
+<li><a href="#chapter-clone">9. Clone and fork: two ways to copy</a></li>
+<li><a href="#chapter-secrets">10. What never to put online</a></li>
+<li><a href="#chapter-pages">11. GitHub Pages: your site online, free</a></li>
+<li><a href="#chapter-more">12. The other tools, when you need them</a></li>
+<li><a href="#chapter-cheatsheet">13. Quick reference (Cheat Sheet)</a></li>
+<li><a href="#chapter-challenge">14. Challenge: from your computer to the world</a></li>
+<li><a href="#chapter-quiz">15. Quiz</a></li>
+</ol>
         </aside>
 
         <article class="guide-content" aria-label="GitHub guide content">
-          <section id="chapter-01" class="guide-block guide-chapter">
-            <div class="guide-intro-layout">
-              <div class="guide-intro-copy">
-                <p class="guide-intro-kicker">A practical guide for people starting from scratch</p>
-                <h2>Before we start</h2>
-              <section class="guide-subchapter">
-                <p>This guide exists for one simple reason: to help someone starting from scratch understand GitHub clearly, without getting lost in jargon and muddled explanations.</p>
-                <p>It is not a complete manual on everything GitHub can do, and it does not pretend to be.</p>
-                <p>It is a practical guide, written for anyone who wants to grasp the genuinely useful basics, start using GitHub with a bit of confidence, and build a small workflow that is simple but sensible.</p>
-                <p>If you later want to go deeper into more advanced topics, you can turn to the official documentation, full courses and more technical tools. But to start well, in most cases, you do not need to know everything. You need to understand the right things.</p>
-              </section>
-              </div>
-              <figure class="guide-figure guide-figure--editorial">
-                <img src="/images/percorsi-apprendimento/github-operativo/copertina-editoriale.webp" alt="Opening illustration for the GitHub in practice guide" decoding="async" width="864" height="1080">
-              </figure>
-            </div>
-          </section>
 
-          <section id="chapter-02" class="guide-block guide-chapter">
-            <h2>1. What GitHub is</h2>
-              <figure class="guide-figure">
-                <img src="/images/percorsi-apprendimento/github-operativo/panoramica-github-operativo.svg" alt="Visual overview of the main sections of the GitHub guide" loading="lazy" decoding="async" width="1200" height="520">
-                <figcaption>An overview of the guide: fundamentals, repositories, workflow and daily use.</figcaption>
-              </figure>
-            <section class="guide-subchapter">
-              <p>GitHub is an online platform that works alongside Git.</p>
-              <p>The first distinction to nail down is this: Git and GitHub are not the same thing.</p>
-              <p>If you would rather shore up the local Git fundamentals first, the <a href="/tutorials/git-without-panic/">Git without panic</a> guide is a good place to go.</p>
-              <p>Git is the version-control tool that works on your project's files. GitHub is an online service that lets you publish, store, share and manage those projects on the network.</p>
-              <p>In short:</p>
-              <ul class="guide-list">
-                <li>Git is the tool.</li>
-                <li>GitHub is the place online where you can put Git projects.</li>
-              </ul>
-              <p>In practice: Git manages the project's history, GitHub hosts it online and makes collaboration easier.</p>
-              <p>People use GitHub for all sorts of reasons:</p>
-              <ul class="guide-list">
-                <li>keeping an online copy of their projects</li>
-                <li>showing their work</li>
-                <li>collaborating with other people</li>
-                <li>organising code, documentation and files</li>
-                <li>building a kind of technical portfolio</li>
-              </ul>
-              <p>GitHub is useful on your own too, with no team and no huge projects. Even a simple project can benefit from it.</p>
-            </section>
-          </section>
+<details class="guide-mobile-toc"><summary>Open the guide contents</summary><nav aria-label="Open the guide contents"><ol>
+<li><a href="#chapter-01">Before you start</a></li>
+<li><a href="#chapter-what">1. Git and GitHub are not the same thing</a></li>
+<li><a href="#chapter-account">2. Create your account and lock the door</a></li>
+<li><a href="#chapter-repository">3. The repository: your project’s home</a></li>
+<li><a href="#chapter-page">4. What is on that crowded page</a></li>
+<li><a href="#chapter-push">5. Push: send your work online</a></li>
+<li><a href="#chapter-pull">6. Pull: get the latest</a></li>
+<li><a href="#chapter-readme">7. The README: the sign at the entrance</a></li>
+<li><a href="#chapter-pull-request">8. The pull request: “what do you think?”</a></li>
+<li><a href="#chapter-clone">9. Clone and fork: two ways to copy</a></li>
+<li><a href="#chapter-secrets">10. What never to put online</a></li>
+<li><a href="#chapter-pages">11. GitHub Pages: your site online, free</a></li>
+<li><a href="#chapter-more">12. The other tools, when you need them</a></li>
+<li><a href="#chapter-cheatsheet">13. Quick reference (Cheat Sheet)</a></li>
+<li><a href="#chapter-challenge">14. Challenge: from your computer to the world</a></li>
+<li><a href="#chapter-quiz">15. Quiz</a></li>
+</ol></nav></details>
+<section id="chapter-01" class="guide-block guide-chapter">
+<div class="guide-intro-layout">
+<div class="guide-intro-copy">
+<p class="guide-intro-kicker">Put your project online and work on it together</p>
+<h2>Before you start</h2>
+<section class="guide-subchapter">
+<p>Only you can see the photos on your phone. Put them in a shared album and they are safe even if you lose the phone, and others can add theirs. GitHub is the shared album for your code.</p>
+<p>Here you learn to put a project online, keep it up to date and work on it with other people. The windows show your computer and GitHub side by side, so you can see what travels and when.</p>
+<p>You need to know what a commit is. If that means nothing to you, start with <a href="/tutorials/git-without-panic/">Git without panic</a>.</p>
+</section>
+</div>
+<figure class="guide-figure guide-figure--editorial">
+<img src="/images/percorsi-apprendimento/github-operativo/copertina-editoriale.webp" alt="Cover of the GitHub guide." decoding="async" width="864" height="1080">
+</figure>
+</div>
+</section>
 
-          <section id="chapter-03" class="guide-block guide-chapter">
-            <h2>2. Git and GitHub: the difference, clearly, once and for all</h2>
-            <section class="guide-subchapter">
-              <p>Plenty of people start out saying “I'm using GitHub” when they are actually using Git in the terminal. Or they think GitHub is required in order to use Git. It is not.</p>
-              <p>You can use Git without GitHub. You can have a local project on your computer, make commits, browse the history and work away quite happily without ever publishing it online.</p>
-              <p>GitHub comes in when you want to:</p>
-              <ul class="guide-list">
-                <li>have an online backup</li>
-                <li>sync the project across several computers</li>
-                <li>share the repository</li>
-                <li>publish your work</li>
-                <li>collaborate</li>
-              </ul>
-              <p>The simplest way to keep them straight is this: Git works first and foremost on your computer. GitHub works first and foremost online.</p>
-              <h3 class="sr-only">Git and GitHub compared</h3>
-              <h4>Git</h4>
-              <p>Works on your computer. This is where you edit files, commit, switch branches and inspect the local history.</p>
-              <h4>GitHub</h4>
-              <p>Works online. This is where you publish the remote repository, see branches and commits on the web, open pull requests, read issues and collaborate.</p>
-              <p>Put even more plainly:</p>
-              <ul class="guide-list">
-                <li>if you are editing files, committing or running <code>git status</code>, you are working with Git;</li>
-                <li>if you are looking at the repository in a browser, opening a PR or managing issues, you are working with GitHub.</li>
-              </ul>
-              <p>GitHub is not only “code hosting”: it also adds practical tools you will use day to day, including:</p>
-              <ul class="guide-list">
-                <li>Issues</li>
-                <li>Pull Requests</li>
-                <li>Actions</li>
-                <li>Wiki</li>
-                <li>Projects</li>
-              </ul>
-              <p>Getting this distinction straight early on saves you a lot of confusion in the steps that follow.</p>
-            </section>
-          </section>
+<section id="chapter-what" class="guide-block guide-chapter">
+<h2>1. Git and GitHub are not the same thing</h2>
+<section class="guide-subchapter">
+<p>People mix them up all the time, and the names do not help. One is the camera, the other is the online album.</p>
+<div class="compare"><div class="compare__item"><i class="fab fa-git-alt" aria-hidden="true"></i>
+<p><strong>Git</strong></p>
+<p>A program on your computer. It saves versions of your files and works without the internet.</p></div><div class="compare__item"><i class="fab fa-github" aria-hidden="true"></i>
+<p><strong>GitHub</strong></p>
+<p>A website. It keeps a copy of the project and adds tools for working together.</p></div></div>
+<p>You can use Git for years without GitHub. And GitHub is handy even on your own: it is a backup, it follows you to any computer and it is a place to show your work.</p>
+</section>
+</section>
 
-          <section id="chapter-04" class="guide-block guide-chapter">
-            <h2>3. Why GitHub is useful even if you work alone</h2>
-            <section class="guide-subchapter">
-              <p>One of the most common mistakes is thinking GitHub is only for teams or for developers who already know what they are doing.</p>
-              <p>In reality GitHub is extremely useful when you work alone, especially while you are learning.</p>
-              <p>Why?</p>
-              <h3>3.1 It gives you an online copy of the project</h3>
-              <p>If your computer runs into trouble, having the repository online can save your work.</p>
-              <p>It is not automatic magic: it works well if you push regularly and do not leave everything sitting locally for days.</p>
-              <h3>3.2 It helps you present yourself better</h3>
-              <p>If one day you want to show your projects, GitHub is one of the first places many people look.</p>
-              <h3>3.3 It gets you used to a real workflow</h3>
-              <p>Even on small personal projects, using GitHub moves you towards a very common way of working.</p>
-              <h3>3.4 It forces you to be a bit tidier</h3>
-              <p>READMEs, repository names, commits, file structure: all things that push you to work more deliberately.</p>
-            </section>
-          </section>
+<section id="chapter-account" class="guide-block guide-chapter">
+<h2>2. Create your account and lock the door</h2>
+<section class="guide-subchapter">
+<p>Sign up at <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>. Choose your username with care: it will appear in the addresses of your projects, like the name on your doorbell.</p>
+<p>Then turn on <strong>two-factor authentication</strong>, in Settings, Password and authentication. It is the second lock: even if someone finds out your password, without the code on your phone they stay outside.</p>
+<div class="alert alert--warning">
+<strong>Save the recovery codes</strong>
+<p>GitHub gives you some when you turn it on. Keep them somewhere safe, away from your phone: you need them if you lose it.</p></div>
+</section>
+</section>
 
-          <section id="chapter-05" class="guide-block guide-chapter">
-            <h2>4. Creating a GitHub account</h2>
-            <section class="guide-subchapter">
-              <p>Opening a GitHub account is simple, but a few small choices are worth making carefully.</p>
-              <p>When you create the account, try to pick:</p>
-              <ul class="guide-list">
-                <li>a clean, credible username</li>
-                <li>an email address you actually use</li>
-                <li>a secure password</li>
-              </ul>
-              <p>If the account will also be part of your online presence, the username matters. You do not have to be buttoned-up about it, but avoiding overly random names helps.</p>
-              <p>After signing up you can fill in a few details:</p>
-              <ul class="guide-list">
-                <li>profile picture</li>
-                <li>short bio</li>
-                <li>personal site link</li>
-                <li>location</li>
-              </ul>
-              <p>You do not have to complete everything straight away, but a minimal, tidy profile already makes a good impression.</p>
-              <p><strong>Practical tip:</strong> turn on two-factor authentication (2FA) right away. It is one of the most important settings for protecting the account.</p>
-            </section>
-          </section>
+<section id="chapter-repository" class="guide-block guide-chapter">
+<h2>3. The repository: your project’s home</h2>
+<section class="guide-subchapter">
+<p>On GitHub each project has its own home, called a <strong>repository</strong>, or “repo”. Inside are the files and all their history.</p>
+<p>When you create one you have to decide who can come in.</p>
+<div class="compare"><div class="compare__item"><i class="fas fa-lock-open" aria-hidden="true"></i>
+<p><strong>Public</strong></p>
+<p>Like a shop window: everyone can look. Only you, and the people you invite, can change things.</p></div><div class="compare__item"><i class="fas fa-lock" aria-hidden="true"></i>
+<p><strong>Private</strong></p>
+<p>Like your house: only people with keys come in. You can change your mind later, in the settings.</p></div></div>
+<h3>Create one</h3>
+<ol class="guide-list"><li>Press <strong>+</strong> at the top right, then <strong>New repository</strong>.</li><li>Type a short name with no spaces: <code>site</code>.</li><li>Choose Public or Private.</li><li>Is the project already on your computer? Do not add a README, licence or .gitignore. The house must be empty when the furniture arrives.</li><li>Press <strong>Create repository</strong>.</li></ol>
+</section>
+</section>
 
-          <section id="chapter-06" class="guide-block guide-chapter">
-            <h2>5. What a repository is</h2>
-            <section class="guide-subchapter">
-              <p>On GitHub, the main container for a project is called a repository, often shortened to repo.</p>
-              <p>A repository holds:</p>
-              <ul class="guide-list">
-                <li>the project's files</li>
-                <li>folders</li>
-                <li>the commit history</li>
-                <li>any branches</li>
-                <li>information about the project</li>
-                <li>the README and other documents</li>
-              </ul>
-              <p>Think of it as your project's home.</p>
-              <p>If you have a small project, an exercise, a guide or a simple application, each one can have its own repository.</p>
-              <p>When you create a repository you also choose its visibility: public or private.</p>
-              <h3 class="sr-only">Types of repository</h3>
-              <h4>Public repository</h4>
-              <p>Anyone can see the contents. Useful for:</p>
-              <ul class="guide-list">
-                <li>portfolios</li>
-                <li>demo projects</li>
-                <li>code you want to share</li>
-                <li>exercises you want to be visible</li>
-              </ul>
-              <h4>Private repository</h4>
-              <p>Generally only you and the people you grant access can see it. In organisation repositories, permissions may also depend on teams, roles and internal settings.</p>
-              <p>Useful for:</p>
-              <ul class="guide-list">
-                <li>work in progress</li>
-                <li>experiments that are still messy</li>
-                <li>material that is not ready</li>
-                <li>content you do not want to make public</li>
-              </ul>
-              <p>Being public is not compulsory. Early on, a private but tidy project beats a public but sloppy one.</p>
-              <p><strong>Practical tip:</strong> give every repository one clear purpose. Avoid generic containers with different projects mixed together: they make it harder to find your way, to collaborate and to maintain the work over time.</p>
-              <p><strong>Security note:</strong> never commit secrets to the repository (tokens, passwords, <code>.env</code> files). Even in a private repo, treating them as sensitive data is a good habit.</p>
-            </section>
-          </section>
+<section id="chapter-page" class="guide-block guide-chapter">
+<h2>4. What is on that crowded page</h2>
+<section class="guide-subchapter">
+<p>The first time you open a repository it looks like the cockpit of a plane. In fact you only need four tabs to begin with.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-page" aria-labelledby="explorer-page-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Interactive example</p>
+<h3 id="explorer-page-title">The rooms of the house</h3>
+<p>Go into one room at a time.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="The rooms of the house">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Code</strong><small>The files</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>Issues</strong><small>Things to do</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Pull requests</strong><small>The proposals</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>Settings</strong><small>The house keys</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Code</span><span class="tool-window__tab">Issues</span><span class="tool-window__tab">Pull requests</span><span class="tool-window__tab">Settings</span></div><div class="tool-window__body"><p><span class="tool-window__label">main</span> <span class="tool-window__label">3 commits</span></p><table><thead><tr><th scope="col">File</th><th scope="col">Last commit</th></tr></thead><tbody><tr><td>index.html</td><td>Change the title</td></tr><tr><td>style.css</td><td>First version</td></tr><tr><td>README.md</td><td>Explain the project</td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Code</span><span class="tool-window__tab is-active">Issues</span><span class="tool-window__tab">Pull requests</span><span class="tool-window__tab">Settings</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Title</th><th scope="col">Label</th></tr></thead><tbody><tr><td>The menu does not open on phones</td><td><span class="tool-window__label">bug</span></td></tr><tr><td>Add the opening hours</td><td><span class="tool-window__label">enhancement</span></td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Code</span><span class="tool-window__tab">Issues</span><span class="tool-window__tab is-active">Pull requests</span><span class="tool-window__tab">Settings</span></div><div class="tool-window__body"><table><thead><tr><th scope="col">Proposal</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Add the FAQ page</td><td><span class="is-good">Open</span></td></tr></tbody></table></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab">Code</span><span class="tool-window__tab">Issues</span><span class="tool-window__tab">Pull requests</span><span class="tool-window__tab is-active">Settings</span></div><div class="tool-window__body"><p>Collaborators</p><p>Pages</p><p class="is-bad">Danger Zone</p></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>The living room: all the files, one by one.</strong><p>Next to each file is the message of the last commit that touched it. That is why it pays to write good ones.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>The notes on the fridge.</strong><p>Each issue is a problem or an idea, with its discussion below. When it is solved it is closed, but it does not disappear.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>“I have made this, shall we add it?”</strong><p>This is where you look at other people’s work before joining it. We will get there soon.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="4"><strong>Who comes in, what gets published.</strong><p>At the bottom is the “danger zone”, where you delete the repository. GitHub makes you retype its name to confirm: it is hard to do by accident.</p></div>
+</div>
+</div>
+</section>
+</section>
 
-          <section id="chapter-08" class="guide-block guide-chapter">
-            <h2>6. A repository's main screen</h2>
-            <section class="guide-subchapter">
-              <p>When you open a repository on GitHub, you will find several important areas.</p>
-              <h3 class="sr-only">Elements of the repository screen</h3>
-              <h4>Repository name</h4>
-              <p>The project's name. Try to keep it clear.</p>
-              <h4>File tab</h4>
-              <p>Here you see the folders and files in the project.</p>
-              <h4>README</h4>
-              <p>If there is one, it usually appears below the file list on the repository home page, and it is one of the first things people read.</p>
-              <h4>Recent commits</h4>
-              <p>These show you the latest recorded changes.</p>
-              <h4>Branches</h4>
-              <p>These tell you whether you are looking at the main branch or another branch of the project.</p>
-              <h4>Insights, settings and other sections</h4>
-              <p>Useful sections, but early on it is better to concentrate on the basics first.</p>
-              <p><strong>Practical tip:</strong> when you open a repository, check the selected branch and the latest commit shown at the top straight away: it saves you making changes on the wrong branch.</p>
-            </section>
-          </section>
+<section id="chapter-push" class="guide-block guide-chapter">
+<h2>5. Push: send your work online</h2>
+<section class="guide-subchapter">
+<p>The project is on your computer, the house on GitHub is empty. You need two things: the address, and then the delivery.</p>
+<p><code>git remote add origin</code> saves the address in your contacts under the name <code>origin</code>. <code>git push</code> sends the commits.</p>
+<div class="git-lab" id="lab-push" aria-labelledby="lab-push-title" role="group" data-files="index.html style.css" data-remote>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Try it live</p>
+<h3 id="lab-push-title">The first delivery</h3>
+<p>Watch the purple box: that is GitHub. When does it change?</p>
+</div>
+<details class="git-lab__before"><summary>What has already been done</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "First version"</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git remote add origin https://github.com/your-name/site.git</code> <small>Save the address</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git push -u origin main</code> <small>Send, the first time</small></button></li>
+<li class="git-lab__step" data-action="edit index.html"><button type="button">Edit index.html</button></li>
+<li class="git-lab__step"><button type="button"><code>git add .</code></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Change the title"</code> <small>Saved, but only on your side</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git push</code> <small>Now online too</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">You have one commit on your computer. There is nothing on GitHub yet.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Start over</button>
+</div>
+<p>A commit does <strong>not</strong> go online by itself: you always need a push. You only write <code>-u origin main</code> the first time for each branch: Git remembers it.</p>
+<div class="alert alert--warning">
+<strong>GitHub asks who you are</strong>
+<p>At your first push the browser usually opens so you can sign in. If the terminal asks for a password, your account one will not work: install <a href="https://cli.github.com/" target="_blank" rel="noopener noreferrer">GitHub CLI</a> and use <code>gh auth login</code>, which guides you step by step.</p></div>
+</section>
+</section>
 
-          <section id="chapter-09" class="guide-block guide-chapter">
-            <h2>7. Creating a repository on GitHub</h2>
-            <section class="guide-subchapter">
-              <p>You can create a repository directly on the GitHub site.</p>
-              <p>The typical steps are:</p>
-              <ol class="guide-list">
-                <li>click “New repository”</li>
-                <li>choose a name</li>
-                <li>add an optional description</li>
-                <li>choose public or private</li>
-                <li>decide whether to initialise it with a README</li>
-              </ol>
-              <p>For a beginner, the repository name matters a lot, because it helps keep things tidy over time.</p>
-              <ul class="guide-list">
-                <li>if you have a single project, a simple, clear name is enough</li>
-                <li>if you expect several projects, it pays to adopt a consistent convention from the start</li>
-              </ul>
-              <p>Simple examples of a convention:</p>
-              <ul class="guide-list">
-                <li><code>studio-landing-page</code>, <code>frontend-portfolio</code>, <code>bookings-api</code></li>
-                <li><code>00-environment-setup</code>, <code>01-showcase-site</code>, <code>02-admin-dashboard</code></li>
-              </ul>
-              <p>Numbering is not compulsory, but it can help if you are building a progressive path or a series of connected projects.</p>
-              <p>The practical rule is: pick a structure and keep it consistent across all your repositories.</p>
-              <ul class="guide-list">
-                <li>short, readable, unambiguous names</li>
-                <li>no spaces — use hyphens (<code>-</code>)</li>
-                <li>a repository description filled in with a useful sentence</li>
-                <li>an initial README, almost always</li>
-              </ul>
-              <p>If you are starting from scratch and want a simple project, initialising it with a README is often the best choice.</p>
-              <p>If instead you already have the project on your computer and want to connect it afterwards, you can create an empty repository and add the files from your machine.</p>
-            </section>
-          </section>
+<section id="chapter-pull" class="guide-block guide-chapter">
+<h2>6. Pull: get the latest</h2>
+<section class="guide-subchapter">
+<p>Someone added a photo to the shared album. It is not on your phone until you refresh. <code>git pull</code> is that gesture.</p>
+<div class="git-lab" id="lab-pull" aria-labelledby="lab-pull-title" role="group" data-files="index.html style.css" data-remote>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Try it live</p>
+<h3 id="lab-pull-title">Someone got there first</h3>
+<p>Halfway through GitHub will refuse your push. That is normal: read what it says.</p>
+</div>
+<details class="git-lab__before"><summary>What has already been done</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "First version"</code></li><li><code>git remote add origin https://github.com/your-name/site.git</code></li><li><code>git push -u origin main</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step" data-action="online README.md"><button type="button">Someone adds a README on GitHub</button></li>
+<li class="git-lab__step"><button type="button"><code>git pull</code> <small>Download and join</small></button></li>
+<li class="git-lab__step" data-action="online README.md"><button type="button">Someone changes it again</button></li>
+<li class="git-lab__step" data-action="edit index.html"><button type="button">Meanwhile you edit index.html</button></li>
+<li class="git-lab__step"><button type="button"><code>git add .</code></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Add the opening hours"</code></button></li>
+<li class="git-lab__step"><button type="button"><code>git push</code> <small>Refused</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git pull</code> <small>Get the latest first</small></button></li>
+<li class="git-lab__step"><button type="button"><code>git push</code> <small>Now it goes through</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Your computer and GitHub match.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Start over</button>
+</div>
+<p>The refusal protects you: without it, your push would wipe out the other person’s work. The good habit is <strong>pull when you sit down, push when you get up</strong>.</p>
+<div class="alert alert--warning">
+<strong>Do not use --force to get your push through</strong>
+<p>It really does force, and overwrites what is online. If someone suggests it as a quick fix, pull first.</p></div>
+</section>
+</section>
 
-          <section id="chapter-10" class="guide-block guide-chapter">
-            <h2>8. Connecting a local project to GitHub</h2>
-            <section class="guide-subchapter">
-              <p>To connect a local project to GitHub, let's look at the two most useful cases.</p>
-              <p><strong>Case A: you only use Git.</strong> Here the GitHub repository must already exist.</p>
-              <pre><code class="language-bash"><span class="token command">git</span> init
+<section id="chapter-readme" class="guide-block guide-chapter">
+<h2>7. The README: the sign at the entrance</h2>
+<section class="guide-subchapter">
+<p>You walk into a museum and there is a sign at the entrance: what it is, how to visit, opening hours. The <code>README.md</code> file is that sign. GitHub shows it automatically below the list of files.</p>
+<p>You write it in <strong>Markdown</strong>: plain text with a few marks for titles, lists and links.</p>
+<div class="code-explorer code-explorer--wide" id="explorer-readme" aria-labelledby="explorer-readme-title" role="group" data-own-editor>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Interactive example</p>
+<h3 id="explorer-readme-title">From marks to page</h3>
+<p>Above is what you write, below is what people see.</p>
+</div>
+<div class="code-explorer__scenarios" role="group" aria-label="From marks to page">
+<button type="button" class="code-explorer__btn is-active" data-piece="1" aria-pressed="true"><span class="code-explorer__num" aria-hidden="true">1</span><span class="code-explorer__lbl"><strong>Title</strong><small>#</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="2" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">2</span><span class="code-explorer__lbl"><strong>List</strong><small>-</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="3" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">3</span><span class="code-explorer__lbl"><strong>Links and code</strong><small>[ ]( )</small></span></button>
+<button type="button" class="code-explorer__btn" data-piece="4" aria-pressed="false"><span class="code-explorer__num" aria-hidden="true">4</span><span class="code-explorer__lbl"><strong>The trap</strong><small>The forgotten space</small></span></button>
+</div>
+<div class="code-explorer__body">
+<div class="code-explorer__panel is-active" data-piece="1"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">README.md</span></div><div class="tool-window__body"><div class="tool-window__code"><p># Bus times</p><p></p><p>Shows the **next departures**.</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">How it looks</span></div><div class="tool-window__body"><p><strong>Bus times</strong></p><p>Shows the <strong>next departures</strong>.</p></div></div></div>
+<div class="code-explorer__panel" data-piece="2"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">README.md</span></div><div class="tool-window__body"><div class="tool-window__code"><p>- Choose the stop</p><p>- See the times</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">How it looks</span></div><div class="tool-window__body"><p>• Choose the stop</p><p>• See the times</p></div></div></div>
+<div class="code-explorer__panel" data-piece="3"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">README.md</span></div><div class="tool-window__body"><div class="tool-window__code"><p>[Open the site](https://example.com)</p><p>Start with `npm run dev`.</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">How it looks</span></div><div class="tool-window__body"><p><u>Open the site</u></p><p>Start with <code>npm run dev</code>.</p></div></div></div>
+<div class="code-explorer__panel" data-piece="4"><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">README.md</span></div><div class="tool-window__body"><div class="tool-window__code"><p>#Bus times</p></div></div></div><div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">How it looks</span></div><div class="tool-window__body"><p>#Bus times</p></div></div></div>
+</div>
+<div class="code-explorer__info" aria-live="polite">
+<div class="code-explorer__explain code-explorer__panel is-active" data-piece="1"><strong>A hash and a space make a title.</strong><p>Two hashes make a smaller title. Two asterisks before and after make bold.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="2"><strong>A dash for each item.</strong><p>For a numbered list write <code>1.</code> instead of the dash.</p></div>
+<div class="code-explorer__explain code-explorer__panel" data-piece="3"><strong>Text in square brackets, address in round ones.</strong><p>Backticks make a command stand out, so it is easy to copy.</p></div>
+<div class="code-explorer__explain code-explorer__explain--trap code-explorer__panel" data-piece="4"><strong>It is not a title, it is a line with a hash.</strong><p>You need a space between <code>#</code> and the text.</p></div>
+</div>
+</div>
+<p>What should you write? Answer three questions: what it is, how to start it, how far along it is. Ten lines are enough.</p>
+</section>
+</section>
+
+<section id="chapter-pull-request" class="guide-block guide-chapter">
+<h2>8. The pull request: “what do you think?”</h2>
+<section class="guide-subchapter">
+<p>Before you paint the living room in a shared house, you show the others the colour sample. If everyone is happy, you paint. A <strong>pull request</strong> is that sample: “I made this on a branch, shall we join it to <code>main</code>?”.</p>
+<div class="git-lab" id="lab-pull-request" aria-labelledby="lab-pull-request-title" role="group" data-files="index.html style.css" data-remote>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Try it live</p>
+<h3 id="lab-pull-request-title">A proposal, from start to finish</h3>
+<p>The pull request step happens on the website, the others in the terminal.</p>
+</div>
+<details class="git-lab__before"><summary>What has already been done</summary><ol><li><code>git init</code></li><li><code>git add .</code></li><li><code>git commit -m "First version"</code></li><li><code>git remote add origin https://github.com/your-name/site.git</code></li><li><code>git push -u origin main</code></li></ol></details>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step"><button type="button"><code>git switch -c faq</code> <small>A separate road</small></button></li>
+<li class="git-lab__step" data-action="edit faq.html"><button type="button">Create faq.html</button></li>
+<li class="git-lab__step"><button type="button"><code>git add .</code></button></li>
+<li class="git-lab__step"><button type="button"><code>git commit -m "Add the FAQ page"</code></button></li>
+<li class="git-lab__step"><button type="button"><code>git push -u origin faq</code> <small>The branch goes online</small></button></li>
+<li class="git-lab__step" data-action="pullRequest faq"><button type="button">On GitHub: open the pull request and merge it</button></li>
+<li class="git-lab__step"><button type="button"><code>git switch main</code></button></li>
+<li class="git-lab__step"><button type="button"><code>git pull</code> <small>Bring the result home</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Your computer and GitHub match. Let us create a branch.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Start over</button>
+</div>
+<p>On the site, after the push, a <strong>Compare &amp; pull request</strong> button appears. Inside you find three things:</p>
+<div class="tool-window"><div class="tool-window__tabs"><span class="tool-window__tab is-active">Conversation</span><span class="tool-window__tab">Commits</span><span class="tool-window__tab">Files changed</span></div><div class="tool-window__body"><p><strong>Add the FAQ page</strong> <span class="is-good">Open</span></p><p class="tool-window__hint">main ← faq</p><p>“I added the five questions people ask us most.”</p><p>“The third answer is long, shall we shorten it?”</p></div></div>
+<ul class="guide-list"><li><strong>Conversation</strong>: you explain and discuss.</li><li><strong>Files changed</strong>: the changed lines are shown and can be commented on.</li><li><strong>Merge pull request</strong>: the green button that joins everything.</li></ul>
+<p>Asked for a correction? You do not need a new pull request. Make another commit on the same branch and push: it updates by itself. It works even if you are on your own: it is a chance to read your work again before joining it.</p>
+</section>
+</section>
+
+<section id="chapter-clone" class="guide-block guide-chapter">
+<h2>9. Clone and fork: two ways to copy</h2>
+<section class="guide-subchapter">
+<p>A friend shares a recipe. You can copy it into your notebook to cook it, or make your own version and then suggest an improvement.</p>
+<div class="compare"><div class="compare__item"><i class="fas fa-download" aria-hidden="true"></i>
+<p><strong>Clone</strong></p>
+<p>From GitHub to your computer. Use it for projects you can already write to, or just to have a look.</p></div><div class="compare__item"><i class="fas fa-code-fork" aria-hidden="true"></i>
+<p><strong>Fork</strong></p>
+<p>From one GitHub account to yours. Use it for other people’s projects: you work on your copy, then send a pull request.</p></div></div>
+<p>The address is under the green <strong>Code</strong> button. Cloning creates a new folder, with the whole history and the link to <code>origin</code> already set:</p>
+<pre><code class="language-bash"><span class="token command">git</span> clone https://github.com/your-name/site.<span class="token command">git</span>
+<span class="token command">cd</span> site</code></pre>
+<p>If the project is not yours, check the licence before reusing the code: “everyone can see it” does not mean “it belongs to everyone”.</p>
+</section>
+</section>
+
+<section id="chapter-secrets" class="guide-block guide-chapter">
+<h2>10. What never to put online</h2>
+<section class="guide-subchapter">
+<p>You do not leave your PIN stuck to your card. Yet it happens on GitHub every day: passwords and secret keys end up in a commit. There are programs that search for them all the time and can use them within minutes.</p>
+<ul class="guide-list"><li>Keep passwords and keys in a <code>.env</code> file, listed in your <code>.gitignore</code>.</li><li>Before a push check what is leaving, with <code>git status</code> and <code>git log</code>.</li><li>Do not upload customer data or personal documents, not even to a private repository.</li></ul>
+<div class="alert alert--warning">
+<strong>Already happened? Change the key at once</strong>
+<p>Deleting the file is not enough: it stays in the history, and someone may already have copied it. Go to the service that gave you the key, cancel it and create a new one.</p></div>
+</section>
+</section>
+
+<section id="chapter-pages" class="guide-block guide-chapter">
+<h2>11. GitHub Pages: your site online, free</h2>
+<section class="guide-subchapter">
+<p>If your project is made of HTML, CSS and JavaScript, GitHub can show it as a real site. It is like turning the sign from “Closed” to “Open”.</p>
+<ol class="guide-list"><li>Check that <code>index.html</code> is in the main folder of the repository.</li><li>Open <strong>Settings</strong>, then <strong>Pages</strong>.</li><li>Under Source choose <strong>Deploy from a branch</strong>.</li><li>Choose <code>main</code>, the <code>/ (root)</code> folder and press <strong>Save</strong>.</li><li>Wait a couple of minutes and reload: the address appears at the top.</li></ol>
+<p>It will look like <code>https://your-name.github.io/site/</code>. From then on every push updates the site. With a free account the repository must be public.</p>
+<p>Pictures not showing? The path often starts with <code>/</code>. The site lives in a subfolder, so write <code>img/photo.jpg</code> and not <code>/img/photo.jpg</code>.</p>
+</section>
+</section>
+
+<section id="chapter-more" class="guide-block guide-chapter">
+<h2>12. The other tools, when you need them</h2>
+<section class="guide-subchapter">
+<p>A toolbox has things you use every day and others twice a year. For these, it is enough to recognise them.</p>
+<div class="table-wrapper table-wrapper--two-columns" tabindex="0" role="region" aria-label="Other GitHub tools"><table><thead><tr><th scope="col">Name</th><th scope="col">What it is for</th></tr></thead><tbody><tr><td>Actions</td><td>Automatic jobs: at every push it tests the code or publishes the site.</td></tr><tr><td>Projects</td><td>A board with “to do”, “in progress” and “done” columns.</td></tr><tr><td>Releases</td><td>The official versions, ready to download.</td></tr><tr><td>Wiki</td><td>The project manual, when the README is no longer enough.</td></tr><tr><td>Star</td><td>A bookmark that is also a compliment.</td></tr></tbody></table></div>
+<p>For a quick fix there is also the pencil next to each file: you edit in the browser and commit there. Then remember <code>git pull</code> on your computer.</p>
+</section>
+</section>
+
+<section id="chapter-cheatsheet" class="guide-block guide-chapter">
+<h2>13. Quick reference (Cheat Sheet)</h2>
+<section class="guide-subchapter">
+<p>What you need on a normal day.</p>
+<div class="table-wrapper table-wrapper--two-columns" tabindex="0" role="region" aria-label="Commands for GitHub"><table><thead><tr><th scope="col">I want to…</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Link the project</td><td><code>git remote add origin address</code></td></tr><tr><td>Check the link</td><td><code>git remote -v</code></td></tr><tr><td>Send for the first time</td><td><code>git push -u origin main</code></td></tr><tr><td>Send after that</td><td><code>git push</code></td></tr><tr><td>Get the latest</td><td><code>git pull</code></td></tr><tr><td>Download a project</td><td><code>git clone address</code></td></tr><tr><td>Propose a branch</td><td><code>git push -u origin name</code></td></tr><tr><td>Sign in with your account</td><td><code>gh auth login</code></td></tr></tbody></table></div>
+</section>
+</section>
+
+<section id="chapter-challenge" class="guide-block guide-chapter">
+<h2>14. Challenge: from your computer to the world</h2>
+<section class="guide-subchapter">
+<p>Do the whole round yourself, typing the commands. You can make up the address: nothing really leaves from here.</p>
+<div class="git-lab" id="lab-challenge" aria-labelledby="lab-challenge-title" role="group" data-files="index.html style.css" data-remote>
+<div class="code-explorer__intro">
+<p class="code-explorer__eyebrow">Try it live</p>
+<h3 id="lab-challenge-title">Publish and propose</h3>
+<p>Call the branch <code>faq</code>, so the pull request button can find it.</p>
+</div>
+<ul class="git-lab__goals"><li data-goal="repository">Create the repository.</li><li data-goal="commit">Make the first commit.</li><li data-goal="online">Link it to GitHub and push main.</li><li data-goal="branch">On the faq branch, save faq.html with a commit.</li><li data-goal="merged">Merge the pull request and bring everything back to your main.</li></ul>
+<div class="git-lab__body">
+<ol class="git-lab__steps">
+<li class="git-lab__step" data-action="edit faq.html"><button type="button">Create or edit faq.html <small>When you are on faq</small></button></li>
+<li class="git-lab__step" data-action="pullRequest faq"><button type="button">On GitHub: merge the pull request <small>After pushing faq</small></button></li>
+</ol>
+<p class="git-lab__note" aria-live="polite">Two files and no repository. Over to you.</p>
+<div class="git-lab__scene"></div>
+<div class="git-lab__terminal"></div>
+</div>
+<button type="button" class="git-lab__restart">Start over</button>
+</div>
+<details><summary>Show a solution</summary>
+<pre><code class="language-bash"><span class="token command">git</span> init
 <span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"First commit"</span>
-<span class="token command">git</span> branch <span class="token parameter variable">-M</span> main
-<span class="token command">git</span> remote <span class="token function">add</span> origin https://github.com/USERNAME/REPO-NAME.<span class="token command">git</span>
-<span class="token command">git</span> push <span class="token parameter variable">-u</span> origin main</code></pre>
-              <p><strong>Case B: you do everything from the terminal.</strong> If you would rather not open the GitHub site, use the GitHub CLI (<code>gh</code>) to create the remote repository.</p>
-              <pre><code class="language-bash"><span class="token command">gh</span> auth login
-<span class="token command">gh</span> repo create REPO-NAME <span class="token parameter variable">--private</span> <span class="token parameter variable">--source</span><span class="token operator">=</span>. <span class="token parameter variable">--remote</span><span class="token operator">=</span>origin <span class="token parameter variable">--push</span></code></pre>
-              <p>If you want a public repository, use <code>--public</code> instead of <code>--private</code>.</p>
-              <p>This command assumes the current folder is already a local Git repository, or that you want to initialise it through the CLI's guided flow. If you have not prepared the project locally yet, sort out the repository, the initial commit and the files to publish first.</p>
-              <p><strong>Practical tip:</strong> think of it this way: <code>git</code> manages the local project, <code>gh</code> creates the repository on GitHub from the terminal.</p>
-              <p>The right mental sequence is:</p>
-              <ul class="guide-list">
-                <li>first the local project exists;</li>
-                <li>then you connect it to a remote repository on GitHub;</li>
-                <li>then you <code>push</code> to send the commits online.</li>
-              </ul>
-            </section>
-          </section>
-
-          <section id="chapter-11" class="guide-block guide-chapter">
-            <h2>9. Push and Pull: syncing local and remote</h2>
-            <section class="guide-subchapter">
-              <h3>Push: sending your changes online</h3>
-              <p>Push means sending your local commits to the remote repository.</p>
-              <p>Put as simply as possible: you have already saved your work locally with a commit, and <code>push</code> sends it to GitHub as well.</p>
-              <ul class="guide-list">
-                <li>you make changes on your computer</li>
-                <li>you save them with a commit</li>
-                <li>you push</li>
-                <li>the changes land on GitHub</li>
-              </ul>
-              <p>Many beginners think that saving a file or making a commit already updates GitHub. It does not.</p>
-              <p>A commit saves the work in the local history. A push sends those commits online too.</p>
-              <p>A typical example:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Update contact section"</span>
-<span class="token command">git</span> push</code></pre>
-              <p><strong>Practical tip:</strong> always run <code>git status</code> before pushing. It helps you avoid committing files you did not mean to.</p>
-              <h3>Pull: bringing online changes down locally</h3>
-              <p>Push's counterpart is pull.</p>
-              <p>With pull you bring down to your computer the changes that have arrived on GitHub in the meantime.</p>
-              <p>It is useful when:</p>
-              <ul class="guide-list">
-                <li>you work from two different computers</li>
-                <li>you collaborate with someone</li>
-                <li>you made changes online and want them back on your machine</li>
-              </ul>
-              <p>The basic command:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> pull</code></pre>
-              <p>And here is the part that often catches beginners out: <code>pull</code> does not only mean “download”.</p>
-              <p><code>pull</code> downloads and also tries to integrate those changes into the branch you are currently on.</p>
-              <p>In the most common configuration it is equivalent to <code>fetch</code> + <code>merge</code>. In some workflows it may use <code>rebase</code>. So it is not a harmless button to press at random.</p>
-              <p><strong>Practical tip:</strong> if you work alone and want a more linear history, consider <code>git pull --rebase</code> instead of <code>git pull</code>.</p>
-              <p>The short version:</p>
-              <ul class="guide-list">
-                <li><code>push</code> = from your computer to GitHub;</li>
-                <li><code>pull</code> = from GitHub to your computer.</li>
-              </ul>
-
-              <figure class="guide-figure">
-                <img src="/images/percorsi-apprendimento/github-operativo/workflow-github-quotidiano.svg" alt="Daily workflow for syncing local and remote with Git and GitHub" loading="lazy" decoding="async" width="1200" height="520">
-                <figcaption>The two-way flow between your local environment (push) and the GitHub server (pull).</figcaption>
-              </figure>
-            </section>
-          </section>
-
-          <section id="chapter-12" class="guide-block guide-chapter">
-            <h2>10. Pull Requests: the practical flow worth really understanding</h2>
-            <section class="guide-subchapter">
-              <p>The pull request, often shortened to PR, is one of GitHub's central ideas.</p>
-              <p>In plain terms, a PR is a way of saying: I have finished this change on a branch, now I want to compare it with another branch and decide whether to merge it.</p>
-              <p>It is not only useful on large teams. It helps on your own too, because it forces you to separate work more clearly, reread the diff and do a minimum of quality control before merging everything into the main branch.</p>
-              <h3>The most common basic flow</h3>
-              <ol class="guide-list">
-                <li>you create a branch for a specific change</li>
-                <li>you make local commits</li>
-                <li>you push the branch to GitHub</li>
-                <li>you open a pull request</li>
-                <li>you review the differences, the comments and the state of the checks</li>
-                <li>you merge when everything is in order</li>
-              </ol>
-              <h3>A simple example</h3>
-              <pre><code class="language-bash"><span class="token command">git</span> switch <span class="token parameter variable">-c</span> feature/faq-home
+<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"First version"</span>
+<span class="token command">git</span> remote <span class="token function">add</span> origin https://github.com/your-name/site.<span class="token command">git</span>
+<span class="token command">git</span> push <span class="token parameter variable">-u</span> origin main
+<span class="token command">git</span> switch <span class="token parameter variable">-c</span> faq
+<span class="token comment"># press the faq.html button</span>
 <span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"add FAQ section on the home page"</span>
-<span class="token command">git</span> push <span class="token parameter variable">-u</span> origin feature/faq-home</code></pre>
-              <p>At that point, on GitHub, you can open a PR from <code>feature/faq-home</code> into <code>main</code>.</p>
-              <p>The practical thing to understand is this: a PR does not change the main branch's code by itself. A PR opens a comparison and a proposal to merge.</p>
-              <h3>What to look at inside a PR</h3>
-              <ul class="guide-list">
-                <li>a clear title</li>
-                <li>a concise description of what changes</li>
-                <li>the diff of the modified files</li>
-                <li>any comments or reviews</li>
-                <li>the state of the automated checks, if there are any</li>
-              </ul>
-              <p>A PR is not just a button for merging. It is a moment for checking: whether the changes make sense, whether the branch is the right one, and whether you are really merging what you meant to merge.</p>
-              <h3>A useful distinction</h3>
-              <p>Branches and pull requests are not the same thing.</p>
-              <ul class="guide-list">
-                <li>the branch is the separate line of work</li>
-                <li>the pull request is the proposal to merge that line into another branch</li>
-              </ul>
-              <p>Put even more bluntly:</p>
-              <ul class="guide-list">
-                <li>the branch is where you work;</li>
-                <li>the PR is where you check and propose the merge.</li>
-              </ul>
-              <p><strong>Practical tip:</strong> even working alone, opening a PR for medium or large changes helps you think more carefully before merging.</p>
-            </section>
-          </section>
+<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Add the FAQ page"</span>
+<span class="token command">git</span> push <span class="token parameter variable">-u</span> origin faq
+<span class="token comment"># press the pull request button</span>
+<span class="token command">git</span> switch main
+<span class="token command">git</span> pull</code></pre>
+</details>
+<p>Then do it for real with a project of yours and turn on GitHub Pages. Sending someone a link to a site you made is a great feeling.</p>
+</section>
+</section>
 
-          <section id="chapter-13" class="guide-block guide-chapter">
-            <h2>11. README and Markdown: the essentials</h2>
-            <section class="guide-subchapter">
-              <p>The README.md file is one of the most important parts of a repository.</p>
-              <p>Plenty of people ignore it at first, and that is a mistake. A good README makes the project clearer, more presentable and more useful to you as well.</p>
-              <p>Inside a README you can write:</p>
-              <ul class="guide-list">
-                <li>what the project is</li>
-                <li>what it is for</li>
-                <li>the technologies used</li>
-                <li>how to run it</li>
-                <li>the basic structure</li>
-                <li>any important notes</li>
-              </ul>
-              <p>A small project does not need a long README: clear, useful information is enough.</p>
-              <p>A minimal example might contain:</p>
-              <ul class="guide-list">
-                <li>the project title</li>
-                <li>a short description</li>
-                <li>the stack used</li>
-                <li>quick instructions</li>
-                <li>the project's status</li>
-              </ul>
-              <p>READMEs are almost always written in Markdown, a simple format that lets you create headings, lists, links and code blocks.</p>
-              <pre><code class="language-markdown"><span class="token title important"><span class="token punctuation">#</span> Main heading</span>
-<span class="token title important"><span class="token punctuation">##</span> Subheading</span>
-<span class="token bold"><span class="token punctuation">**</span><span class="token content">bold text</span><span class="token punctuation">**</span></span>
-<span class="token list punctuation">-</span> list item
-<span class="token list punctuation">-</span> another item</code></pre>
-              <p>Markdown stays readable while you write it and needs no complicated syntax.</p>
-              <p><strong>Practical tip:</strong> always add a “Quick start” section with 2-3 commands. It is the part readers look for first.</p>
-            </section>
-          </section>
+<section id="chapter-quiz" data-quiz-id="github-operativo" class="guide-block guide-chapter quiz-section">
+<h2>15. Quiz</h2>
+<section class="guide-subchapter">
+<p class="quiz-intro">Ten questions to see what stayed with you.</p><div id="quiz-wrapper"></div>
+</section>
+</section>
 
-          <section id="chapter-15" class="guide-block guide-chapter">
-            <h2>12. Branches: what they are and when to use them</h2>
-            <section class="guide-subchapter">
-              <p>A branch is a line of the project.</p>
-              <p>The main branch is now usually called main.</p>
-              <p>To grasp the concept without jargon, think of it this way: a branch is a separate line of work.</p>
-              <ul class="guide-list">
-                <li>the main branch is the project's main version</li>
-                <li>a secondary branch is a space where you can experiment or develop a change without touching the main version straight away</li>
-              </ul>
-              <p>On tiny personal projects you may well work directly on main, especially at the start.</p>
-              <p>But as soon as the work grows a little, or you want to make riskier changes, it is worth moving to dedicated branches.</p>
-              <p>The practical benefit is this: you can work on a change without immediately messing up <code>main</code>.</p>
-              <p>They are useful, for instance, when you want to:</p>
-              <ul class="guide-list">
-                <li>rebuild a section of the site</li>
-                <li>test a new feature</li>
-                <li>try a refactor</li>
-                <li>keep a demo separate from the base version</li>
-              </ul>
-              <p>You do not need a branch to change a comma. But in certain cases they help a lot.</p>
-              <p>Practical examples:</p>
-              <ul class="guide-list">
-                <li>you want to rebuild the whole navbar</li>
-                <li>you are working on a new page</li>
-                <li>you want to prepare a demo version</li>
-                <li>you want to make big changes without immediately messing up main</li>
-              </ul>
-              <p>The idea is not to complicate your life, but to protect the main project while you work.</p>
-              <p><strong>Practical tip:</strong> use descriptive branch names, for example <code>feature/navbar-mobile</code>, <code>fix/form-validation</code>, <code>docs/readme-update</code>.</p>
-            </section>
-          </section>
 
-          <section id="chapter-17" class="guide-block guide-chapter">
-            <h2>13. Commits and history on GitHub</h2>
-            <section class="guide-subchapter">
-              <p>A commit is a tracked save of the project in Git's history.</p>
-              <p>While it stays local, you only see it on your computer. When you push, that commit reaches GitHub too and becomes visible in the repository's history.</p>
-              <p>The history matters because it tells you clearly:</p>
-              <ul class="guide-list">
-                <li>what changed</li>
-                <li>when it changed</li>
-                <li>under what message</li>
-                <li>who made the change</li>
-              </ul>
-              <p>Even working alone this is essential: after a few days you may no longer remember what you touched, or why.</p>
-              <p>The basic flow:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
-<span class="token command">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"update contact section"</span>
-<span class="token command">git</span> push</code></pre>
-              <p>The most important part is the commit message: it should explain in one line what you changed.</p>
-              <p>A simple rule: <strong>verb + what changed</strong>.</p>
-              <p>Vague messages to avoid:</p>
-              <ul class="guide-list">
-                <li>update</li>
-                <li>fix</li>
-                <li>test</li>
-                <li>wip</li>
-              </ul>
-              <p>Clear messages:</p>
-              <ul class="guide-list">
-                <li>add FAQ section</li>
-                <li>update contact page layout</li>
-                <li>remove components no longer used</li>
-                <li>improve footer structure</li>
-              </ul>
-              <p>If you put unrelated changes in one commit (navbar + form + README, say), the history becomes hard to read.</p>
-              <p><strong>Practical tip:</strong> make small, coherent commits: one clear change per commit.</p>
-            </section>
-          </section>
-
-          <section id="chapter-18" class="guide-block guide-chapter">
-            <h2>14. Editing and uploading files from the browser</h2>
-            <section class="guide-subchapter">
-              <p>GitHub also lets you edit small files straight from the browser.</p>
-              <p>This can be handy for:</p>
-              <ul class="guide-list">
-                <li>correcting a README</li>
-                <li>adding a note</li>
-                <li>fixing small wording details</li>
-              </ul>
-              <p>You can also upload files through the web interface.</p>
-              <p>There are two practical limits worth knowing straight away, though:</p>
-              <ul class="guide-list">
-                <li>if the branch is protected, GitHub may stop you editing or uploading files there from the browser;</li>
-                <li>web upload is not designed for large files or for structured development flows.</li>
-              </ul>
-              <p>Editing and uploading from the browser is useful for quick fixes, but it should not become your main flow.</p>
-              <p>For a tidy workflow it is better to:</p>
-              <ul class="guide-list">
-                <li>work locally</li>
-                <li>use Git</li>
-                <li>commit</li>
-                <li>push</li>
-              </ul>
-              <p>For large or structural changes, working locally is better: from the browser it quickly gets awkward and confusing.</p>
-              <p><strong>Practical tip:</strong> use the browser for quick micro-fixes, not for full development.</p>
-            </section>
-          </section>
-
-          <section id="chapter-20" class="guide-block guide-chapter">
-            <h2>15. Clone and Fork: the difference and how to use them</h2>
-            <section class="guide-subchapter">
-              <p>Clone and fork look similar, but they do different jobs.</p>
-              <h3 class="sr-only">Clone and Fork compared</h3>
-              <h4>Clone</h4>
-              <p>The clone command downloads an existing repository to your computer.</p>
-              <p>Example:</p>
-              <pre><code class="language-bash"><span class="token command">git</span> clone REPOSITORY_URL</code></pre>
-              <p>Useful when:</p>
-              <ul class="guide-list">
-                <li>you want to work on a repository that is already on GitHub</li>
-                <li>you are moving to another computer</li>
-                <li>you want to download one of your own online projects</li>
-              </ul>
-              <p>Clone creates a complete local copy of the repository.</p>
-              <h4>Fork</h4>
-              <p>A fork is a copy of a repository inside your own GitHub account.</p>
-              <p>In brief:</p>
-              <ul class="guide-list">
-                <li>clone = a copy on your computer</li>
-                <li>fork = a copy in your GitHub account</li>
-              </ul>
-              <p>That is the difference that really counts: clone works on the local plane, fork works on the online plane.</p>
-              <p>Forking is most useful when you want to start from an existing public project or contribute to a repository you do not control directly.</p>
-              <p>In many cases forking is part of the “fork -> clone -> branch -> commit -> push -> pull request” flow used when you have no direct write access to the original repository.</p>
-              <p><strong>Practical tip:</strong> if the repository is yours, cloning is usually all you need. Use a fork when working on someone else's repository.</p>
-            </section>
-          </section>
-
-          <section id="chapter-22" class="guide-block guide-chapter">
-            <h2>16. GitHub's extra features</h2>
-            <section class="guide-subchapter">
-              <p>Here we take a closer look at GitHub's main extra features, one by one.</p>
-              <h3 class="sr-only">GitHub's extra features</h3>
-              <h4>Issues</h4>
-              <p>An issue is a work item: it describes something to do, a problem to solve or an improvement to make.</p>
-              <p>In practice it helps you not lose track of things and see what the project is still missing.</p>
-              <h4>Pull Requests</h4>
-              <p>A request to integrate: you propose changes made on a branch and ask for them to be merged into the main branch.</p>
-              <p>It exists for review, comparison and quality control before merging.</p>
-              <h4>Actions</h4>
-              <p>Automations run by GitHub: automated tests, builds, deployments and code checks.</p>
-              <p>Put simply: they are jobs GitHub runs on its own when something happens, such as a push or a pull request.</p>
-              <p>They help reduce manual errors and standardise the flow.</p>
-              <h4>Wiki</h4>
-              <p>A space for the repository's internal documentation.</p>
-              <p>Useful for guides, procedures and technical notes longer than the README.</p>
-              <h4>Projects</h4>
-              <p>An organisational board (Kanban style) for planning and tracking work.</p>
-              <p>It helps you see what is to do, what is in progress and what is done.</p>
-            </section>
-          </section>
-
-          <section id="chapter-23" class="guide-block guide-chapter">
-            <h2>17. Conclusions</h2>
-            <section class="guide-subchapter">
-              <ul class="guide-list">
-                <li><strong>Common mistakes to avoid:</strong> do not confuse Git with GitHub, do not work only from the browser, do not make vague commits, and do not treat pulls and PRs as automatic steps to perform without checking.</li>
-                <li><strong>A simple, healthy basic workflow:</strong> you refresh your context, work locally or on a branch, make clear commits, push, check on GitHub and use a PR when it helps.</li>
-                <li><strong>A complete practical example:</strong> edit files, <code>git add</code>, <code>git commit</code>, <code>git push</code>, final check online.</li>
-                <li><strong>What you do not need to know yet:</strong> advanced automation, complex permissions and sophisticated strategies can wait.</li>
-                <li><strong>GitHub and your own growth:</strong> it helps you work with more order, traceability and continuity.</li>
-              </ul>
-              <p>Apply these points consistently and GitHub becomes a clear, dependable working tool.</p>
-
-              <figure class="guide-figure">
-                <img src="/images/percorsi-apprendimento/github-operativo/routine-github-pratica.svg" alt="Recommended daily working routine with GitHub" loading="lazy" decoding="async" width="1200" height="520">
-                <figcaption>A recap of the daily habits that keep the local and remote repositories aligned without conflicts.</figcaption>
-              </figure>
-
-              <h3>Related guides</h3>
-              <ul class="guide-list">
-                <li><a href="/tutorials/git-without-panic/">Git without panic</a>: local fundamentals, commits, branches, merges and recovering from mistakes.</li>
-                <li><a href="/tutorials/">All tutorials</a>: an up-to-date list of the available guides.</li>
-              </ul>
-            </section>
-          </section>
-
-          <!-- SEZIONE QUIZ INTERATTIVO -->
-
-          <!-- SEZIONE SINTASSI RAPIDA / CHEAT SHEET -->
-          <section id="chapter-cheatsheet" class="guide-block guide-chapter">
-            <h2>18. Quick reference (cheat sheet)</h2>
-            <section class="guide-subchapter">
-
-              <p>Here is a recap of the key commands for working with a remote on GitHub:</p>
-              <div class="table-wrapper">
-                <table class="guide-table">
-                  <thead>
-                    <tr>
-                      <th>Command</th>
-                      <th class="is-accent">What it does</th>
-                      <th>When to use it</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="is-code is-strong">git clone &lt;url&gt;</td>
-                      <td>Creates a complete local copy of a repository hosted on GitHub.</td>
-                      <td>At the start of a new project, working from a repo that already exists online.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-code is-strong">git remote add origin</td>
-                      <td>Connects your local repository to a remote server on GitHub.</td>
-                      <td>After creating a new local repository and an empty repo online.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-code is-strong">git push -u origin main</td>
-                      <td>Sends local commits to the remote server and sets up branch tracking.</td>
-                      <td>On the local branch's first push. After that, plain 'git push' is enough.</td>
-                    </tr>
-                    <tr>
-                      <td class="is-code is-strong">git pull</td>
-                      <td>Downloads and integrates remote changes into the active local branch.</td>
-                      <td>At the start of a working session, or to bring your machine back in line.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-            </section>
-          </section>
-
-          <!-- SEZIONE SFIDA PRATICA -->
-          <section id="chapter-challenge" class="guide-block guide-chapter">
-            <h2>19. Practical challenge: put yourself to the test</h2>
-            <section class="guide-subchapter">
-
-              <p>Get your code online by publishing a personal page on GitHub Pages:</p>
-              <div class="alert alert--note">
-                <strong>Challenge goal:</strong>
-                <p style="margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.6;">Create a remote repository on GitHub, connect your local code, push it and publish your static page on the internet.</p>
-                <strong>Step-by-step instructions:</strong>
-                <ol style="margin-top: 0.5rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6;">
-                  <li>Sign in to your GitHub account and create a new public repository called <code class="language-text">showcase-site</code> (leave it empty, with no README or .gitignore).</li>
-                  <li>In your local project's terminal, run <code class="language-bash">git remote add origin https://github.com/YOUR-USERNAME/showcase-site.git</code>.</li>
-                  <li>Push your main branch with <code class="language-bash">git push -u origin main</code>.</li>
-                  <li>Go to *Settings -> Pages* in the repository on GitHub, choose the *Deploy from a branch* source and select the *main* branch, then check the site's public address after a few minutes.</li>
-                </ol>
-              </div>
-
-            </section>
-          </section>
-
-          <section id="chapter-quiz" data-quiz-id="github-operativo" class="guide-block guide-chapter quiz-section">
-            <h2>20. Check what you have learned (quiz)</h2>
-            <p class="quiz-intro">Test what you have learned in this guide with a quick 10-question multiple-choice quiz.</p>
-            <div id="quiz-wrapper"></div>
-          </section>
-
-          <!-- Invito ai template a fine guida (stile pulito .guide-next-step, condiviso) -->
           <aside class="guide-next-step" aria-labelledby="next-step-title">
             <div class="guide-next-step__icon" aria-hidden="true">
               <i class="fa-brands fa-github"></i>

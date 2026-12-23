@@ -12,7 +12,7 @@ root = Path('pages')
 paths = sorted(root.glob('it/tutorial/*/index.html')) + sorted(root.glob('en/tutorials/*/index.html'))
 block_pattern = re.compile(r'(<pre\b[^>]*>\s*<code)([^>]*?)>(.*?)</code>(\s*</pre>)', re.S)
 token_tag = re.compile(r"</?span\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*>")
-node_script = r'''import Prism from "./src/scripts/pages/tutorials/css-fundamentals/syntax.js";
+node_script = r'''import Prism from "./src/scripts/components/code-explorer/syntax.js";
 import "prismjs/components/prism-bash.js";
 import "prismjs/components/prism-json.js";
 import "prismjs/components/prism-markdown.js";

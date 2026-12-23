@@ -665,397 +665,397 @@ export const quizzesData = {
   ],
   "git-pratico-senza-panico": [
     {
-      q: "Qual è lo scopo principale di un sistema di controllo versione come Git?",
+      q: "A che cosa serve Git?",
       options: [
-        "Creare backup manuali in file zip ogni giorno.",
-        "Tracciare la cronologia delle modifiche ai file, permettendo di collaborare e tornare indietro nel tempo.",
-        "Velocizzare la connessione internet del server."
+        "A mettere online un sito.",
+        "A salvare le versioni di un progetto e poter tornare indietro.",
+        "A scrivere codice più in fretta."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! Git registra ogni modifica dandoti un diario storico del progetto ed una rete di sicurezza per ripristinare file vecchi.",
-        wrong: "No. Automatizza il tracciamento storico delle modifiche in modo molto più potente di semplici backup zip."
+        correct: "È il diario del progetto: ogni pagina è un punto a cui tornare.",
+        wrong: "Git tiene la storia dei file. Pubblicare è compito di altri strumenti."
       }
     },
     {
-      q: "In Git, cosa rappresenta il 'Working Tree' (o Working Directory)?",
+      q: "Hai modificato un file ma non hai dato nessun comando. Dov’è la modifica?",
       options: [
-        "Lo stato dei file memorizzato sul server remoto GitHub.",
-        "La cartella fisica sul tuo computer dove stai modificando attivamente i file del progetto.",
-        "L'elenco dei branch pronti per il merge."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Il working tree contiene i file nello stato attuale in cui li vedi e modifichi sul tuo computer.",
-        wrong: "No. Sono i file fisici presenti sul tuo hard disk nella directory di lavoro."
-      }
-    },
-    {
-      q: "A cosa serve la 'Staging Area' (o Index) in Git?",
-      options: [
-        "A pubblicare le modifiche direttamente sul sito web live.",
-        "Ad agire come area di preparazione in cui selezioni quali modifiche includere nel prossimo commit.",
-        "A cancellare la cronologia recente."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! È la 'sala d'attesa' dei cambiamenti. Quando usi `git add`, sposti i file qui pronti per essere salvati con il commit.",
-        wrong: "No. Serve unicamente a preparare ed aggregare i file che verranno salvati definitivamente al successivo commit."
-      }
-    },
-    {
-      q: "Cosa fa il comando 'git status'?",
-      options: [
-        "Mostra lo stato di salute del computer.",
-        "Mostra quali file sono stati modificati, quali sono in staging e quali non sono ancora tracciati.",
-        "Effettua il push dei commit sul server remoto."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! È il cruscotto fondamentale per capire in ogni istante cosa Git vede modificato e cosa è pronto per il salvataggio.",
-        wrong: "No. È un comando puramente informativo sullo stato dei file locali rispetto alla cronologia di Git."
-      }
-    },
-    {
-      q: "Qual è lo scopo del comando 'git commit -m \"messaggio\"'?",
-      options: [
-        "Salvare uno snapshot definitivo delle modifiche preparate in staging, accompagnato da una descrizione.",
-        "Scaricare le modifiche dal server remoto.",
-        "Creare un nuovo branch di sviluppo."
+        "Sulla scrivania (working tree).",
+        "Sul vassoio (staging area).",
+        "In archivio (repository)."
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! Crea un punto fermo nella cronologia (un commit) con una descrizione dell'intento della modifica.",
-        wrong: "No. Salva definitivamente le modifiche presenti in staging area all'interno della storia del repository locale."
+        correct: "Git la vede, ma non l’ha ancora salvata.",
+        wrong: "Senza git add e git commit la modifica resta sulla scrivania."
       }
     },
     {
-      q: "A cosa serve un 'Branch' (ramo) in Git?",
+      q: "Che cosa fa git add?",
       options: [
-        "A creare una copia di backup del database.",
-        "A isolare lo sviluppo di una nuova funzionalità o correzione senza intaccare il codice principale (main).",
-        "A velocizzare la compilazione di Vite."
+        "Salva per sempre.",
+        "Mette la modifica sul vassoio, pronta per il commit.",
+        "Crea un file nuovo."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! Ti permette di lavorare in parallelo senza rischiare di rovinare la versione stabile del codice finché il lavoro non è completato.",
-        wrong: "No. Rappresenta una linea di sviluppo parallela per isolare modifiche e funzionalità sperimentali."
+        correct: "Scegli che cosa entrerà nel prossimo commit.",
+        wrong: "git add prepara soltanto. A salvare è git commit."
       }
     },
     {
-      q: "Cosa succede durante un'operazione di 'git merge'?",
+      q: "Non sai più a che punto sei. Quale comando dai?",
       options: [
-        "Si cancellano tutti i commit del branch corrente.",
-        "Si uniscono le modifiche di un branch secondario all'interno del branch attivo (es. main).",
-        "Si esporta il progetto come pacchetto ZIP."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Unisce le cronologie di due rami diversi, integrando il codice del ramo specificato nel ramo in cui ti trovi.",
-        wrong: "No. Combina la storia e le modifiche di due rami di sviluppo differenti."
-      }
-    },
-    {
-      q: "Qual è la differenza principale tra 'git restore' e 'git revert'?",
-      options: [
-        "Restore scarta modifiche locali non committate; Revert crea un nuovo commit che annulla gli effetti di un commit passato.",
-        "Non c'è differenza, sono comandi identici.",
-        "Restore elimina la cronologia di Git; Revert ripristina la cartella node_modules."
+        "git status",
+        "git reset --hard",
+        "git init"
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! Restore agisce sull'area di lavoro locale scartando i pasticci correnti. Revert lascia intatto il passato e crea un nuovo commit opposto.",
-        wrong: "No. Restore pulisce il working tree locale; Revert scrive un commit correttivo per rimediare a un errore già registrato nella storia."
+        correct: "Non cambia niente e ti dice tutto.",
+        wrong: "Quando hai un dubbio, git status: guarda e basta, senza rischi."
       }
     },
     {
-      q: "Cos'è il 'Reflog' in Git?",
+      q: "Quale messaggio di commit ti aiuterà tra sei mesi?",
       options: [
-        "Un registro locale che tiene traccia di ogni spostamento di HEAD, fungendo da rete di sicurezza per recuperare commit persi.",
-        "Il database remoto dei repository di GitHub.",
-        "Uno strumento per comprimere le immagini in build."
+        "«modifiche varie»",
+        "«ok»",
+        "«Aggiungi il numero di telefono»"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "Dice che cosa è cambiato, in poche parole.",
+        wrong: "Un buon messaggio è un’etichetta chiara: dice che cosa fa la modifica."
+      }
+    },
+    {
+      q: "Perché creare un branch?",
+      options: [
+        "Per provare qualcosa senza toccare la versione buona.",
+        "Per occupare meno spazio.",
+        "Per cancellare la storia."
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! Anche se fai un reset distruttivo, il reflog conserva i riferimenti passati permettendoti di ritrovare e recuperare quasi tutto.",
-        wrong: "No. È il diario di bordo segreto dei movimenti di HEAD locali, la massima rete di salvataggio di Git."
+        correct: "È una strada parallela: main resta com’è.",
+        wrong: "Un branch serve a lavorare a parte, lasciando main intatto."
       }
     },
     {
-      q: "A cosa serve il file '.gitignore'?",
+      q: "Vuoi portare il branch menu dentro main. Che cosa fai?",
       options: [
-        "A velocizzare l'esecuzione dei comandi Git nel terminale.",
-        "A specificare quali file o cartelle (es. node_modules, chiavi segrete) Git deve ignorare e non tracciare mai.",
-        "A cambiare il tema grafico del terminale."
+        "Vai su menu e scrivi git merge main.",
+        "Vai su main e scrivi git merge menu.",
+        "Cancelli main."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! Evita di sporcare il repository con dipendenze enormi o, peggio, caricare online file privati o chiavi API riservate.",
-        wrong: "No. Indica a Git quali file escludere dal tracciamento storico in modo permanente."
+        correct: "Prima vai dove il lavoro deve arrivare, poi chiami l’altro branch.",
+        wrong: "È al contrario: devi trovarti sul branch che riceve, cioè main."
+      }
+    },
+    {
+      q: "Git segnala un conflitto. Che cosa vuol dire?",
+      options: [
+        "Il progetto è rovinato.",
+        "Due branch hanno cambiato lo stesso punto e devi scegliere tu.",
+        "Manca la connessione."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "Scegli la versione giusta, poi git add e git commit.",
+        wrong: "Non si è rotto niente: Git non sa quale versione vuoi e te lo chiede."
+      }
+    },
+    {
+      q: "Il commit sbagliato è già online. Come lo annulli?",
+      options: [
+        "git restore",
+        "git revert",
+        "Cancelli la cartella."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "Aggiunge un commit contrario e la storia resta uguale per tutti.",
+        wrong: "git restore vale prima del commit. Dopo, e soprattutto online, usa git revert."
+      }
+    },
+    {
+      q: "Che cosa metti nel file .gitignore?",
+      options: [
+        "I commit da dimenticare.",
+        "I nomi dei branch.",
+        "Quello che Git non deve salvare, come node_modules e .env."
+      ],
+      correct: 2,
+      feedback: {
+        correct: "Cose che si ricreano da sole, e cose segrete.",
+        wrong: "È l’elenco dei file da lasciare fuori: password, chiavi e cartelle che si ricreano."
       }
     }
   ],
   "github-operativo": [
     {
-      q: "Qual è la differenza fondamentale tra Git e GitHub?",
+      q: "Che differenza c’è tra Git e GitHub?",
       options: [
-        "Git è lo strumento locale di controllo versione; GitHub è una piattaforma cloud che ospita i repository Git online.",
-        "GitHub è un linguaggio di programmazione, Git è un editor di testo.",
-        "Git funziona solo su Mac, GitHub solo su Windows."
+        "Nessuna, sono due nomi della stessa cosa.",
+        "Git è un programma sul computer, GitHub è un sito che ospita i progetti.",
+        "GitHub è la versione nuova di Git."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "La macchina fotografica e l’album online.",
+        wrong: "Git salva le versioni sul tuo computer. GitHub ne tiene una copia online."
+      }
+    },
+    {
+      q: "Hai appena fatto un commit. È già su GitHub?",
+      options: [
+        "Sì, sempre.",
+        "Solo se il repository è pubblico.",
+        "No, serve git push."
+      ],
+      correct: 2,
+      feedback: {
+        correct: "Il commit salva sul tuo computer, il push spedisce.",
+        wrong: "Un commit resta sul computer finché non fai git push."
+      }
+    },
+    {
+      q: "Il push viene rifiutato perché online c’è un commit che non hai. Che cosa fai?",
+      options: [
+        "git pull, poi di nuovo git push.",
+        "git push --force.",
+        "Cancelli il repository."
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! Git lavora in locale sulla tua macchina senza internet. GitHub è il servizio web che ti consente di caricare i repository online e collaborare.",
-        wrong: "No. Git è il motore locale di tracciamento; GitHub è il cloud server di condivisione e social coding."
+        correct: "Prima prendi le novità, poi spedisci le tue.",
+        wrong: "Forzare cancellerebbe il lavoro altrui. Prima fai git pull."
       }
     },
     {
-      q: "Cosa fa il comando 'git push'?",
+      q: "A che cosa serve una pull request?",
       options: [
-        "Scarica gli aggiornamenti dal server remoto sul computer locale.",
-        "Invia i tuoi commit locali al repository remoto su GitHub per sincronizzarli.",
-        "Cancella il branch locale di sviluppo."
+        "A scaricare un progetto.",
+        "A proporre delle modifiche e discuterle prima di unirle.",
+        "A cambiare la password."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! 'Spinge' la tua cronologia locale sul server remoto, rendendo i tuoi commit visibili e scaricabili dagli altri.",
-        wrong: "No. Trasferisce i commit locali registrati sul server remoto online (es. GitHub)."
+        correct: "È il campione di colore da mostrare prima di verniciare.",
+        wrong: "Serve a dire «ho fatto questo, lo uniamo?» e a rivederlo insieme."
       }
     },
     {
-      q: "Cosa fa il comando 'git pull'?",
+      q: "Trovi un problema nel progetto e vuoi ricordartelo. Che cosa apri?",
       options: [
-        "Scarica le modifiche dal repository remoto e le unisce direttamente nel tuo branch locale attivo.",
-        "Invia le modifiche locali al server GitHub.",
-        "Rinomina il repository online."
+        "Una issue.",
+        "Un fork.",
+        "Un nuovo account."
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! 'Tira' giù le modifiche dal server e aggiorna allineando la tua cartella di lavoro locale (è una scorciatoia per fetch + merge).",
-        wrong: "No. Scarica gli aggiornamenti remoti e li integra direttamente nel tuo codice locale attivo."
+        correct: "È il foglietto sul frigorifero, con lo spazio per parlarne.",
+        wrong: "Problemi e idee si segnano nelle issue."
       }
     },
     {
-      q: "A cosa serve una 'Pull Request' (PR) su GitHub?",
+      q: "Vuoi migliorare un progetto non tuo. Da dove cominci?",
       options: [
-        "A richiedere lo scaricamento di un archivio ZIP del progetto.",
-        "A proporre modifiche da un branch ad un altro, consentendo discussione, revisione del codice e test prima del merge.",
-        "A segnalare un bug nel codice di terze parti."
+        "Da git push sul suo repository.",
+        "Da un fork sul tuo account.",
+        "Da GitHub Pages."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! È la base del lavoro collaborativo: proponi le tue modifiche e permetti ai colleghi di esaminarle e testarle prima di approvarle.",
-        wrong: "No. È una richiesta formale di unione codice (merge proposal) arricchita da revisioni, commenti e discussioni."
+        correct: "Lavori sulla tua copia, poi proponi le modifiche con una pull request.",
+        wrong: "Sul progetto di altri non puoi scrivere. Fai un fork, lavora lì e poi proponi."
       }
     },
     {
-      q: "Cosa sono le 'Issues' in un progetto GitHub?",
+      q: "Che cosa fa git clone?",
       options: [
-        "Errori fatali che impediscono il caricamento del sito.",
-        "Uno strumento per tracciare bug, proporre nuove idee, fare domande o organizzare le attività di sviluppo.",
-        "I file di log creati automaticamente in fase di build."
+        "Porta sul computer una copia del progetto, con la sua storia.",
+        "Crea un branch.",
+        "Duplica un file."
       ],
-      correct: 1,
+      correct: 0,
       feedback: {
-        correct: "Esatto! Funzionano come bacheca delle attività (to-do list pubblica) per discutere bug o idee di sviluppo del progetto.",
-        wrong: "No. Sono schede di segnalazione e tracciamento compiti, problemi ed idee relative al codice."
+        correct: "Ed è già collegata a GitHub.",
+        wrong: "git clone scarica tutto il repository in una cartella nuova."
       }
     },
     {
-      q: "A cosa serve il servizio 'GitHub Pages'?",
+      q: "Hai caricato per sbaglio una chiave segreta. Qual è la prima cosa da fare?",
       options: [
-        "A modificare il codice HTML direttamente dal browser.",
-        "A ospitare e pubblicare gratuitamente siti web statici direttamente da un repository GitHub.",
-        "A memorizzare file di database di grandi dimensioni."
+        "Cancellare il file e fare un altro commit.",
+        "Annullare la chiave e crearne una nuova.",
+        "Aspettare che qualcuno se ne accorga."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! Prende i tuoi file HTML/CSS/JS committati su un branch e li serve come sito web pubblico sotto il dominio github.io.",
-        wrong: "No. È il servizio di hosting statico gratuito integrato direttamente in GitHub."
+        correct: "La vecchia chiave resta nella storia, quindi va resa inutile.",
+        wrong: "Cancellare il file non basta: nella storia si legge ancora. Annulla subito la chiave."
       }
     },
     {
-      q: "Cosa si intende per 'Fork' di un repository?",
+      q: "Che cosa fa GitHub Pages?",
       options: [
-        "La cancellazione del progetto originale.",
-        "La creazione di una copia personale del repository di qualcun altro sul proprio account GitHub per fare modifiche liberamente.",
-        "L'unione di due repository diversi."
+        "Conta le visite.",
+        "Scrive il README.",
+        "Pubblica un sito fatto di HTML, CSS e JavaScript."
       ],
-      correct: 1,
+      correct: 2,
       feedback: {
-        correct: "Esatto! Crea un duplicato online sotto il tuo controllo. Utile per contribuire a progetti open source inviando poi una Pull Request.",
-        wrong: "No. Genera una copia identica del repository originale associata al tuo account personale."
+        correct: "E ogni push lo aggiorna.",
+        wrong: "Pages mostra il tuo repository come un sito vero, gratis."
       }
     },
     {
-      q: "Cosa sono le 'GitHub Actions'?",
+      q: "Che cosa sono le Actions?",
       options: [
-        "Scorciatoie da tastiera per velocizzare l'uso del sito.",
-        "Un sistema di automazione (CI/CD) che esegue script (es. test, build, deploy) in risposta ad eventi come il push.",
-        "Estensioni grafiche per cambiare il tema di GitHub."
+        "Lavori automatici che partono, per esempio, a ogni push.",
+        "Le scorciatoie da tastiera.",
+        "I commenti alle pull request."
       ],
-      correct: 1,
+      correct: 0,
       feedback: {
-        correct: "Esatto! Consentono di automatizzare flussi complessi, come compilare il codice di produzione o lanciare i test ogni volta che fai push.",
-        wrong: "No. Sono workflow automatizzati eseguiti sui server di GitHub per compilare, testare o pubblicare il codice."
-      }
-    },
-    {
-      q: "Perché è pericoloso committare file come '.env' o chiavi API su GitHub?",
-      options: [
-        "Perché aumentano eccessivamente la dimensione del repository.",
-        "Perché i repository (specie se pubblici) vengono scansionati da bot pronti a rubare credenziali e sfruttarle abusivamente.",
-        "Perché Vite segnalerà un errore di build."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Ci sono bot automatici che scandagliano continuamente GitHub alla ricerca di credenziali di AWS, database o API di pagamento per sfruttarle a tue spese in pochi secondi.",
-        wrong: "No. È un gravissimo rischio di sicurezza perché esponi credenziali private ad accessi non autorizzati."
-      }
-    },
-    {
-      q: "Come si clona un repository da GitHub sul proprio computer?",
-      options: [
-        "Copiando i file uno ad uno tramite drag and drop.",
-        "Utilizzando il comando 'git clone' seguito dall'URL del repository.",
-        "Scaricano l'applicazione desktop di GitHub e trascinando la cartella."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Il comando `git clone URL` scarica l'intera cronologia dei file locali agganciando in automatico il server remoto origin.",
-        wrong: "No. `git clone` è il comando corretto per scaricare ed inizializzare una copia locale del repository online."
+        correct: "Provano il codice o pubblicano il sito al posto tuo.",
+        wrong: "Sono lavori automatici: per esempio controllare il codice a ogni push."
       }
     }
   ],
   "browser-devtools": [
     {
-      q: "Come si aprono solitamente gli Strumenti per Sviluppatori (DevTools) nella maggior parte dei browser?",
+      q: "Come apri le DevTools?",
       options: [
-        "Premendo il tasto F12 o cliccando con il tasto destro e scegliendo 'Ispeziona'.",
-        "Premendo la barra spaziatrice per 5 secondi.",
-        "Riavviando il browser in modalità provvisoria."
+        "Con F12, o con clic destro e Ispeziona.",
+        "Installando un programma a parte.",
+        "Riavviando il browser."
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! F12 o tasto destro -> Ispeziona sono i modi universali per richiamare la console e l'ispezione elementi.",
-        wrong: "No. Si aprono tramite la scorciatoia F12 o tramite il menu contestuale del click destro del mouse."
+        correct: "Sono già dentro il browser, pronte da aprire.",
+        wrong: "Non serve installare niente: basta F12, o clic destro e Ispeziona."
       }
     },
     {
-      q: "A cosa serve principalmente il pannello 'Elements' (o Elementi) delle DevTools?",
+      q: "Un pulsante ha il colore sbagliato. Quale scheda apri?",
       options: [
-        "A vedere l'elenco dei cookie salvati dal sito.",
-        "A esplorare e modificare in tempo reale la struttura DOM (HTML) e le regole CSS applicate agli elementi.",
-        "A testare la velocità di download della connessione."
+        "Network",
+        "Application",
+        "Elements"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "Lì vedi quale regola CSS decide il colore.",
+        wrong: "Colori, spazi e misure si controllano in Elements, nel riquadro Styles."
+      }
+    },
+    {
+      q: "Cambi un colore in Elements e poi ricarichi. Che cosa succede?",
+      options: [
+        "La modifica resta nel tuo file CSS.",
+        "La modifica sparisce.",
+        "La modifica diventa visibile a tutti."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! Ti permette di analizzare la struttura HTML attiva e vedere esattamente quali fogli di stile stanno influenzando la grafica di ogni tag.",
-        wrong: "No. Serve ad ispezionare visivamente la struttura dell'albero HTML (DOM) e modificare il CSS al volo."
+        correct: "Era solo una prova. Per tenerla, copiala nel file CSS.",
+        wrong: "Le DevTools non toccano i file: ricaricando torna tutto com’era."
       }
     },
     {
-      q: "Cosa succede se modifichi del testo o una regola CSS nel pannello Elements delle DevTools?",
+      q: "In Styles una riga è barrata, senza triangolo giallo. Che cosa vuol dire?",
       options: [
-        "La modifica viene salvata in modo permanente nel codice sorgente sul tuo computer.",
-        "La modifica è solo temporanea e visibile sul tuo browser; sparirà ricaricando la pagina.",
-        "La modifica viene pubblicata online per tutti gli utenti."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! È un ambiente di prova volatile. Ricaricando la pagina (F5) tutto torna allo stato originale definito dal codice sorgente reale.",
-        wrong: "No. Le modifiche sono locali e temporanee, utili per fare esperimenti grafici rapidi prima di scrivere sul codice vero."
-      }
-    },
-    {
-      q: "Qual è la funzione della 'Console' nelle DevTools?",
-      options: [
-        "Riprodurre file audio del sito.",
-        "Mostrare gli errori JavaScript, i warning del browser e consentire l'esecuzione di codice JS al volo.",
-        "Configurare il server proxy."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! È l'interfaccia a riga di comando per dialogare con JavaScript ed intercettare errori di rendering o di logica.",
-        wrong: "No. Mostra i log e i messaggi di errore del codice JavaScript, e permette di testare script in tempo reale."
-      }
-    },
-    {
-      q: "Nel pannello Network delle DevTools, cosa indicano le singole righe?",
-      options: [
-        "Le estensioni installate nel browser.",
-        "Tutte le richieste HTTP effettuate dalla pagina per caricare risorse (HTML, CSS, JS, immagini, API) e i relativi tempi.",
-        "I dispositivi connessi alla rete Wi-Fi di casa."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Ti mostra cosa sta rallentando il sito e se ci sono immagini rotte o risorse non trovate (errori 404).",
-        wrong: "No. Registra e riassume ogni singola chiamata di rete effettuata dal browser per caricare il sito."
-      }
-    },
-    {
-      q: "A cosa serve la funzionalità di 'Emulazione Dispositivi Mobili' (icona a forma di telefono/tablet)?",
-      options: [
-        "A fare telefonate dal computer.",
-        "A testare la responsività della pagina simulando diverse risoluzioni di schermo e comportamenti touch.",
-        "A scaricare l'app mobile del sito."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Simula schermi di telefoni popolari (es. iPhone, Pixel) permettendoti di correggere bug grafici da mobile senza usare lo smartphone.",
-        wrong: "No. Serve a ridimensionare l'area di rendering del browser per testare l'adattabilità responsive del layout."
-      }
-    },
-    {
-      q: "Nel pannello Elements, cosa indica una regola CSS sbarrata con una linea?",
-      options: [
-        "Che la regola è stata scritta male ed ha un errore di sintassi.",
-        "Che la regola è stata sovrascritta da un'altra regola con specificità o ordine superiore nella cascata.",
-        "Che la regola rallenta il caricamento del browser."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! Indica che la regola è stata superata (ad esempio da una classe più specifica o da regole scritte più in basso nel foglio di stile).",
-        wrong: "No. Significa che la cascata del CSS ha dato priorità ad una regola concorrente, disattivando questa."
-      }
-    },
-    {
-      q: "A cosa serve il pannello 'Application' (o Applicazione)?",
-      options: [
-        "A scaricare nuovi programmi sul computer.",
-        "A ispezionare le risorse memorizzate localmente come LocalStorage, SessionStorage, Cookie e Service Worker.",
-        "A configurare il codice sorgente."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Esatto! È il magazzino dati del browser. Ti permette di vedere le preferenze memorizzate o eliminare la cache della PWA.",
-        wrong: "No. Serve ad ispezionare e cancellare i database e i sistemi di archiviazione locali della pagina web."
-      }
-    },
-    {
-      q: "Cosa fa la scheda 'Lighthouse' integrata nelle DevTools di Chrome?",
-      options: [
-        "Genera report automatici su performance, accessibilità, best practice e SEO della pagina analizzata.",
-        "Blocca gli annunci pubblicitari del sito.",
-        "Trova i collegamenti interrotti verso altri siti."
+        "Un’altra regola ha vinto.",
+        "La riga è scritta male.",
+        "Il file CSS non è arrivato."
       ],
       correct: 0,
       feedback: {
-        correct: "Esatto! Misura la velocità di caricamento, la compatibilità SEO ed a11y, suggerendo interventi precisi per ottimizzare la pagina.",
-        wrong: "No. È il tool ufficiale per effettuare audit di performance ed ottimizzazione della pagina."
+        correct: "È una regola che ha perso contro un’altra.",
+        wrong: "Se fosse scritta male avresti il triangolo. Qui un’altra regola ha avuto la meglio."
       }
     },
     {
-      q: "Nel pannello Sources (Sorgenti), a cosa serve inserire un 'Breakpoint'?",
+      q: "Che cosa trovi nella Console?",
       options: [
-        "A interrompere la connessione di rete della pagina.",
-        "A mettere in pausa l'esecuzione di JavaScript in una riga precisa per analizzare lo stato delle variabili.",
-        "A definire i punti di interruzione responsivi del CSS."
+        "Le misure degli elementi.",
+        "I messaggi e gli errori di JavaScript.",
+        "Le immagini della pagina."
       ],
       correct: 1,
       feedback: {
-        correct: "Esatto! Congela JavaScript in esecuzione su quella riga, consentendoti di ispezionare le variabili passo-passo senza usare console.log.",
-        wrong: "No. Serve a fermare temporaneamente il flusso logico degli script per analizzare bug e comportamenti delle variabili."
+        correct: "E puoi anche scriverci una riga di codice per provarla.",
+        wrong: "La Console mostra quello che dice JavaScript, errori compresi."
+      }
+    },
+    {
+      q: "Un’immagine non si vede e in Network c’è 404. Che cosa controlli?",
+      options: [
+        "La velocità della connessione.",
+        "Il nome e la cartella del file.",
+        "Il colore dello sfondo."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "404 vuol dire che a quell’indirizzo non c’è niente.",
+        wrong: "Il server ha risposto, ma non ha trovato il file: di solito nome o cartella sono sbagliati."
+      }
+    },
+    {
+      q: "Il simulatore di telefono basta per dire «funziona su mobile»?",
+      options: [
+        "Sì, è identico a un telefono.",
+        "No, mostra le dimensioni ma va provato anche un telefono vero.",
+        "No, serve solo per i tablet."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "È ottimo per le misure, ma il dito e il telefono vero sono un’altra cosa.",
+        wrong: "Il simulatore aiuta molto con le dimensioni. L’ultima prova falla su un telefono reale."
+      }
+    },
+    {
+      q: "Il sito ricorda ancora il vecchio tema. Dove guardi?",
+      options: [
+        "Application",
+        "Lighthouse",
+        "Sources"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "Lì vedi, e puoi cancellare, quello che il sito ha salvato.",
+        wrong: "I dati salvati nel browser stanno in Application."
+      }
+    },
+    {
+      q: "A che cosa serve un breakpoint?",
+      options: [
+        "A dividere il layout in colonne.",
+        "A bloccare la pubblicità.",
+        "A fermare JavaScript su una riga e guardare i valori."
+      ],
+      correct: 2,
+      feedback: {
+        correct: "È il fermo immagine del codice.",
+        wrong: "Mette in pausa JavaScript in un punto preciso, così vedi quanto vale ogni variabile."
+      }
+    },
+    {
+      q: "Che cosa ti dà Lighthouse?",
+      options: [
+        "Una pagella con voti e consigli.",
+        "Una copia del sito.",
+        "L’elenco dei visitatori."
+      ],
+      correct: 0,
+      feedback: {
+        correct: "Velocità, accessibilità, buone pratiche e SEO, con i consigli per migliorare.",
+        wrong: "Lighthouse esamina la pagina e assegna dei voti, con i consigli per migliorarla."
       }
     }
   ],

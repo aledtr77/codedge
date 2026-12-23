@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import guardLoops from '@/scripts/pages/tutorials/javascript-fundamentals/loop-guard.js';
+import guardLoops from '@/scripts/components/code-explorer/loop-guard.js';
 
 const runWithLimit = (code, limit = 50) => {
   let turns = 0;

@@ -274,133 +274,133 @@ export const quizzesData = {
 
   "browser-devtools": [
     {
-      q: "How do you usually open the Developer Tools (DevTools) in most browsers?",
+      q: "How do you open DevTools?",
       options: [
-        "By pressing F12, or right-clicking and choosing 'Inspect'.",
-        "By holding down the space bar for 5 seconds.",
-        "By restarting the browser in safe mode."
+        "With F12, or right-click and Inspect.",
+        "By installing a separate program.",
+        "By restarting the browser."
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! F12 or right-click → Inspect are the universal ways to bring up the console and the element inspector.",
-        wrong: "No. You open them with the F12 shortcut or through the right-click context menu."
+        correct: "They are already in your browser, ready to open.",
+        wrong: "There is nothing to install: press F12, or right-click and Inspect."
       }
     },
     {
-      q: "What is the 'Elements' panel in DevTools mainly for?",
+      q: "A button has the wrong colour. Which tab do you open?",
       options: [
-        "Viewing the list of cookies saved by the site.",
-        "Exploring and editing the DOM structure (HTML) and the applied CSS rules in real time.",
-        "Testing your connection's download speed."
+        "Network",
+        "Application",
+        "Elements"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "There you see which CSS rule decides the colour.",
+        wrong: "Colours, spaces and sizes are checked in Elements, in the Styles box."
+      }
+    },
+    {
+      q: "You change a colour in Elements and then reload. What happens?",
+      options: [
+        "The change stays in your CSS file.",
+        "The change disappears.",
+        "Everyone can see the change."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It lets you analyze the live HTML structure and see precisely which stylesheets are affecting every tag.",
-        wrong: "No. It is for visually inspecting the HTML tree (the DOM) and editing CSS on the fly."
+        correct: "It was only a trial. To keep it, copy it into your CSS file.",
+        wrong: "DevTools do not touch your files: reloading puts everything back."
       }
     },
     {
-      q: "What happens when you edit some text or a CSS rule in the Elements panel?",
+      q: "In Styles a line is crossed out, with no yellow triangle. What does it mean?",
       options: [
-        "The change is saved permanently to the source code on your computer.",
-        "The change is temporary and only visible in your browser; it disappears when you reload the page.",
-        "The change is published online for every user."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It is a throwaway sandbox. Reloading the page (F5) returns everything to the state defined by the real source code.",
-        wrong: "No. The changes are local and temporary — handy for quick visual experiments before touching the real code."
-      }
-    },
-    {
-      q: "What is the 'Console' for in DevTools?",
-      options: [
-        "Playing the site's audio files.",
-        "Showing JavaScript errors and browser warnings, and letting you run JS code on the fly.",
-        "Configuring the proxy server."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It is the command-line interface for talking to JavaScript and catching rendering or logic errors.",
-        wrong: "No. It shows the logs and error messages from your JavaScript, and lets you test scripts in real time."
-      }
-    },
-    {
-      q: "In the Network panel, what do the individual rows represent?",
-      options: [
-        "The extensions installed in your browser.",
-        "Every HTTP request the page makes to load resources (HTML, CSS, JS, images, APIs) along with their timings.",
-        "The devices connected to your home Wi-Fi."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It shows you what is slowing the site down and whether there are broken images or missing resources (404 errors).",
-        wrong: "No. It records and summarizes every single network call the browser makes to load the site."
-      }
-    },
-    {
-      q: "What is the 'Device Emulation' feature (the phone/tablet icon) for?",
-      options: [
-        "Making phone calls from your computer.",
-        "Testing how responsive the page is by simulating different screen resolutions and touch behaviour.",
-        "Downloading the site's mobile app."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It simulates popular phone screens (iPhone, Pixel and so on) so you can fix mobile layout bugs without picking up a phone.",
-        wrong: "No. It resizes the browser's rendering area so you can test how well the layout adapts."
-      }
-    },
-    {
-      q: "In the Elements panel, what does a CSS rule with a line through it mean?",
-      options: [
-        "The rule was written badly and has a syntax error.",
-        "The rule has been overridden by another rule with higher specificity or later position in the cascade.",
-        "The rule is slowing the browser down."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It means the rule has been beaten — by a more specific class, say, or by rules written further down the stylesheet.",
-        wrong: "No. It means the CSS cascade gave priority to a competing rule, switching this one off."
-      }
-    },
-    {
-      q: "What is the 'Application' panel for?",
-      options: [
-        "Downloading new programs onto your computer.",
-        "Inspecting locally stored resources such as LocalStorage, SessionStorage, cookies and service workers.",
-        "Configuring the source code."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It is the browser's data warehouse. It lets you view stored preferences or clear a PWA's cache.",
-        wrong: "No. It is for inspecting and clearing the web page's local databases and storage systems."
-      }
-    },
-    {
-      q: "What does the 'Lighthouse' tab built into Chrome DevTools do?",
-      options: [
-        "Generates automatic reports on the analyzed page's performance, accessibility, best practices and SEO.",
-        "Blocks the site's adverts.",
-        "Finds broken links pointing to other sites."
+        "Another rule won.",
+        "The line is misspelt.",
+        "The CSS file never arrived."
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! It measures loading speed, SEO and a11y compatibility, and suggests precise fixes for optimizing the page.",
-        wrong: "No. It is the official tool for running performance and optimization audits on a page."
+        correct: "It is a rule that lost to another one.",
+        wrong: "If it were misspelt you would see the triangle. Here another rule got the better of it."
       }
     },
     {
-      q: "In the Sources panel, what is a 'breakpoint' for?",
+      q: "What do you find in the Console?",
       options: [
-        "Cutting off the page's network connection.",
-        "Pausing JavaScript execution on a specific line so you can inspect the state of your variables.",
-        "Defining the responsive breakpoints in your CSS."
+        "The sizes of the elements.",
+        "The messages and errors from JavaScript.",
+        "The pictures on the page."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It freezes running JavaScript on that line, letting you inspect variables step by step without resorting to console.log.",
-        wrong: "No. It temporarily halts the logical flow of your scripts so you can analyze bugs and how variables behave."
+        correct: "You can also type a line of code there to try it.",
+        wrong: "The Console shows what JavaScript says, errors included."
+      }
+    },
+    {
+      q: "A picture does not show and Network says 404. What do you check?",
+      options: [
+        "The speed of your connection.",
+        "The file’s name and folder.",
+        "The background colour."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "404 means there is nothing at that address.",
+        wrong: "The server answered but did not find the file: the name or the folder is usually wrong."
+      }
+    },
+    {
+      q: "Is the phone simulator enough to say “it works on mobile”?",
+      options: [
+        "Yes, it is identical to a phone.",
+        "No, it shows sizes but you should also try a real phone.",
+        "No, it is only for tablets."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "It is great for sizes, but a finger and a real phone are another matter.",
+        wrong: "The simulator helps a lot with sizes. Do the final test on a real phone."
+      }
+    },
+    {
+      q: "The site still remembers your old theme. Where do you look?",
+      options: [
+        "Application",
+        "Lighthouse",
+        "Sources"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "There you can see, and delete, what the site has saved.",
+        wrong: "Data saved in the browser lives in Application."
+      }
+    },
+    {
+      q: "What is a breakpoint for?",
+      options: [
+        "To split the layout into columns.",
+        "To block adverts.",
+        "To stop JavaScript on a line and look at the values."
+      ],
+      correct: 2,
+      feedback: {
+        correct: "It is the pause button for code.",
+        wrong: "It pauses JavaScript at an exact spot, so you can see what each variable holds."
+      }
+    },
+    {
+      q: "What does Lighthouse give you?",
+      options: [
+        "A report card with marks and advice.",
+        "A copy of the site.",
+        "A list of visitors."
+      ],
+      correct: 0,
+      feedback: {
+        correct: "Speed, accessibility, best practices and SEO, with advice on improving.",
+        wrong: "Lighthouse examines the page and gives it marks, with advice on how to improve it."
       }
     }
   ],
@@ -1066,265 +1066,265 @@ export const quizzesData = {
   ],
   "github-operativo": [
     {
-      q: "What is the fundamental difference between Git and GitHub?",
+      q: "What is the difference between Git and GitHub?",
       options: [
-        "Git is the local version-control tool; GitHub is a cloud platform that hosts Git repositories online.",
-        "GitHub is a programming language, Git is a text editor.",
-        "Git only runs on Mac, GitHub only on Windows."
+        "None, they are two names for the same thing.",
+        "Git is a program on your computer, GitHub is a site that hosts projects.",
+        "GitHub is the new version of Git."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "The camera and the online album.",
+        wrong: "Git saves versions on your computer. GitHub keeps a copy online."
+      }
+    },
+    {
+      q: "You have just made a commit. Is it on GitHub yet?",
+      options: [
+        "Yes, always.",
+        "Only if the repository is public.",
+        "No, you need git push."
+      ],
+      correct: 2,
+      feedback: {
+        correct: "The commit saves on your computer, the push sends it.",
+        wrong: "A commit stays on your computer until you run git push."
+      }
+    },
+    {
+      q: "Your push is refused because there is a commit online you do not have. What do you do?",
+      options: [
+        "git pull, then git push again.",
+        "git push --force.",
+        "Delete the repository."
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! Git works locally on your machine with no internet. GitHub is the web service that lets you put repositories online and collaborate.",
-        wrong: "No. Git is the local tracking engine; GitHub is the cloud service for sharing and social coding."
+        correct: "First get the latest, then send yours.",
+        wrong: "Forcing would wipe out other people’s work. Run git pull first."
       }
     },
     {
-      q: "What does the 'git push' command do?",
+      q: "What is a pull request for?",
       options: [
-        "Downloads updates from the remote server to the local computer.",
-        "Sends your local commits to the remote repository on GitHub to sync them.",
-        "Deletes the local development branch."
+        "Downloading a project.",
+        "Proposing changes and discussing them before joining them.",
+        "Changing your password."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It 'pushes' your local history to the remote server, making your commits visible and downloadable by others.",
-        wrong: "No. It transfers the commits recorded locally to the remote server online (GitHub, for instance)."
+        correct: "It is the colour sample you show before painting.",
+        wrong: "It says “I made this, shall we join it?” and lets you review it together."
       }
     },
     {
-      q: "What does the 'git pull' command do?",
+      q: "You find a problem in the project and want to remember it. What do you open?",
       options: [
-        "Downloads changes from the remote repository and merges them straight into your active local branch.",
-        "Sends local changes to the GitHub server.",
-        "Renames the repository online."
+        "An issue.",
+        "A fork.",
+        "A new account."
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! It 'pulls' changes down from the server and brings your local working folder into line (it is a shortcut for fetch + merge).",
-        wrong: "No. It downloads remote updates and integrates them straight into your active local code."
+        correct: "It is the note on the fridge, with room to talk about it.",
+        wrong: "Problems and ideas are noted in issues."
       }
     },
     {
-      q: "What is a pull request (PR) on GitHub for?",
+      q: "You want to improve a project that is not yours. Where do you start?",
       options: [
-        "Requesting a ZIP download of the project.",
-        "Proposing changes from one branch to another, allowing discussion, code review and testing before the merge.",
-        "Reporting a bug in third-party code."
+        "With git push to their repository.",
+        "With a fork on your account.",
+        "With GitHub Pages."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It is the foundation of collaborative work: you propose your changes and let colleagues examine and test them before approving.",
-        wrong: "No. It is a formal merge proposal, enriched with reviews, comments and discussion."
+        correct: "You work on your copy, then propose the changes with a pull request.",
+        wrong: "You cannot write to someone else’s project. Fork it, work there and then propose."
       }
     },
     {
-      q: "What are 'issues' in a GitHub project?",
+      q: "What does git clone do?",
       options: [
-        "Fatal errors that stop the site loading.",
-        "A tool for tracking bugs, proposing new ideas, asking questions or organising development work.",
-        "Log files created automatically during the build."
+        "It brings a copy of the project to your computer, with its history.",
+        "It creates a branch.",
+        "It duplicates a file."
       ],
-      correct: 1,
+      correct: 0,
       feedback: {
-        correct: "Exactly! They work as a work board — a public to-do list — for discussing bugs or ideas for the project.",
-        wrong: "No. They are cards for reporting and tracking tasks, problems and ideas relating to the code."
+        correct: "And it is already linked to GitHub.",
+        wrong: "git clone downloads the whole repository into a new folder."
       }
     },
     {
-      q: "What is the GitHub Pages service for?",
+      q: "You uploaded a secret key by mistake. What is the first thing to do?",
       options: [
-        "Editing HTML straight from the browser.",
-        "Hosting and publishing static websites for free, directly from a GitHub repository.",
-        "Storing large database files."
+        "Delete the file and make another commit.",
+        "Cancel the key and create a new one.",
+        "Wait for someone to notice."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It takes the HTML/CSS/JS files you committed to a branch and serves them as a public website under the github.io domain.",
-        wrong: "No. It is the free static hosting service built into GitHub."
+        correct: "The old key stays in the history, so it must be made useless.",
+        wrong: "Deleting the file is not enough: the history still shows it. Cancel the key at once."
       }
     },
     {
-      q: "What does 'forking' a repository mean?",
+      q: "What does GitHub Pages do?",
       options: [
-        "Deleting the original project.",
-        "Creating your own copy of someone else's repository in your GitHub account so you can make changes freely.",
-        "Merging two different repositories."
+        "It counts visits.",
+        "It writes the README.",
+        "It publishes a site made of HTML, CSS and JavaScript."
       ],
-      correct: 1,
+      correct: 2,
       feedback: {
-        correct: "Exactly! It creates an online duplicate under your control. Useful for contributing to open source projects and then sending a pull request.",
-        wrong: "No. It produces an identical copy of the original repository attached to your own account."
+        correct: "And every push updates it.",
+        wrong: "Pages shows your repository as a real site, for free."
       }
     },
     {
-      q: "What are GitHub Actions?",
+      q: "What are Actions?",
       options: [
-        "Keyboard shortcuts for using the site faster.",
-        "An automation system (CI/CD) that runs scripts (tests, builds, deployments) in response to events such as a push.",
-        "Visual extensions for changing GitHub's theme."
+        "Automatic jobs that start, for example, at every push.",
+        "Keyboard shortcuts.",
+        "Comments on pull requests."
       ],
-      correct: 1,
+      correct: 0,
       feedback: {
-        correct: "Exactly! They let you automate complex flows, such as compiling production code or running the tests every time you push.",
-        wrong: "No. They are automated workflows run on GitHub's servers to build, test or publish your code."
-      }
-    },
-    {
-      q: "Why is committing files like '.env' or API keys to GitHub dangerous?",
-      options: [
-        "Because they bloat the repository's size.",
-        "Because repositories — especially public ones — are scanned by bots ready to steal credentials and abuse them.",
-        "Because Vite will report a build error."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! Automated bots constantly comb GitHub for AWS, database or payment API credentials, and can exploit them at your expense within seconds.",
-        wrong: "No. It is a very serious security risk, because it exposes private credentials to unauthorised access."
-      }
-    },
-    {
-      q: "How do you clone a repository from GitHub to your own computer?",
-      options: [
-        "By copying the files one at a time with drag and drop.",
-        "By using the 'git clone' command followed by the repository's URL.",
-        "By downloading the GitHub desktop app and dragging the folder in."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! `git clone URL` downloads the entire history to a local folder and wires up the origin remote automatically.",
-        wrong: "No. `git clone` is the right command for downloading and initialising a local copy of the online repository."
+        correct: "They test the code or publish the site for you.",
+        wrong: "They are automatic jobs: for example checking the code at every push."
       }
     }
   ],
   "git-pratico-senza-panico": [
     {
-      q: "What is the main purpose of a version control system like Git?",
+      q: "What is Git for?",
       options: [
-        "Making manual zip backups every day.",
-        "Tracking the history of changes to your files, so you can collaborate and go back in time.",
-        "Speeding up the server's internet connection."
+        "Putting a site online.",
+        "Saving versions of a project so you can go back.",
+        "Writing code faster."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! Git records every change, giving you a historical diary of the project and a safety net for restoring old files.",
-        wrong: "No. It automates historical change tracking in a far more powerful way than simple zip backups."
+        correct: "It is your project’s diary: every page is a point you can return to.",
+        wrong: "Git keeps the history of your files. Publishing is a job for other tools."
       }
     },
     {
-      q: "In Git, what is the 'working tree' (or working directory)?",
+      q: "You edited a file but gave no command. Where is the change?",
       options: [
-        "The state of the files stored on the remote GitHub server.",
-        "The physical folder on your computer where you are actively editing the project's files.",
-        "The list of branches ready to merge."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! The working tree holds the files in the state you currently see and edit on your computer.",
-        wrong: "No. It is the physical files on your hard disk in the working directory."
-      }
-    },
-    {
-      q: "What is the staging area (or index) for in Git?",
-      options: [
-        "Publishing changes straight to the live website.",
-        "Acting as a preparation area where you pick which changes go into the next commit.",
-        "Deleting recent history."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It is the waiting room for changes. When you run `git add`, you move files here, ready to be saved by the commit.",
-        wrong: "No. Its only job is to prepare and gather the files that will be saved permanently by the next commit."
-      }
-    },
-    {
-      q: "What does 'git status' do?",
-      options: [
-        "Shows the health of your computer.",
-        "Shows which files have been modified, which are staged and which are not yet tracked.",
-        "Pushes commits to the remote server."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It is the essential dashboard for knowing at any moment what Git sees as changed and what is ready to be saved.",
-        wrong: "No. It is a purely informational command about the state of your local files relative to Git's history."
-      }
-    },
-    {
-      q: "What is the purpose of 'git commit -m \"message\"'?",
-      options: [
-        "Saving a permanent snapshot of the staged changes, along with a description.",
-        "Downloading changes from the remote server.",
-        "Creating a new development branch."
+        "On the desk (working tree).",
+        "On the tray (staging area).",
+        "In the archive (repository)."
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! It creates a fixed point in the history — a commit — with a description of the change's intent.",
-        wrong: "No. It permanently saves the changes in the staging area into the local repository's story."
+        correct: "Git can see it, but has not saved it yet.",
+        wrong: "Without git add and git commit the change stays on the desk."
       }
     },
     {
-      q: "What is a branch for in Git?",
+      q: "What does git add do?",
       options: [
-        "Creating a backup copy of the database.",
-        "Isolating work on a new feature or fix without disturbing the main code (main).",
-        "Speeding up Vite's builds."
+        "It saves for good.",
+        "It puts the change on the tray, ready for the commit.",
+        "It creates a new file."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It lets you work in parallel without risking the stable version of the code until the work is finished.",
-        wrong: "No. It is a parallel line of development for isolating changes and experimental features."
+        correct: "You choose what goes into the next commit.",
+        wrong: "git add only prepares. It is git commit that saves."
       }
     },
     {
-      q: "What happens during a 'git merge'?",
+      q: "You have lost track of where you are. Which command do you use?",
       options: [
-        "All the commits on the current branch are deleted.",
-        "The changes from a secondary branch are brought into the active branch (main, for example).",
-        "The project is exported as a ZIP package."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Exactly! It joins the histories of two different branches, integrating the specified branch's code into the one you are on.",
-        wrong: "No. It combines the history and the changes of two different development branches."
-      }
-    },
-    {
-      q: "What is the main difference between 'git restore' and 'git revert'?",
-      options: [
-        "Restore discards uncommitted local changes; revert creates a new commit that undoes the effects of a past commit.",
-        "There is no difference, they are identical commands.",
-        "Restore deletes Git's history; revert restores the node_modules folder."
+        "git status",
+        "git reset --hard",
+        "git init"
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! Restore works on your local working area, throwing away the current mess. Revert leaves the past intact and creates a new, opposing commit.",
-        wrong: "No. Restore cleans up the local working tree; revert writes a corrective commit to make up for a mistake already recorded in the history."
+        correct: "It changes nothing and tells you everything.",
+        wrong: "When in doubt, git status: it only looks, with no risk."
       }
     },
     {
-      q: "What is the reflog in Git?",
+      q: "Which commit message will help you in six months?",
       options: [
-        "A local log tracking every movement of HEAD, acting as a safety net for recovering lost commits.",
-        "GitHub's remote repository database.",
-        "A tool for compressing images during a build."
+        "“various changes”",
+        "“ok”",
+        "“Add the phone number”"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "It says what changed, in a few words.",
+        wrong: "A good message is a clear label: it says what the change does."
+      }
+    },
+    {
+      q: "Why create a branch?",
+      options: [
+        "To try something without touching the good version.",
+        "To take up less space.",
+        "To delete the history."
       ],
       correct: 0,
       feedback: {
-        correct: "Exactly! Even after a destructive reset, the reflog keeps the old references, letting you find and recover almost anything.",
-        wrong: "No. It is the secret logbook of your local HEAD movements — Git's ultimate safety net."
+        correct: "It is a parallel road: main stays as it is.",
+        wrong: "A branch lets you work on the side, leaving main untouched."
       }
     },
     {
-      q: "What is the '.gitignore' file for?",
+      q: "You want to bring the menu branch into main. What do you do?",
       options: [
-        "Making Git commands run faster in the terminal.",
-        "Specifying which files or folders (node_modules, secret keys) Git should ignore and never track.",
-        "Changing the terminal's colour theme."
+        "Go to menu and type git merge main.",
+        "Go to main and type git merge menu.",
+        "Delete main."
       ],
       correct: 1,
       feedback: {
-        correct: "Exactly! It stops you cluttering the repository with enormous dependencies or, worse, publishing private files and API keys.",
-        wrong: "No. It tells Git which files to leave out of historical tracking permanently."
+        correct: "First go where the work must arrive, then name the other branch.",
+        wrong: "It is the other way round: you must be on the branch that receives, which is main."
+      }
+    },
+    {
+      q: "Git reports a conflict. What does it mean?",
+      options: [
+        "The project is ruined.",
+        "Two branches changed the same spot and you have to choose.",
+        "You are offline."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "Pick the right version, then git add and git commit.",
+        wrong: "Nothing is broken: Git does not know which version you want, so it asks."
+      }
+    },
+    {
+      q: "The wrong commit is already online. How do you undo it?",
+      options: [
+        "git restore",
+        "git revert",
+        "Delete the folder."
+      ],
+      correct: 1,
+      feedback: {
+        correct: "It adds an opposite commit and the history stays the same for everyone.",
+        wrong: "git restore works before the commit. After it, and above all online, use git revert."
+      }
+    },
+    {
+      q: "What do you put in the .gitignore file?",
+      options: [
+        "Commits to forget.",
+        "Branch names.",
+        "What Git should not save, such as node_modules and .env."
+      ],
+      correct: 2,
+      feedback: {
+        correct: "Things that can be recreated, and secret things.",
+        wrong: "It lists the files to leave out: passwords, keys and folders that can be recreated."
       }
     }
   ],
