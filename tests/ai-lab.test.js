@@ -9,6 +9,13 @@ import { routePairs, sourceDirForRoute } from '@/i18n/routes.mjs';
 const SECTIONS = ['problem', 'needs', 'steps', 'experience', 'limits', 'next'];
 // A page that holds a working tool needs no steps, only what to know about it.
 const TOOL_SECTIONS = ['privacy', 'limits', 'terms'];
+// Second Brain is one message to paste, with nothing to install or download.
+const MESSAGE_SECTIONS = ['how', 'know'];
+
+const sectionsFor = (html) => {
+  if (html.includes('data-document-cover')) return TOOL_SECTIONS;
+  return html.includes('AGENTS.md') ? MESSAGE_SECTIONS : SECTIONS;
+};
 
 const pagesRoot = path.resolve(import.meta.dirname, '../pages');
 const read = (route) => fs.readFileSync(path.join(pagesRoot, sourceDirForRoute(route), 'index.html'), 'utf8');
@@ -21,7 +28,7 @@ describe('AI Lab projects', () => {
   it.each(projects)('%s follows the editorial structure', (route) => {
     const html = read(route);
     const sections = [...html.matchAll(/<section class="lab-section" id="([^"]+)"/g)].map(([, id]) => id);
-    expect(sections).toEqual(html.includes('data-document-cover') ? TOOL_SECTIONS : SECTIONS);
+    expect(sections).toEqual(sectionsFor(html));
   });
 
   it.each(projects)('%s shows the same script it lets you download', (route) => {
