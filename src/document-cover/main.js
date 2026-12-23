@@ -110,6 +110,7 @@ function close() {
   workspace.hidden = true;
   start.hidden = false;
   showStatus('');
+  tell('closed');
 }
 
 // ---- Preview ---------------------------------------------------------------
@@ -169,7 +170,7 @@ function textPreview() {
 }
 
 async function pdfPreview(holder) {
-  const width = Math.min(900, Math.max(280, holder.clientWidth - 24));
+  const width = Math.min(820, Math.max(280, holder.clientWidth - 24));
   const layers = [];
   refreshPreview = () => {
     const label = labelFor(coverage.labels());
@@ -294,7 +295,9 @@ function addForm() {
 function notes() {
   const texts = [];
   if (opened.unreadablePages.length) texts.push(fill(messages.unreadable, { pages: opened.unreadablePages.join(', ') }));
-  if (opened.hasImages) texts.push(opened.kind === 'word' ? messages.wordImages : messages.images);
+  // Many barcodes are plain lines, not pictures: every PDF gets the notice.
+  if (opened.kind === 'pdf') texts.push(messages.images);
+  else if (opened.hasImages) texts.push(messages.wordImages);
   return texts.map((textContent) => element('p', { className: 'warning', textContent }));
 }
 
@@ -325,6 +328,7 @@ async function showWorkspace() {
   );
   workspace.replaceChildren(tools, preview, panel);
   workspace.hidden = false;
+  tell('opened');
   refreshPanel();
   if (opened.kind === 'pdf') await pdfPreview(preview);
   else preview.append(textPreview());

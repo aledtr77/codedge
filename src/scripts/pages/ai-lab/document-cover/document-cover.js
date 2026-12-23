@@ -47,6 +47,11 @@ export function initDocumentCover() {
           if (wasClicked) frame.scrollIntoView({ block: "start" });
         },
         failed: fail,
+        opened: () => {
+          tool.classList.add("document-cover--open");
+          frame.scrollIntoView({ block: "start" });
+        },
+        closed: () => tool.classList.remove("document-cover--open"),
       };
       window.addEventListener("message", ({ source, data }) => {
         if (!frame || source !== frame.contentWindow || typeof data?.type !== "string") return;

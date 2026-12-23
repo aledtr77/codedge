@@ -32,6 +32,10 @@ const RULES = [
   },
   { type: 'address', pattern: new RegExp(`(?<![\\p{L}\\d])\\d{1,5}[a-zA-Z]?,?\\s+(?:\\p{Lu}[\\p{L}'’]+\\s+){1,3}${anyCase(STREET_EN)}(?![\\p{L}\\d])`, 'gu') },
   { type: 'address', pattern: /(?<![\p{L}\d])[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}(?![\p{L}\d])/gu },
+  // Postcode and town, as written on envelopes and labels: 16017 ISOLA DEL CANTONE (GE).
+  { type: 'address', pattern: /(?<![\p{L}\d.,-])\d{5}[^\S\n]+\p{Lu}[\p{L}'’]+(?:[^\S\n]+(?:(?:di|del|della|dei|sul|sulla|in|al|d['’])[^\S\n]*)?\p{Lu}[\p{L}'’]+){0,3}(?:[^\S\n]*\([A-Z]{2}\))?/gu },
+  // Reference codes that mix capitals and digits, like 1UW1WI.
+  { type: 'code', pattern: /(?<![\p{L}\d])(?=[A-Z]*\d[A-Z]*\d)(?=\d*[A-Z])[A-Z\d]{6,}(?![\p{L}\d])/gu },
   {
     // The model can miss a surname that only follows a title.
     type: 'person',

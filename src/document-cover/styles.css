@@ -30,8 +30,7 @@ h2 { font-size: 1.125rem; }
 
 .start {
   display: grid;
-  flex: 1;
-  align-content: center;
+  align-content: start;
   gap: 1rem;
   text-align: center;
 }
@@ -151,7 +150,7 @@ input[type="checkbox"] { flex: none; width: 1.125rem; height: 1.125rem; margin: 
   font-size: 0.9375rem;
 }
 
-.extra { display: grid; gap: 0.375rem; }
+.extra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; }
 .extra__row { display: flex; gap: 0.5rem; }
 
 input[type="text"] {
@@ -189,9 +188,11 @@ input[type="text"] {
   #app { padding: 0.5rem; }
 
   .workspace {
-    grid-template: auto minmax(20rem, 65vh) auto / minmax(0, 1fr);
+    grid-template: auto auto auto / minmax(0, 1fr);
     height: auto;
   }
+
+  .preview { max-height: 36rem; }
 
   .panel { overflow: visible; }
 }

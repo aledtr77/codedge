@@ -50,11 +50,6 @@ const MAX_EXPORT_SIDE = 4000;
 const COVER_MARGIN = 1.2;
 const MIN_READABLE_CHARACTERS = 8;
 const { OPS } = pdfjs;
-const IMAGE_OPERATIONS = new Set([
-  OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintInlineImageXObjectGroup,
-  OPS.paintImageXObjectRepeat, OPS.paintImageMaskXObject, OPS.paintImageMaskXObjectGroup,
-  OPS.paintImageMaskXObjectRepeat,
-]);
 
 // Fonts without a character table give symbols from the private area.
 function isReadable(text) {
@@ -75,7 +70,6 @@ async function readPage(page) {
     boxes,
     width: viewport.width,
     height: viewport.height,
-    hasImages: operations.fnArray.some((operation) => IMAGE_OPERATIONS.has(operation)),
     readable: isReadable(text),
     drawn: [],
   };
@@ -124,7 +118,6 @@ export async function openPdf(bytes) {
     characterAt: (index, x, y) => pages[index].boxes
       .findIndex((box) => box && x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]),
     unreadablePages: pages.flatMap((page, index) => (page.readable ? [] : [index + 1])),
-    hasImages: pages.some(({ hasImages }) => hasImages),
     async export(coverage, labelFor) {
       const pictures = [];
       for (const [index, page] of pages.entries()) {
