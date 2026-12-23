@@ -401,267 +401,134 @@ export const quizzesData = {
   ],
   "javascript-fondamentali": [
     {
-      q: "Cosa fa JavaScript nella prima prova?",
+      q: "Che cosa aggiunge JavaScript a una pagina?",
       options: [
-        "Crea il pulsante HTML.",
-        "Reagisce al clic e cambia il testo del paragrafo.",
-        "Imposta il colore del pulsante."
+        "La struttura: titoli e paragrafi.",
+        "Le istruzioni: che cosa fare quando succede qualcosa.",
+        "I colori e gli spazi."
       ],
       correct: 1,
       feedback: {
-        correct: "Il listener riceve il clic e textContent aggiorna il paragrafo.",
-        wrong: "La struttura del pulsante è HTML; JavaScript reagisce al clic e aggiorna il testo."
+        correct: "HTML descrive la struttura, CSS l’aspetto, JavaScript dà le istruzioni.",
+        wrong: "Struttura e aspetto sono compito di HTML e CSS. JavaScript fa succedere le cose."
       }
     },
     {
-      q: "Perché il progetto usa defer nel tag script?",
+      q: "Devi contare i passeggeri che salgono. Come crei la variabile?",
       options: [
-        "Per eseguire lo script dopo l’analisi dell’HTML.",
-        "Per salvare i clic nel browser.",
-        "Per eseguire lo script solo al clic."
+        "let passeggeri = 0;",
+        "const passeggeri = 0;",
+        "passeggeri === 0;"
       ],
       correct: 0,
       feedback: {
-        correct: "Quando lo script parte, gli elementi HTML sono già stati analizzati.",
-        wrong: "defer riguarda il momento in cui parte lo script, non il salvataggio o gli eventi."
+        correct: "Il numero cambierà, quindi serve let.",
+        wrong: "Con const non potresti più cambiare il numero, e === serve solo a confrontare."
       }
     },
     {
-      q: "Cosa trova document.querySelector(\"#risultato\")?",
+      q: "Quanto fa \"10\" + 5?",
       options: [
-        "Tutti i paragrafi della pagina.",
-        "L’elemento con id=\"risultato\".",
-        "Un file chiamato risultato."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Il simbolo # indica un selettore per ID.",
-        wrong: "querySelector cerca un elemento nella pagina; # indica l’ID."
-      }
-    },
-    {
-      q: "Quale parola usi per il conteggio che viene riassegnato a ogni clic?",
-      options: [
-        "const",
-        "let",
-        "defer"
+        "15",
+        "\"105\"",
+        "Un errore"
       ],
       correct: 1,
       feedback: {
-        correct: "let permette di assegnare un nuovo valore a clic.",
-        wrong: "Il conteggio cambia: let permette la riassegnazione."
+        correct: "Tra virgolette 10 è un testo, e + attacca i testi.",
+        wrong: "\"10\" è un testo: + non somma, attacca. Per sommare serve Number(\"10\") + 5."
       }
     },
     {
-      q: "Cosa fa addEventListener(\"click\", ...)?",
+      q: "Quale scrittura inserisce la città nella frase?",
       options: [
-        "Registra codice da eseguire quando arriva un clic.",
-        "Esegue il codice ogni secondo.",
-        "Apre automaticamente la Console."
+        "\"Treno per ${citta}\"",
+        "'Treno per citta'",
+        "`Treno per ${citta}`"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "I buchi ${ } funzionano solo tra apici inversi.",
+        wrong: "Tra virgolette normali il testo resta com’è. Servono gli apici inversi."
+      }
+    },
+    {
+      q: "Che cosa fa return in una funzione?",
+      options: [
+        "Consegna il risultato a chi l’ha chiamata.",
+        "Fa ripartire la funzione da capo.",
+        "Ricarica la pagina."
       ],
       correct: 0,
       feedback: {
-        correct: "Il browser chiama la funzione registrata quando il pulsante riceve un clic.",
-        wrong: "Il listener risponde a un evento; non è un timer o uno strumento di debug."
+        correct: "Il risultato torna a chi ha chiamato e la funzione finisce lì.",
+        wrong: "return consegna un risultato e chiude la funzione. Non ripete e non ricarica niente."
       }
     },
     {
-      q: "Nel contatore, cosa significa clic === 3?",
+      q: "La lista è [\"latte\", \"mele\", \"riso\"]. Come leggi «latte»?",
       options: [
-        "Aumenta clic di tre.",
-        "Controlla se clic è il numero 3 senza conversioni automatiche.",
-        "Trasforma clic nel testo \"3\"."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "=== confronta i valori senza convertire automaticamente i tipi.",
-        wrong: "=== è un confronto; non assegna o converte il valore."
-      }
-    },
-    {
-      q: "Cosa fa return nella funzione messaggioPer?",
-      options: [
-        "Restituisce il testo al punto in cui la funzione è stata chiamata.",
-        "Ricarica la pagina.",
-        "Azzera il contatore."
-      ],
-      correct: 0,
-      feedback: {
-        correct: "La funzione restituisce un testo che il listener usa per aggiornare la pagina.",
-        wrong: "return restituisce un valore dalla funzione; non ricarica la pagina né cambia clic da solo."
-      }
-    },
-    {
-      q: "Quale proprietà legge il testo scritto nel campo nome?",
-      options: [
-        "textContent",
-        "value",
-        "src"
+        "spesa[1]",
+        "spesa[0]",
+        "spesa.latte"
       ],
       correct: 1,
       feedback: {
-        correct: "value contiene il valore corrente del campo di input.",
-        wrong: "textContent legge o scrive testo di un elemento; src indica un file."
+        correct: "Si conta da zero: la prima voce è la numero 0.",
+        wrong: "Le posizioni partono da 0, quindi spesa[1] è «mele»."
       }
     },
     {
-      q: "Perché il progetto usa textContent per mostrare il nome?",
+      q: "Vuoi una lista nuova con i soli prezzi sotto i 10 euro. Che cosa usi?",
       options: [
-        "Interpreta il nome come HTML.",
-        "Mostra il nome come testo senza interpretarlo come HTML.",
-        "Salva il nome in localStorage."
+        "map",
+        "find",
+        "filter"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "filter tiene solo le voci per cui la risposta è sì.",
+        wrong: "map trasforma tutte le voci e find ne restituisce una sola. Per tenerne alcune c’è filter."
+      }
+    },
+    {
+      q: "Scrivi addEventListener(\"click\", suona()). Che cosa succede?",
+      options: [
+        "suona parte subito, senza aspettare il clic.",
+        "suona parte a ogni clic.",
+        "suona parte solo al secondo clic."
+      ],
+      correct: 0,
+      feedback: {
+        correct: "Le parentesi chiamano la funzione immediatamente. Va passato solo il nome.",
+        wrong: "Con le parentesi la funzione viene chiamata subito. Scrivi suona, senza parentesi."
+      }
+    },
+    {
+      q: "Perché si usa evento.preventDefault() quando si invia un form?",
+      options: [
+        "Per svuotare i campi.",
+        "Per impedire al browser di ricaricare la pagina.",
+        "Per controllare che i dati siano giusti."
       ],
       correct: 1,
       feedback: {
-        correct: "textContent inserisce testo, anche se il nome contiene caratteri simili a tag HTML.",
-        wrong: "textContent non interpreta markup e non salva dati nel browser."
+        correct: "Così è il tuo codice a gestire l’invio, e il messaggio resta visibile.",
+        wrong: "Non svuota e non controlla: ferma il comportamento normale del browser, cioè ricaricare la pagina."
       }
     },
     {
-      q: "Perché il reset assegna clic = 0 oltre a cambiare il testo visibile?",
+      q: "Che cosa fa await?",
       options: [
-        "Per evitare che il conteggio precedente ritorni al clic successivo.",
-        "Per chiudere il browser.",
-        "Per cancellare script.js."
+        "Rende il codice più veloce.",
+        "Blocca tutta la pagina.",
+        "Aspetta il risultato prima di passare alla riga dopo."
       ],
-      correct: 0,
+      correct: 2,
       feedback: {
-        correct: "Il valore della variabile è lo stato da cui parte il prossimo clic.",
-        wrong: "Cambiare solo il testo non cambia la variabile che il primo pulsante usa."
+        correct: "La funzione si mette in pausa, mentre la pagina continua a rispondere.",
+        wrong: "await mette in pausa solo quella funzione finché il risultato è pronto. Il resto della pagina continua."
       }
-    },
-    {
-      q: "Qual è la differenza tra 3 e \"3\"?",
-      options: [
-        "Sono entrambi numeri.",
-        "3 è un numero; \"3\" è testo.",
-        "\"3\" è un booleano."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Le virgolette creano una stringa: il tipo cambia.",
-        wrong: "Il numero non ha virgolette; la stringa sì."
-      }
-    },
-    {
-      q: "Se un campo contiene \"3\", quanto vale Number(\"3\") + 1?",
-      options: [
-        "4",
-        "\"31\"",
-        "NaN"
-      ],
-      correct: 0,
-      feedback: {
-        correct: "Number converte il testo numerico prima della somma.",
-        wrong: "Il campo restituisce testo: Number lo trasforma in numero per fare la somma."
-      }
-    },
-    {
-      q: "Nella verifica dell’obiettivo, cosa significa ||?",
-      options: [
-        "Devono essere vere tutte le condizioni.",
-        "Basta che una condizione sia vera.",
-        "Ripete il codice due volte."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "|| è l’operatore oppure: una condizione vera basta.",
-        wrong: "&& richiede tutte le condizioni; || ne richiede almeno una."
-      }
-    },
-    {
-      q: "Dove esiste un parametro dichiarato nella funzione messaggioPer?",
-      options: [
-        "Dentro quella funzione.",
-        "In ogni file del sito.",
-        "Solo nell’HTML."
-      ],
-      correct: 0,
-      feedback: {
-        correct: "Il parametro è un nome locale della funzione.",
-        wrong: "Il parametro vive dentro la funzione che lo dichiara."
-      }
-    },
-    {
-      q: "In [3, 5, 10], quale valore ha l’indice 0?",
-      options: [
-        "0",
-        "3",
-        "5"
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Gli indici degli array partono da zero: il primo valore è 3.",
-        wrong: "L’indice 0 indica il primo elemento dell’array."
-      }
-    },
-    {
-      q: "Cosa fa for...of nella lista dei traguardi?",
-      options: [
-        "Visita un traguardo per volta.",
-        "Controlla solo il primo traguardo.",
-        "Salva i traguardi nel browser."
-      ],
-      correct: 0,
-      feedback: {
-        correct: "Il ciclo visita ogni oggetto dell’array in sequenza.",
-        wrong: "for...of ripete le istruzioni per ogni valore dell’array."
-      }
-    }
-,
-    {
-      q: "Cosa inserisce un template literal scritto con backtick e ${nome}?",
-      options: ["Il valore di nome dentro il testo.", "Il nome del file JavaScript.", "Il contenuto HTML della variabile."],
-      correct: 0,
-      feedback: { correct: "${...} inserisce il valore dell’espressione nella stringa.", wrong: "Nei template literal i backtick delimitano il testo e ${...} inserisce un valore." }
-    },
-    {
-      q: "Che cosa restituisce map su un array?",
-      options: ["Un nuovo array con ogni elemento trasformato.", "Sempre il primo elemento.", "Lo stesso array ordinato."],
-      correct: 0,
-      feedback: { correct: "map applica una funzione a ogni elemento e restituisce un nuovo array.", wrong: "map trasforma gli elementi e restituisce un nuovo array." }
-    },
-    {
-      q: "Dopo const copia = originale per un array, cosa succede se cambi copia?",
-      options: ["Entrambi i nomi indicano lo stesso array.", "copia diventa automaticamente indipendente.", "JavaScript vieta la modifica perché è const."],
-      correct: 0,
-      feedback: { correct: "L’assegnazione copia il riferimento: i nomi indicano lo stesso array.", wrong: "const impedisce di riassegnare il nome, non crea una copia né blocca l’array." }
-    },
-    {
-      q: "A cosa serve new Contatore(...) quando Contatore è una class?",
-      options: ["A creare un’istanza della classe.", "A importare la classe da un file.", "A convertire un numero in testo."],
-      correct: 0,
-      feedback: { correct: "new crea un’istanza e avvia il suo constructor.", wrong: "new crea un’istanza; import collega moduli." }
-    },
-    {
-      q: "Cosa fa evento.preventDefault() nel listener submit?",
-      options: ["Ferma l’invio predefinito del browser.", "Convalida tutti i dati.", "Svuota i campi."],
-      correct: 0,
-      feedback: { correct: "Annulla l’azione predefinita; il codice deve poi gestire l’esito.", wrong: "preventDefault ferma l’azione predefinita ma non convalida né svuota i campi." }
-    },
-    {
-      q: "Come controlli che un testo convertito sia un numero finito?",
-      options: ["Number.isFinite(Number(testo)).", "testo === 0.", "testo.length === Number."],
-      correct: 0,
-      feedback: { correct: "Number converte il testo e Number.isFinite esclude NaN e infinito.", wrong: "Converti prima il testo e poi controlla il risultato numerico." }
-    },
-    {
-      q: "Che tipo di valori conserva localStorage?",
-      options: ["Stringhe.", "Solo numeri.", "Oggetti JavaScript direttamente."],
-      correct: 0,
-      feedback: { correct: "localStorage conserva stringhe; JSON converte strutture in testo e viceversa.", wrong: "I valori di localStorage sono stringhe." }
-    },
-    {
-      q: "Perché controllare response.ok dopo fetch?",
-      options: ["Una risposta 404 non rifiuta necessariamente la Promise.", "fetch restituisce sempre HTML.", "ok converte la risposta in JSON."],
-      correct: 0,
-      feedback: { correct: "Controlla lo stato HTTP prima di considerare riuscita la richiesta.", wrong: "response.ok indica l’esito HTTP; non converte il corpo." }
-    },
-    {
-      q: "Che cosa indica import { messaggioPer } da un modulo?",
-      options: ["Un import nominato che corrisponde a un export nominato.", "Una lettura di localStorage.", "Una funzione globale del browser."],
-      correct: 0,
-      feedback: { correct: "Il nome tra graffe deve essere esportato dal modulo indicato.", wrong: "import collega moduli; il nome deve corrispondere a un export." }
     }
   ],
   "vscode-essenziale": [

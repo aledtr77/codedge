@@ -25,13 +25,17 @@ out of public issues until a fix can be reviewed.
 ## Browser and offline checks
 
 After `npm run build`, run `npm run test:smoke`, `npm run test:security`,
-`npm run test:css-labs`, `npm run i18n:swap` and `npm run test:a11y`. The shared server applies the
+`npm run test:css-labs`, `npm run test:js-labs`, `npm run i18n:swap` and `npm run test:a11y`. The shared server applies the
 build's `_headers`, so checks exercise the CSP that ships to Cloudflare.
 
 The CSP permits exact build-generated hashes for required early scripts,
 disallows inline event handlers and JavaScript evaluation, and permits
 WebAssembly compilation for AVIF. HTML/CSS previews run in opaque sandboxed
 iframes with a separate restrictive policy; only the preview helper may execute.
+The JavaScript guide runs reader code in `/js-runner/`, the only page that allows
+inline scripts. Its own CSP has a `sandbox` directive without `allow-same-origin`,
+so even opened directly it has an opaque origin: no access to the site's storage,
+cookies or framing page, and no connections outside the site.
 Saved quiz results are validated and rendered through text nodes.
 
 Each build fingerprints its output into the service worker version, including

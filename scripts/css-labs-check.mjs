@@ -33,15 +33,15 @@ async function checkGuide(route) {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`${base}${route}`);
   const ready = () => page.waitForFunction((count) => {
-    const frames = [...document.querySelectorAll('.css-explorer.is-ready iframe')];
+    const frames = [...document.querySelectorAll('.code-explorer.is-ready iframe')];
     return frames.length === count && frames.every((frame) => frame.contentDocument?.getElementById('reader-css') && frame.contentDocument.body.children.length);
   }, EXAMPLES.length);
   await ready();
-  assert.deepEqual(await page.locator('.css-explorer').evaluateAll((all) => all.map((el) => el.id.replace('explorer-', ''))), EXAMPLES);
+  assert.deepEqual(await page.locator('.code-explorer').evaluateAll((all) => all.map((el) => el.id.replace('explorer-', ''))), EXAMPLES);
 
   const explorer = (key) => page.locator(`#explorer-${key}`);
   const editor = (key) => explorer(key).locator('textarea');
-  const view = (key, number) => explorer(key).locator(`.css-explorer__btn[data-piece="${number}"]`).click();
+  const view = (key, number) => explorer(key).locator(`.code-explorer__btn[data-piece="${number}"]`).click();
   const frame = async (key) => (await explorer(key).locator('iframe').elementHandle()).contentFrame();
   const css = async (key, selector, property) => (await frame(key)).locator(selector).evaluateAll((els, name) => els.map((el) => getComputedStyle(el)[name]), property);
   const rects = async (key, selector) => (await frame(key)).locator(selector).evaluateAll((els) => els.map((el) => {
@@ -53,7 +53,7 @@ async function checkGuide(route) {
     assert.ok(before.includes(from), `${key}: "${from}" is not in the code`);
     await editor(key).fill(before.replace(from, to));
   };
-  const measured = (key) => explorer(key).locator('.css-explorer__measure output').textContent();
+  const measured = (key) => explorer(key).locator('.code-explorer__measure output').textContent();
   const resize = (key, width) => explorer(key).locator('input[type="range"]').fill(String(width));
   const columns = async (key) => (await css(key, shop, 'gridTemplateColumns'))[0].split(' ').length;
 
@@ -63,9 +63,9 @@ async function checkGuide(route) {
   await page.keyboard.type('\nh3 { color: orange; }');
   assert.deepEqual(await css('how', 'h3', 'color'), [orange]);
   assert.equal(await (await frame('how')).evaluate(() => getComputedStyle(document.querySelector('a')).color), link);
-  await explorer('how').locator('.css-explorer__reset').click();
+  await explorer('how').locator('.code-explorer__reset').click();
   assert.deepEqual(await css('how', 'h3', 'color'), [text]);
-  assert.ok(await explorer('how').locator('.css-explorer__reset').isDisabled());
+  assert.ok(await explorer('how').locator('.code-explorer__reset').isDisabled());
   await view('how', 3);
   await (await frame('how')).locator('a').click();
   assert.ok(await (await frame('how')).locator('h3').count(), 'A preview link must stay inside the preview');
@@ -214,12 +214,12 @@ async function checkGuide(route) {
     await page.setViewportSize({ width, height: 1000 });
     await page.waitForTimeout(150);
     for (const key of EXAMPLES) {
-      const views = await explorer(key).evaluate((el) => [...el.querySelectorAll('.css-explorer__btn')].map((choice) => {
+      const views = await explorer(key).evaluate((el) => [...el.querySelectorAll('.code-explorer__btn')].map((choice) => {
         choice.click();
         const area = el.querySelector('textarea');
         const root = el.querySelector('iframe').contentDocument.documentElement;
         return {
-          panels: [...el.querySelectorAll('.css-explorer__panel')].filter((panel) => panel.offsetHeight).length,
+          panels: [...el.querySelectorAll('.code-explorer__panel')].filter((panel) => panel.offsetHeight).length,
           code: area.scrollHeight <= area.clientHeight + 1,
           preview: root.scrollWidth <= root.clientWidth + 1,
         };
@@ -245,7 +245,7 @@ async function checkGuide(route) {
   await page.locator('a.lang-switch').click();
   await page.waitForFunction((lang) => document.documentElement.lang === lang, italian ? 'en' : 'it');
   await ready();
-  assert.equal(await explorer('box').locator('[data-piece="4"].css-explorer__btn').getAttribute('aria-pressed'), 'true');
+  assert.equal(await explorer('box').locator('[data-piece="4"].code-explorer__btn').getAttribute('aria-pressed'), 'true');
   assert.equal(await measured('box'), '244px');
   assert.ok((await editor('box').inputValue()).startsWith(italian ? '.mug' : '.tazza'));
   assert.equal(await (await frame('rule')).locator('p').textContent(), italian ? 'Welcome to the cooking course.' : 'Benvenuti al corso di cucina.');
@@ -258,9 +258,9 @@ async function checkWithoutJavaScript(route) {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(`${base}${route}`);
-  assert.equal(await page.locator('.css-explorer__explain:visible').count(), EXAMPLES.length * 4);
-  assert.equal(await page.locator('.css-explorer__css:visible').count(), EXAMPLES.length * 4);
-  assert.equal(await page.locator('.css-explorer__reset:visible').count(), 0);
+  assert.equal(await page.locator('.code-explorer__explain:visible').count(), EXAMPLES.length * 4);
+  assert.equal(await page.locator('.code-explorer__code:visible').count(), EXAMPLES.length * 4);
+  assert.equal(await page.locator('.code-explorer__reset:visible').count(), 0);
   await context.close();
   console.log(`PASS ${route}: code and explanations readable without JavaScript`);
 }

@@ -538,267 +538,134 @@ export const quizzesData = {
   ],
   "javascript-fondamentali": [
     {
-      q: "What does JavaScript do in the first experiment?",
+      q: "What does JavaScript add to a page?",
       options: [
-        "It creates the HTML button.",
-        "It reacts to the click and changes the paragraph text.",
-        "It sets the button colour."
+        "The structure: titles and paragraphs.",
+        "The instructions: what to do when something happens.",
+        "The colours and the spacing."
       ],
       correct: 1,
       feedback: {
-        correct: "The listener receives the click and textContent updates the paragraph.",
-        wrong: "HTML provides the button structure; JavaScript reacts to the click and changes the text."
+        correct: "HTML describes the structure, CSS the look, JavaScript gives the instructions.",
+        wrong: "Structure and look belong to HTML and CSS. JavaScript makes things happen."
       }
     },
     {
-      q: "Why does the project use defer on the script tag?",
+      q: "You need to count the passengers getting on. How do you create the variable?",
       options: [
-        "To run the script after HTML parsing.",
-        "To save clicks in the browser.",
-        "To run the script only on a click."
+        "let passengers = 0;",
+        "const passengers = 0;",
+        "passengers === 0;"
       ],
       correct: 0,
       feedback: {
-        correct: "The HTML elements have been parsed by the time the script runs.",
-        wrong: "defer controls when the script starts, not storage or events."
+        correct: "The number will change, so you need let.",
+        wrong: "With const you could no longer change the number, and === only compares."
       }
     },
     {
-      q: "What does document.querySelector(\"#result\") find?",
+      q: "What is \"10\" + 5?",
       options: [
-        "Every paragraph on the page.",
-        "The element with id=\"result\".",
-        "A file named result."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "The # character denotes an ID selector.",
-        wrong: "querySelector searches the page; # denotes an ID."
-      }
-    },
-    {
-      q: "Which keyword fits a count that is reassigned on each click?",
-      options: [
-        "const",
-        "let",
-        "defer"
+        "15",
+        "\"105\"",
+        "An error"
       ],
       correct: 1,
       feedback: {
-        correct: "let allows a new value to be assigned to clicks.",
-        wrong: "The count changes: let permits reassignment."
+        correct: "In quotes 10 is a text, and + joins texts.",
+        wrong: "\"10\" is a text: + does not add, it joins. To add you need Number(\"10\") + 5."
       }
     },
     {
-      q: "What does addEventListener(\"click\", ...) do?",
+      q: "Which one puts the city into the sentence?",
       options: [
-        "It registers code to run when a click occurs.",
-        "It runs the code every second.",
-        "It opens the Console automatically."
+        "\"Train to ${city}\"",
+        "'Train to city'",
+        "`Train to ${city}`"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "The ${ } gaps only work between backticks.",
+        wrong: "Between normal quotes the text stays as it is. You need backticks."
+      }
+    },
+    {
+      q: "What does return do in a function?",
+      options: [
+        "It hands the result to whoever called it.",
+        "It starts the function again.",
+        "It reloads the page."
       ],
       correct: 0,
       feedback: {
-        correct: "The browser calls the registered function when the button receives a click.",
-        wrong: "A listener responds to an event; it is not a timer or a debugging tool."
+        correct: "The result goes back to the caller and the function ends there.",
+        wrong: "return hands over a result and closes the function. It repeats and reloads nothing."
       }
     },
     {
-      q: "In the counter, what does clicks === 3 mean?",
+      q: "The list is [\"milk\", \"apples\", \"rice\"]. How do you read “milk”?",
       options: [
-        "It increases clicks by three.",
-        "It checks whether clicks is the number 3 without automatic conversion.",
-        "It turns clicks into the text \"3\"."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "=== compares values without automatically converting types.",
-        wrong: "=== compares; it does not assign or convert the value."
-      }
-    },
-    {
-      q: "What does return do in the messageFor function?",
-      options: [
-        "It gives text back to the place that called the function.",
-        "It reloads the page.",
-        "It resets the counter."
-      ],
-      correct: 0,
-      feedback: {
-        correct: "The function returns text that the listener uses to update the page.",
-        wrong: "return gives back a value; it does not reload the page or change clicks by itself."
-      }
-    },
-    {
-      q: "Which property reads text entered in the name field?",
-      options: [
-        "textContent",
-        "value",
-        "src"
+        "shopping[1]",
+        "shopping[0]",
+        "shopping.milk"
       ],
       correct: 1,
       feedback: {
-        correct: "value holds the current input value.",
-        wrong: "textContent reads or writes element text; src points to a file."
+        correct: "Counting starts from zero: the first item is number 0.",
+        wrong: "Positions start from 0, so shopping[1] is “apples”."
       }
     },
     {
-      q: "Why does the project use textContent to show the name?",
+      q: "You want a new list with only the prices under 10 euros. What do you use?",
       options: [
-        "It interprets the name as HTML.",
-        "It shows the name as text without interpreting it as HTML.",
-        "It saves the name in localStorage."
+        "map",
+        "find",
+        "filter"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "filter keeps only the items for which the answer is yes.",
+        wrong: "map transforms every item and find gives back just one. To keep some of them there is filter."
+      }
+    },
+    {
+      q: "You write addEventListener(\"click\", ring()). What happens?",
+      options: [
+        "ring runs straight away, without waiting for the click.",
+        "ring runs at every click.",
+        "ring runs only at the second click."
+      ],
+      correct: 0,
+      feedback: {
+        correct: "The parentheses call the function immediately. Pass only its name.",
+        wrong: "With parentheses the function is called straight away. Write ring, without parentheses."
+      }
+    },
+    {
+      q: "Why do you use event.preventDefault() when a form is sent?",
+      options: [
+        "To empty the fields.",
+        "To stop the browser reloading the page.",
+        "To check that the data is right."
       ],
       correct: 1,
       feedback: {
-        correct: "textContent inserts text even if the name contains characters resembling HTML tags.",
-        wrong: "textContent does not interpret markup or save data in the browser."
+        correct: "That way your code handles the form, and the message stays visible.",
+        wrong: "It does not empty or check anything: it stops the browser’s normal behaviour, which is reloading the page."
       }
     },
     {
-      q: "Why does reset assign clicks = 0 as well as changing the visible text?",
+      q: "What does await do?",
       options: [
-        "So the old count does not return on the next click.",
-        "To close the browser.",
-        "To delete script.js."
+        "It makes the code faster.",
+        "It freezes the whole page.",
+        "It waits for the result before moving to the next line."
       ],
-      correct: 0,
+      correct: 2,
       feedback: {
-        correct: "The variable is the state used by the next click.",
-        wrong: "Changing only the visible text does not change the variable used by the first button."
+        correct: "The function pauses, while the page keeps responding.",
+        wrong: "await pauses only that function until the result is ready. The rest of the page carries on."
       }
-    },
-    {
-      q: "What is the difference between 3 and \"3\"?",
-      options: [
-        "Both are numbers.",
-        "3 is a number; \"3\" is text.",
-        "\"3\" is a boolean."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Quotes create a string: the type changes.",
-        wrong: "The number has no quotes; the string does."
-      }
-    },
-    {
-      q: "If a field contains \"3\", what is Number(\"3\") + 1?",
-      options: [
-        "4",
-        "\"31\"",
-        "NaN"
-      ],
-      correct: 0,
-      feedback: {
-        correct: "Number converts numeric text before addition.",
-        wrong: "The field returns text: Number converts it for arithmetic."
-      }
-    },
-    {
-      q: "In the goal check, what does || mean?",
-      options: [
-        "Every condition must be true.",
-        "One true condition is enough.",
-        "Run the code twice."
-      ],
-      correct: 1,
-      feedback: {
-        correct: "|| means or: one true condition is enough.",
-        wrong: "&& requires all conditions; || requires at least one."
-      }
-    },
-    {
-      q: "Where does a parameter of messageFor exist?",
-      options: [
-        "Inside that function.",
-        "In every file of the site.",
-        "Only in HTML."
-      ],
-      correct: 0,
-      feedback: {
-        correct: "The parameter is a local name inside the function.",
-        wrong: "A parameter lives inside the function declaring it."
-      }
-    },
-    {
-      q: "In [3, 5, 10], which value has index 0?",
-      options: [
-        "0",
-        "3",
-        "5"
-      ],
-      correct: 1,
-      feedback: {
-        correct: "Array indexes start at zero: the first value is 3.",
-        wrong: "Index 0 points to the first array item."
-      }
-    },
-    {
-      q: "What does for...of do in the milestone list?",
-      options: [
-        "It visits one milestone at a time.",
-        "It checks only the first milestone.",
-        "It saves milestones in the browser."
-      ],
-      correct: 0,
-      feedback: {
-        correct: "The loop visits each object in the array in sequence.",
-        wrong: "for...of repeats its instructions for each array value."
-      }
-    }
-,
-    {
-      q: "What does a template literal with backticks and ${name} insert?",
-      options: ["The value of name into the text.", "The JavaScript file name.", "The variable's HTML content."],
-      correct: 0,
-      feedback: { correct: "${...} inserts an expression's value into the string.", wrong: "Backticks delimit the text and ${...} inserts a value." }
-    },
-    {
-      q: "What does map return for an array?",
-      options: ["A new array with each item transformed.", "Always the first item.", "The same array sorted."],
-      correct: 0,
-      feedback: { correct: "map applies a function to each item and returns a new array.", wrong: "map transforms the items and returns a new array." }
-    },
-    {
-      q: "After const copy = original for an array, what happens if you change copy?",
-      options: ["Both names refer to the same array.", "copy automatically becomes independent.", "JavaScript blocks the change because it is const."],
-      correct: 0,
-      feedback: { correct: "The assignment copies the reference: both names refer to the same array.", wrong: "const prevents reassignment; it does not copy or freeze the array." }
-    },
-    {
-      q: "What does new Counter(...) do when Counter is a class?",
-      options: ["Creates an instance of the class.", "Imports the class from a file.", "Converts a number to text."],
-      correct: 0,
-      feedback: { correct: "new creates an instance and runs its constructor.", wrong: "new creates an instance; import connects modules." }
-    },
-    {
-      q: "What does event.preventDefault() do in a submit listener?",
-      options: ["Stops the browser's default submission.", "Validates every value.", "Clears the fields."],
-      correct: 0,
-      feedback: { correct: "It cancels the default action; code must then handle the result.", wrong: "preventDefault stops the default action but does not validate or clear fields." }
-    },
-    {
-      q: "How do you check whether converted text is a finite number?",
-      options: ["Number.isFinite(Number(text)).", "text === 0.", "text.length === Number."],
-      correct: 0,
-      feedback: { correct: "Number converts the text and Number.isFinite excludes NaN and infinity.", wrong: "Convert the text first, then check the numeric result." }
-    },
-    {
-      q: "What kind of values does localStorage keep?",
-      options: ["Strings.", "Numbers only.", "JavaScript objects directly."],
-      correct: 0,
-      feedback: { correct: "localStorage keeps strings; JSON converts structures to and from text.", wrong: "localStorage values are strings." }
-    },
-    {
-      q: "Why check response.ok after fetch?",
-      options: ["A 404 response does not necessarily reject the Promise.", "fetch always returns HTML.", "ok converts the response to JSON."],
-      correct: 0,
-      feedback: { correct: "Check the HTTP status before treating the request as successful.", wrong: "response.ok reports the HTTP result; it does not convert the body." }
-    },
-    {
-      q: "What does import { messageFor } from a module indicate?",
-      options: ["A named import matching a named export.", "A localStorage read.", "A global browser function."],
-      correct: 0,
-      feedback: { correct: "The name in braces must be exported by the module.", wrong: "import connects modules; its name must match an export." }
     }
   ],
   "deploy-base": [

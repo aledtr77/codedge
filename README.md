@@ -1,7 +1,7 @@
 # CODEDGE
 
 [![lint · tests · build · browser](https://img.shields.io/github/actions/workflow/status/aledtr77/codedge/deploy.yml?branch=main&label=lint%20%C2%B7%20tests%20%C2%B7%20build%20%C2%B7%20browser)](https://github.com/aledtr77/codedge/actions/workflows/deploy.yml)
-[![320 tests](https://img.shields.io/badge/tests-320%20(Vitest)-3fb950)](tests/)
+[![328 tests](https://img.shields.io/badge/tests-328%20(Vitest)-3fb950)](tests/)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-0969da)](LICENSE)
 
 Source of **[codedge.it](https://codedge.it)** — a bilingual front-end learning
@@ -89,7 +89,8 @@ npm run lint        # ESLint
 npm run build       # static output in dist/
 npm run test:smoke  # drives a headless Chrome over dist/ — needs the build first
 npm run test:security # CSP, sandbox, AVIF, refreshed images and offline pages
-npm run test:css-labs # interactive lessons in both languages
+npm run test:css-labs # CSS lessons in both languages
+npm run test:js-labs  # JavaScript lessons and the page that runs reader code
 npm run test:language # browser-language suggestions, saved choices and responsive layout
 npm run test:a11y   # all published paired pages, pinned to the requested language
 npm run i18n:swap   # every language switch, compared with the target document

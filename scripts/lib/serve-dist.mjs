@@ -51,14 +51,19 @@ function responseHeaders() {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
     if (!/^\s/.test(line)) {
       const pattern = line.trim().split('*').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*');
-      current = { pattern: new RegExp(`^${pattern}$`), headers: {} };
+      current = { pattern: new RegExp(`^${pattern}$`), headers: {}, removed: [] };
       rules.push(current);
     } else {
       const match = /^\s+([^:]+):\s*(.*)$/.exec(line);
-      if (match && current) current.headers[match[1].toLowerCase()] = match[2];
+      const removal = /^\s+!\s+(\S+)$/.exec(line);
+      if (removal && current) current.removed.push(removal[1].toLowerCase());
+      else if (match && current) current.headers[match[1].toLowerCase()] = match[2];
     }
   }
-  return (pathname) => Object.assign({}, ...rules.filter((rule) => rule.pattern.test(pathname)).map((rule) => rule.headers));
+  return (pathname) => rules.filter((rule) => rule.pattern.test(pathname)).reduce((headers, rule) => {
+    rule.removed.forEach((name) => delete headers[name]);
+    return Object.assign(headers, rule.headers);
+  }, {});
 }
 
 /** Resolves to { server, base }. Call server.close() when finished. */

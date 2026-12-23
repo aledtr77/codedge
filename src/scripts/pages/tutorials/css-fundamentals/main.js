@@ -12,8 +12,10 @@ import "@/scripts/components/button.js";
 import "@/scripts/components/footer.js";
 
 import "@/styles/components/playground.css";
-import "@/styles/pages/tutorials/css-fundamentals/explorers.css";
-import initCssExplorers from "./explorers.js";
+import "@/styles/components/code-explorer.css";
+import initCodeExplorers from "@/scripts/components/code-explorer.js";
+import Prism from "./syntax.js";
+import createCssPreview from "./preview.js";
 
 import initGuideToc from "@/scripts/components/guide-toc.js";
 import initGuideQuiz from "@/scripts/components/guide-quiz.js";
@@ -23,5 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initGuideToc();
   initGuideQuiz();
   initGuidePlayground();
-  initCssExplorers();
+  initCodeExplorers({
+    highlight: (code) => Prism.highlight(code, Prism.languages.css, "css"),
+    createPreview: createCssPreview,
+  });
 });

@@ -311,6 +311,14 @@ function devPagesRewrite() {
         const [pathname, query = ''] = req.url.split('?');
         if (!pathname || pathname.startsWith('//')) return next();
 
+        // The runner lives in public/ and its sandbox has an opaque origin: give
+        // it the directory index and the CORS header production has.
+        if (pathname.startsWith('/js-runner/')) {
+          res.setHeader('Access-Control-Allow-Origin', '*');
+          if (pathname === '/js-runner/') req.url = '/js-runner/index.html';
+          return next();
+        }
+
         const sourceRoute = pathname.startsWith('/pages/')
           ? routeFromSourceDir(pathname.slice('/pages/'.length).replace(/\/index\.html$/, '').replace(/\/+$/, ''))
           : null;
@@ -449,8 +457,10 @@ function cspHashesPlugin(outDir) {
       const rewritten = fs
         .readFileSync(headersFile, 'utf8')
         .replace(/^(\s*Content-Security-Policy:\s*)(.+)$/gim, (line, label, policy) => {
+          // /js-runner/ exists to run inline reader code in an opaque origin.
+          const sandboxed = /^sandbox\s/.test(policy);
           const directives = policy.split(';').map((part) => {
-            if (!/^\s*script-src\s/i.test(part)) return part;
+            if (sandboxed || !/^\s*script-src\s/i.test(part)) return part;
             replaced += 1;
             const kept = part
               .trim()
@@ -466,7 +476,7 @@ function cspHashesPlugin(outDir) {
           `[csp-hashes] expected exactly one script-src to rewrite in _headers, found ${replaced}.`
         );
       }
-      if (rewritten.includes("script-src 'self' 'unsafe-inline'")) {
+      if (/^\s*Content-Security-Policy:(?!\s*sandbox\s).*script-src[^;]*'unsafe-inline'/m.test(rewritten)) {
         this.error("[csp-hashes] 'unsafe-inline' is still in script-src after the rewrite.");
       }
 

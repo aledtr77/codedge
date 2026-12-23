@@ -12,6 +12,7 @@ const checks = [
   ['Browser smoke test', ['run', 'test:smoke']],
   ['Security and offline behaviour', ['run', 'test:security']],
   ['CSS labs', ['run', 'test:css-labs']],
+  ['JavaScript labs', ['run', 'test:js-labs']],
   ['Language switching', ['run', 'i18n:swap']],
   ['Language preferences', ['run', 'test:language']],
   ['Accessibility', ['run', 'test:a11y']],
