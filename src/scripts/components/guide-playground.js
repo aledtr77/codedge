@@ -63,7 +63,9 @@ const injectHelperScript = (html) => {
 
 
 export default function initGuidePlayground() {
-  const codeBlocks = Array.from(document.querySelectorAll("pre code"));
+  // Examples that bring their own editor opt out with data-own-editor.
+  const codeBlocks = Array.from(document.querySelectorAll("pre code"))
+    .filter((code) => !code.closest("[data-own-editor]"));
 
   // Fit the preview pane to the reported content height: tall enough to avoid
   // scrolling, but never a near-empty sheet taller than the viewport allows.

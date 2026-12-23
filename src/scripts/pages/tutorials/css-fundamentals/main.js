@@ -11,14 +11,17 @@ import "@/scripts/components/navbar-loader.js";
 import "@/scripts/components/button.js";
 import "@/scripts/components/footer.js";
 
-import "@/styles/pages/tutorials/css-fundamentals/labs.css";
-import initCssLabs from "./labs.js";
+import "@/styles/components/playground.css";
+import "@/styles/pages/tutorials/css-fundamentals/explorers.css";
+import initCssExplorers from "./explorers.js";
 
 import initGuideToc from "@/scripts/components/guide-toc.js";
 import initGuideQuiz from "@/scripts/components/guide-quiz.js";
+import initGuidePlayground from "@/scripts/components/guide-playground.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initGuideToc();
   initGuideQuiz();
-  initCssLabs();
+  initGuidePlayground();
+  initCssExplorers();
 });
