@@ -52,49 +52,46 @@
   </header>
 
   <main id="main-content">
-    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title" data-document-cover
+      data-frame-title="Isolated area where you open the document"
+      data-downloading="Downloading the tool…"
+      data-starting="Starting the tool…"
+      data-failed="I could not start the tool. Check your connection and try again, preferably on a computer."
+      data-forgotten="Deleted">
       <div class="page-intro-layout">
         <div class="page-intro">
           <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
           <h1 id="ai-lab-title">Covering personal data in documents</h1>
-          <p class="shop-lead">Before you send a letter to an AI chat or a contract to someone, cover the names, addresses and codes. It works with PDF, Word and text files, in the browser, and the document stays on your computer.</p>
-          <a class="button-simple lab-open-tool" href="/tools/cover-personal-data/">Open the tool</a>
+          <p class="shop-lead">Open a PDF, a Word file or a text: names, addresses and codes are covered. Correct them with a click and download the copy.</p>
+          <div class="document-cover__setup">
+            <button type="button" class="button-simple" data-prepare>Start</button>
+            <p>The first time it downloads 153 MB, then it starts by itself. There is nothing to install.</p>
+            <progress max="1" value="0" aria-label="Tool download" hidden></progress>
+            <p role="status"></p>
+            <noscript>This tool needs JavaScript.</noscript>
+          </div>
         </div>
         <figure class="lab-figure">
           <img src="/images/ai-lab/local-anonymisation-836.webp" srcset="/images/ai-lab/local-anonymisation-836.webp 836w, /images/ai-lab/local-anonymisation-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="The same document before and after, with sensitive parts covered or highlighted" width="1672" height="941" decoding="async">
           <figcaption>Illustrative image: it is not a screenshot of the project.</figcaption>
         </figure>
       </div>
+      <div class="document-cover__place"></div>
       <div class="lab-guide lab-guide--short">
         <div class="lab-body">
-          <section class="lab-section" id="use" aria-labelledby="use-title">
-            <h2 id="use-title">How to use it</h2>
-            <ol class="lab-steps">
-            <li>
-              <div>
-                <h3>Prepare the tool</h3>
-                <p>The first time it downloads 153 MB. After that it starts by itself.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Drop the document in</h3>
-                <p>The data it finds is already covered. One click adds or removes a cover.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Reread and download</h3>
-                <p>It can miss something: check the remaining text before you send the copy.</p>
-              </div>
-            </li>
-            </ol>
+          <section class="lab-section" id="privacy" aria-labelledby="privacy-title">
+            <h2 id="privacy-title">The document stays yours</h2>
+            <p>It opens in an area of the page where the browser forbids the internet. Codedge does not receive it, see it or save it. For proof, <strong>disconnect from the internet</strong> once it has started: it still works.</p>
           </section>
-          <section class="lab-section" id="inside" aria-labelledby="inside-title">
-            <h2 id="inside-title">How it is made</h2>
-            <p>Codes, phone numbers and IBANs are recognised by their shape. A <a href="https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl" target="_blank" rel="noopener noreferrer">small AI model</a>, running in the browser with <a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime Web</a>, looks for names and places. PDFs open with <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a>.</p>
-            <p>The document sits in an area of the page where the browser forbids the internet. Each time the site is published, an automatic check tries to get it out: if it succeeds, publishing stops.</p>
-            <p>In ten made-up documents it covered all the data I was looking for, plus a few words too many. These are small tests: with yours it may do worse.</p>
+          <section class="lab-section" id="limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">Reread it before you send it</h2>
+            <p>A small AI model looks for names and places, and it can miss something. It does not read signatures, photos and scans: in a PDF you cover those by drawing a box.</p>
+            <p>Even without names a person can stay recognisable, like “the village teacher”. In that case the law still treats it as personal data.</p>
+          </section>
+          <section class="lab-section" id="terms" aria-labelledby="terms-title">
+            <h2 id="terms-title">Before you use it</h2>
+            <p>It is free and comes without guarantees. Only use documents you have the right to handle. The <a href="/terms-of-service/#document-cover">Terms</a> and the <a href="/privacy-policy/#ai-and-data">Privacy Policy</a> apply.</p>
+            <p><a href="https://github.com/aledtr77/codedge/tree/main/src/document-cover" target="_blank" rel="noopener noreferrer">Code</a> · <a href="/document-cover/LICENSES.txt">Licences</a> · <button type="button" class="document-cover__forget" data-forget>Delete the 153 MB from the browser</button></p>
           </section>
         </div>
       </div>
@@ -108,7 +105,7 @@
     </section>
   </main>
 
-  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+  <script type="module" src="/src/scripts/pages/ai-lab/document-cover/main.js"></script>
 </body>
 
 </html>

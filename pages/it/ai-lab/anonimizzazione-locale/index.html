@@ -52,49 +52,46 @@
   </header>
 
   <main id="main-content">
-    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title" data-document-cover
+      data-frame-title="Area isolata dove apri il documento"
+      data-downloading="Scarico lo strumento…"
+      data-starting="Avvio lo strumento…"
+      data-failed="Non sono riuscito ad avviare lo strumento. Controlla la connessione e riprova, meglio se da un computer."
+      data-forgotten="Eliminato">
       <div class="page-intro-layout">
         <div class="page-intro">
           <p class="section-kicker"><a href="/it/ai-lab/">AI Lab</a></p>
           <h1 id="ai-lab-title">Coprire i dati personali nei documenti</h1>
-          <p class="shop-lead">Prima di mandare una lettera a una chat AI o un contratto a qualcuno, copri nomi, indirizzi e codici. Funziona con PDF, Word e testi, nel browser, e il documento resta sul tuo computer.</p>
-          <a class="button-simple lab-open-tool" href="/it/strumenti/copri-dati-personali/">Apri lo strumento</a>
+          <p class="shop-lead">Apri un PDF, un Word o un testo: nomi, indirizzi e codici vengono coperti. Correggi con un clic e scarichi la copia.</p>
+          <div class="document-cover__setup">
+            <button type="button" class="button-simple" data-prepare>Inizia</button>
+            <p>La prima volta scarica 153 MB, poi parte da solo. Non devi installare niente.</p>
+            <progress max="1" value="0" aria-label="Scaricamento dello strumento" hidden></progress>
+            <p role="status"></p>
+            <noscript>Per usare lo strumento serve JavaScript.</noscript>
+          </div>
         </div>
         <figure class="lab-figure">
           <img src="/images/ai-lab/local-anonymisation-836.webp" srcset="/images/ai-lab/local-anonymisation-836.webp 836w, /images/ai-lab/local-anonymisation-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Lo stesso documento prima e dopo, con le parti sensibili coperte o evidenziate" width="1672" height="941" decoding="async">
           <figcaption>Immagine illustrativa: non è una schermata del progetto.</figcaption>
         </figure>
       </div>
+      <div class="document-cover__place"></div>
       <div class="lab-guide lab-guide--short">
         <div class="lab-body">
-          <section class="lab-section" id="use" aria-labelledby="use-title">
-            <h2 id="use-title">Come si usa</h2>
-            <ol class="lab-steps">
-            <li>
-              <div>
-                <h3>Prepara lo strumento</h3>
-                <p>La prima volta scarica 153 MB. Poi parte da solo.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Trascina il documento</h3>
-                <p>I dati trovati sono già coperti. Con un clic ne aggiungi o ne togli.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Rileggi e scarica</h3>
-                <p>Qualcosa può sfuggire: controlla il testo rimasto prima di mandare la copia.</p>
-              </div>
-            </li>
-            </ol>
+          <section class="lab-section" id="privacy" aria-labelledby="privacy-title">
+            <h2 id="privacy-title">Il documento resta tuo</h2>
+            <p>Si apre in un’area della pagina a cui il browser vieta internet. Codedge non lo riceve, non lo vede e non lo salva. Se vuoi una prova, dopo l’avvio <strong>stacca internet</strong>: funziona lo stesso.</p>
           </section>
-          <section class="lab-section" id="inside" aria-labelledby="inside-title">
-            <h2 id="inside-title">Com’è fatto</h2>
-            <p>Codici, telefoni e IBAN si riconoscono dalla forma. Nomi e luoghi li cerca un <a href="https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl" target="_blank" rel="noopener noreferrer">piccolo modello AI</a>, avviato nel browser con <a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime Web</a>. I PDF si aprono con <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a>.</p>
-            <p>Il documento sta in un’area della pagina a cui il browser vieta internet. A ogni pubblicazione del sito un controllo automatico prova a farlo uscire: se ci riesce, la pubblicazione si ferma.</p>
-            <p>In dieci documenti finti ha coperto tutti i dati che cercavo, più qualche parola di troppo. Sono prove piccole: con i tuoi può andare peggio.</p>
+          <section class="lab-section" id="limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">Rileggi prima di mandarlo</h2>
+            <p>Un piccolo modello AI cerca nomi e luoghi, e qualcosa può sfuggirgli. Firme, foto e scansioni non le legge: in un PDF le copri tu disegnando un riquadro.</p>
+            <p>Anche senza nomi una persona può restare riconoscibile, come «la maestra del paese». In quel caso, per la legge, sono ancora dati personali.</p>
+          </section>
+          <section class="lab-section" id="terms" aria-labelledby="terms-title">
+            <h2 id="terms-title">Prima di usarlo</h2>
+            <p>È gratuito e senza garanzie. Usa solo documenti che hai il diritto di trattare. Valgono i <a href="/it/termini-servizio/#document-cover">Termini</a> e la <a href="/it/privacy-policy/#ai-and-data">Privacy</a>.</p>
+            <p><a href="https://github.com/aledtr77/codedge/tree/main/src/document-cover" target="_blank" rel="noopener noreferrer">Codice</a> · <a href="/document-cover/LICENSES.txt">Licenze</a> · <button type="button" class="document-cover__forget" data-forget>Elimina i 153 MB dal browser</button></p>
           </section>
         </div>
       </div>
@@ -108,7 +105,7 @@
     </section>
   </main>
 
-  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+  <script type="module" src="/src/scripts/pages/ai-lab/document-cover/main.js"></script>
 </body>
 
 </html>

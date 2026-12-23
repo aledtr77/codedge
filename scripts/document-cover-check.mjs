@@ -14,7 +14,7 @@ const OUTSIDE = 'https://outside.example';
 
 const TEXTS = {
   it: {
-    route: '/it/strumenti/copri-dati-personali/',
+    route: '/it/ai-lab/anonimizzazione-locale/',
     letter: `Gentile dott.ssa Marini,
 le scrivo per mio padre, Osvaldo Bertelli, nato a Imola il 1 gennaio 1950 e residente in via dei Tigli 14, 40100 Bologna.
 Il suo codice fiscale è BRTSLD50A01E289E. Il signor Bertelli ha già parlato con Tommaso Righi.
@@ -28,7 +28,7 @@ CARLA BERTELLI`,
     label: /\[PERSONA \d+\]/,
   },
   en: {
-    route: '/tools/cover-personal-data/',
+    route: '/ai-lab/local-anonymisation/',
     letter: `Dear Dr Marlow,
 I am writing for my father, Edwin Harlow, born in Leeds on 1 January 1950, who lives at 14 Linden Road, LS1 4AB.
 Mr Harlow has already spoken to Thomas Reed.

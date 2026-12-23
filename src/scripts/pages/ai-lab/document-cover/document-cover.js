@@ -11,6 +11,7 @@ export function initDocumentCover() {
   const forget = document.querySelector("[data-forget]");
   const { downloading, starting, failed, forgotten } = tool.dataset;
   let frame = null;
+  let wasClicked = false;
 
   const fail = () => {
     frame?.remove();
@@ -43,6 +44,7 @@ export function initDocumentCover() {
         started: () => {
           setup.hidden = true;
           tool.classList.add("document-cover--started");
+          if (wasClicked) frame.scrollIntoView({ block: "start" });
         },
         failed: fail,
       };
@@ -50,13 +52,16 @@ export function initDocumentCover() {
         if (!frame || source !== frame.contentWindow || typeof data?.type !== "string") return;
         states[data.type.replace("document-cover:", "")]?.();
       });
-      tool.append(frame);
+      tool.querySelector(".document-cover__place").append(frame);
     } catch {
       fail();
     }
   }
 
-  prepare.addEventListener("click", start);
+  prepare.addEventListener("click", () => {
+    wasClicked = true;
+    start();
+  });
   forget.addEventListener("click", async () => {
     await deleteEngine();
     forget.disabled = true;
