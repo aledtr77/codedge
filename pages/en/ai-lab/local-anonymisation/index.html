@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-page-ready="false">
+
+<head>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-v12-latin.woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/critical.css" />
+<title>Local data anonymisation | AI Lab | Codedge</title>
+  <meta name="description"
+    content="Cover names, addresses and codes in a text with a small script and a local model. A step-by-step guide, with the mistakes I found.">
+  <link rel="canonical" href="https://codedge.it/ai-lab/local-anonymisation/">
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CODEDGE" />
+  <meta property="og:title" content="Local data anonymisation | AI Lab | Codedge" />
+  <meta property="og:description" content="Cover names, addresses and codes in a text with a small script and a local model. A step-by-step guide, with the mistakes I found." />
+  <meta property="og:url" content="https://codedge.it/ai-lab/local-anonymisation/" />
+  <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CODEDGE preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Local data anonymisation | AI Lab | Codedge" />
+  <meta name="twitter:description" content="Cover names, addresses and codes in a text with a small script and a local model. A step-by-step guide, with the mistakes I found." />
+  <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+
+  <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/favicon-16.png?v=4" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-512.png" sizes="512x512" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/icons/favicon-mask.svg?v=2" color="#00A8FF" />
+  <meta name="theme-color" content="#00A8FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <!-- Stub: the navbar served here is replaced wholesale by src/partials/navbar.html
+           (chromeI18nPlugin, scripts/i18n-plugin.mjs). Only the title is taken from this. -->
+      <span class="navbar-title resize-text">Local data anonymisation</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+      <div class="lab-hero">
+        <div>
+          <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
+          <h1 id="ai-lab-title">Local data anonymisation</h1>
+          <p class="shop-lead">A script covers names, addresses and codes before you share a text. I also tell you what it missed, because that is the most useful part.</p>
+          <p>This is my small experience, not the best solution there is. It works, it is simple and you can repeat it.</p>
+        </div>
+        <figure class="lab-figure">
+          <img src="/images/ai-lab/local-anonymisation-836.webp" srcset="/images/ai-lab/local-anonymisation-836.webp 836w, /images/ai-lab/local-anonymisation-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="The same document before and after, with sensitive parts covered or highlighted" width="1672" height="941" decoding="async">
+          <figcaption>Illustrative image: it is not a screenshot of the project.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-guide">
+<aside class="lab-aside" aria-labelledby="brief-title">
+<h2 id="brief-title">In short</h2>
+<dl class="project-record project-record--stacked">
+  <div><dt>What you get</dt><dd>A copy of the text with personal data covered</dd></div>
+  <div><dt>Programs</dt><dd>Python and a local model</dd></div>
+  <div><dt>First</dt><dd>Follow the <a href="/ai-lab/local-ai/">Local AI</a> guide</dd></div>
+  <div><dt>Cost</dt><dd>None</dd></div>
+</dl>
+<nav aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li><a href="#problem">The problem</a></li>
+<li><a href="#needs">What you need</a></li>
+<li><a href="#steps">The steps</a></li>
+<li><a href="#experience">How it went for me</a></li>
+<li><a href="#limits">Where it goes wrong</a></li>
+<li><a href="#next">From here on</a></li>
+</ul>
+</nav>
+</aside>
+<div class="lab-body">
+<p class="lab-warning"><strong>This is an experiment.</strong> It saves you part of the work, but it can miss something. Always read the result again before sharing it.</p>
+<section class="lab-section" id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">The problem</h2>
+<p>You want to show someone a letter, or have an online chat summarise it. But it contains names, an address, a National Insurance number and an IBAN.</p>
+<p>Covering them by hand is dull, and by page three you miss one. Here the work is split in two. A rule finds data with a fixed shape, like the IBAN. The model looks for names and addresses, which have no fixed shape.</p>
+</section>
+<section class="lab-section" id="needs" aria-labelledby="needs-title">
+<h2 id="needs-title">What you need</h2>
+<ul>
+  <li>Memory: the script weighs almost nothing, the model does not. The <a href="/ai-lab/local-ai/#needs">Local AI</a> figures apply: at least 16 GB, 32 is better.</li>
+  <li>The model from the <a href="/ai-lab/local-ai/">Local AI</a> guide, already running, and its key.</li>
+  <li>Python 3, the program that runs the script.</li>
+  <li>A made-up test text. Do not start with a real document.</li>
+</ul>
+<h3>Implementation environment used</h3>
+<dl class="project-record">
+  <div><dt>System</dt><dd>Linux Mint 22.3</dd></div>
+  <div><dt>Computer</dt><dd>Laptop with Intel Core Ultra 5 225H, 32 GB of memory, integrated graphics</dd></div>
+  <div><dt>Programs</dt><dd>Python 3.12.3</dd></div>
+  <div><dt>Model</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
+</dl>
+<p>It is not a requirement: it is where I tried the steps. These programs exist for Windows and macOS too, where the installation commands are different. For those, follow the official instructions for <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a>.</p>
+</section>
+<section class="lab-section" id="steps" aria-labelledby="steps-title">
+<h2 id="steps-title">The steps</h2>
+<ol class="lab-steps">
+<li>
+<div>
+<h3>Prepare a made-up text</h3>
+<p>Save it as <code>sample.txt</code> in the Downloads folder. Put the awkward cases in, for example a surname on its own.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>Dear Dr Marlow,
+I am writing for my father, Edwin Harlow, who lives at 14 Linden Road, Leeds LS1 4AB.
+His National Insurance number is QQ 12 34 56 C.
+Mr Harlow has already spoken to your colleague Thomas.
+Our neighbour, the teacher at the school in Headingley, can confirm.</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Download the script</h3>
+<p>First it uses the rules, then it asks the model for a list of names and addresses. The script does the covering, not the model: that way the rest of the text stays identical.</p>
+</div>
+<div>
+<p><a class="lab-download" href="/downloads/ai-lab/redact.py" download>Download redact.py</a></p>
+<details class="lab-script"><summary>See the script code</summary><div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>import json, os, re, sys, urllib.request
+
+SERVER = os.environ.get("AI_SERVER", "http://localhost:8888/v1")
+KEY = os.environ.get("AI_KEY", "")
+
+def call(path, data=None):
+    request = urllib.request.Request(
+        SERVER + path,
+        data=json.dumps(data).encode() if data else None,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"},
+    )
+    return json.load(urllib.request.urlopen(request, timeout=600))
+
+text = open(sys.argv[1], encoding="utf-8").read()
+
+# 1. Data with a fixed shape can be found with a rule, without AI.
+rules = {
+    "EMAIL": r"[\w.+-]+@[\w-]+\.[\w.-]+\w",
+    "UK_NI_NUMBER": r"\b[A-Z]{2} ?\d{2} ?\d{2} ?\d{2} ?[A-D]\b",
+    "IBAN": r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b",
+    "PHONE": r"(?:\+44 ?|\b0)\d{4} ?\d{3} ?\d{3}\b",
+}
+for label, rule in rules.items():
+    text = re.sub(rule, f"[{label}]", text)
+
+# 2. The model looks for names and addresses, and only has to list them.
+question = (
+    "List all the personal names and addresses in the text. "
+    "Write one per line, copied exactly as it is, and add nothing else.\n\n" + text
+)
+answer = call("/chat/completions", {
+    "model": call("/models")["data"][0]["id"],
+    "messages": [{"role": "user", "content": question}],
+    "temperature": 0,
+    "chat_template_kwargs": {"enable_thinking": False},
+})["choices"][0]["message"]["content"]
+
+# 3. The script does the replacing, so the rest of the text does not change.
+found = {line.strip(" -*•\t") for line in answer.splitlines() if "[" not in line}
+# Cover the surname on its own too: "Edwin Harlow" may later become "Harlow".
+found |= {word for item in found for word in re.findall(r"[A-Z]\w{3,}", item)}
+for item in sorted(found, key=len, reverse=True):
+    if len(item) &gt; 2 and item in text:
+        text = text.replace(item, "[HIDDEN]")
+        print("Covered:", item, file=sys.stderr)
+
+print(text)</code></pre></div></details>
+</div>
+</li>
+<li>
+<div>
+<h3>Run it</h3>
+<p>The original file does not change. The result goes to <code>covered.txt</code>, while the terminal shows the list of what it covered.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~/Downloads
+python3 redact.py sample.txt &gt; covered.txt</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Read it again, looking for what is missing</h3>
+<p>Do not look at the covered parts. Read the rest and ask yourself: can you still tell who this is? Cover what is left by hand.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>Dear [HIDDEN],
+I am writing for my father, [HIDDEN], who lives at [HIDDEN].
+His National Insurance number is [UK_NI_NUMBER].
+Mr [HIDDEN] has already spoken to your colleague [HIDDEN].
+Our neighbour, the teacher at the school in [HIDDEN], can confirm.</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>With a PDF, extract the text first</h3>
+<p>The script reads only text files. Share the covered text, not the PDF with black boxes on top: the words are often still underneath and can be copied.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>sudo apt install poppler-utils
+pdftotext document.pdf document.txt</code></pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section class="lab-section" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">How it went for me</h2>
+<p>I tried the script with a made-up nine-line letter, on my laptop, with Qwen3.5 4B. It takes about 6 seconds.</p>
+<dl class="project-record">
+  <div><dt>National Insurance number, IBAN, phone, email</dt><dd>All covered by the rules</dd></div>
+  <div><dt>Full names and address</dt><dd>All found by the model</dd></div>
+  <div><dt>A surname on its own, like “Mr Harlow”</dt><dd>Missed on the first try</dd></div>
+  <div><dt>“The teacher at the school in Headingley”</dt><dd>Left readable</dd></div>
+</dl>
+<p>I fixed the first mistake. The model had found the full name, but not the surname on its own a few lines further down. Now the script covers that too.</p>
+<p>The second is harder. There is no name there, yet everyone in the area knows who it is. That is why reading it again is not a tip: it is part of the guide.</p>
+</section>
+<section class="lab-section" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Where it goes wrong</h2>
+<ul>
+  <li>It is not consistent. In the long letter it left “Headingley” readable, in the short one in this guide it covered it. With long or messy texts it can miss more.</li>
+  <li>The rules in this version are for UK data. It does not look for number plates or case numbers.</li>
+  <li>Sometimes it covers too much, for example a word identical to a surname.</li>
+</ul>
+</section>
+<section class="lab-section" id="next" aria-labelledby="next-title">
+<h2 id="next-title">From here on</h2>
+<p>Try five made-up texts similar to yours and note each time what got through. If the same kind of data is always missed, add a rule to the script, next to the IBAN one.</p>
+<p>That is exactly my next step: more texts and a count of the mistakes, instead of a single test.</p>
+</section>
+</div>
+      </div>
+      <nav class="related-links" aria-labelledby="related-links-title">
+        <h2 id="related-links-title">Read more</h2>
+        <ul>
+          <li><a href="/tutorials/ai-literacy/#privacy-security">Privacy and security</a><span>What to check before giving data to a model.</span></li>
+          <li><a href="/tutorials/ai-literacy/#cloud-local">Local and cloud models</a><span>Where what you write ends up.</span></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+</body>
+
+</html>

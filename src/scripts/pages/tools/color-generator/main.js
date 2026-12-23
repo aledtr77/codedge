@@ -2,6 +2,7 @@ import "@/styles/components/main.css";
 import "@/styles/components/navbar.css";
 import "@/styles/components/footer.css";
 import "@/styles/components/button.css";
+import "@/styles/components/related-links.css";
 import "@/styles/components/tooltip.css"; // needed by the integrated tooltips
 import "@fortawesome/fontawesome-free/css/all.min.css";
 

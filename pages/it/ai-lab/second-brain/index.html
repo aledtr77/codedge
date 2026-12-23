@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it" data-page-ready="false">
+
+<head>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-v12-latin.woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/critical.css" />
+<title>Second Brain | AI Lab | Codedge</title>
+  <meta name="description"
+    content="Appunti in file di testo con Obsidian e un piccolo script che risponde alle domande citando la nota. Guida passo per passo, con prove e limiti.">
+  <link rel="canonical" href="https://codedge.it/it/ai-lab/second-brain/">
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CODEDGE" />
+  <meta property="og:title" content="Second Brain | AI Lab | Codedge" />
+  <meta property="og:description" content="Appunti in file di testo con Obsidian e un piccolo script che risponde alle domande citando la nota. Guida passo per passo, con prove e limiti." />
+  <meta property="og:url" content="https://codedge.it/it/ai-lab/second-brain/" />
+  <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Anteprima CODEDGE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Second Brain | AI Lab | Codedge" />
+  <meta name="twitter:description" content="Appunti in file di testo con Obsidian e un piccolo script che risponde alle domande citando la nota. Guida passo per passo, con prove e limiti." />
+  <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+
+  <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/favicon-16.png?v=4" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-512.png" sizes="512x512" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/icons/favicon-mask.svg?v=2" color="#00A8FF" />
+  <meta name="theme-color" content="#00A8FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Navigazione principale">
+      <!-- Stub: la navbar servita viene interamente sostituita da src/partials/navbar.html
+           (staticNavbarHtmlPlugin, vite.config.js). Da qui viene estratto solo il titolo. -->
+      <span class="navbar-title resize-text">Second Brain</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+      <div class="lab-hero">
+        <div>
+          <p class="section-kicker"><a href="/it/ai-lab/">AI Lab</a></p>
+          <h1 id="ai-lab-title">Second Brain</h1>
+          <p class="shop-lead">Una cartella di appunti in semplici file di testo, e un piccolo script per farle domande. Ti risponde e ti dice da quale nota ha preso la risposta.</p>
+          <p>È la mia piccola esperienza, non la soluzione migliore in assoluto. Funziona, è semplice e puoi rifarla.</p>
+        </div>
+        <figure class="lab-figure">
+          <img src="/images/ai-lab/second-brain-836.webp" srcset="/images/ai-lab/second-brain-836.webp 836w, /images/ai-lab/second-brain-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Grafo di note collegate tra loro, con gruppi di punti viola e azzurri" width="1672" height="941" decoding="async">
+          <figcaption>Immagine illustrativa: non è una schermata del progetto.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-guide">
+<aside class="lab-aside" aria-labelledby="brief-title">
+<h2 id="brief-title">In breve</h2>
+<dl class="project-record project-record--stacked">
+  <div><dt>Alla fine avrai</dt><dd>Una cartella di appunti a cui puoi fare domande</dd></div>
+  <div><dt>Programmi</dt><dd>Obsidian e un modello locale</dd></div>
+  <div><dt>Prima</dt><dd>Segui la guida <a href="/it/ai-lab/ai-locale/">AI locale</a>, ti serve dal passaggio 6</dd></div>
+  <div><dt>Costo</dt><dd>Nessuno</dd></div>
+</dl>
+<nav aria-labelledby="toc-title">
+<h2 id="toc-title">In questa pagina</h2>
+<ul>
+<li><a href="#problem">Il problema</a></li>
+<li><a href="#needs">Che cosa serve</a></li>
+<li><a href="#steps">I passaggi</a></li>
+<li><a href="#experience">Com’è andata a me</a></li>
+<li><a href="#limits">Dove sbaglia</a></li>
+<li><a href="#next">Da qui in avanti</a></li>
+</ul>
+</nav>
+</aside>
+<div class="lab-body">
+<section class="lab-section" id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">Il problema</h2>
+<p>Ti segni una cosa sul telefono, una in una mail, una su un foglio. Tre mesi dopo ricordi di averla scritta, ma non dove.</p>
+<p>Il trucco è noioso e funziona: un posto solo. L’AI arriva dopo, e serve a ritrovare le cose, non a scriverle al posto tuo.</p>
+</section>
+<section class="lab-section" id="needs" aria-labelledby="needs-title">
+<h2 id="needs-title">Che cosa serve</h2>
+<ul>
+  <li>Memoria: per scrivere e ritrovare le note con Obsidian basta un computer qualsiasi. Per fare domande con lo script serve anche il modello, quindi vale quanto scritto in <a href="/it/ai-lab/ai-locale/#needs">AI locale</a>: almeno 16 GB, meglio 32.</li>
+  <li>Obsidian, un programma gratuito che scrive normali file di testo in una cartella. Se un giorno lo togli, gli appunti restano.</li>
+  <li>Python 3, il programma che esegue lo script.</li>
+  <li>Il modello della guida <a href="/it/ai-lab/ai-locale/">AI locale</a>, solo per fare domande agli appunti.</li>
+</ul>
+<h3>Ambiente di implementazione utilizzato</h3>
+<dl class="project-record">
+  <div><dt>Sistema</dt><dd>Linux Mint 22.3</dd></div>
+  <div><dt>Computer</dt><dd>Portatile con Intel Core Ultra 5 225H, 32 GB di memoria, grafica integrata</dd></div>
+  <div><dt>Programmi</dt><dd>Obsidian 1.16, Python 3.12.3</dd></div>
+  <div><dt>Modello</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
+</dl>
+<p>Non è un requisito: è dove ho provato i passaggi. Questi programmi esistono anche per Windows e macOS, dove cambiano i comandi di installazione. Per quelli segui le istruzioni ufficiali di <a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">Obsidian</a>.</p>
+</section>
+<section class="lab-section" id="steps" aria-labelledby="steps-title">
+<h2 id="steps-title">I passaggi</h2>
+<ol class="lab-steps">
+<li>
+<div>
+<h3>Installa Obsidian</h3>
+<p>Lo trovi anche nel Gestore applicazioni. Da terminale è una riga.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>flatpak install flathub md.obsidian.Obsidian</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Crea una cartella sola</h3>
+<p>Apri Obsidian, crea un nuovo vault e chiamalo «Note», nella tua cartella personale. Un vault è solo una cartella: la puoi aprire anche dal file manager.</p>
+</div>
+</li>
+<li>
+<div>
+<h3>Dividila in tre, non di più</h3>
+<p>In «Da sistemare» butti tutto al volo. In «Appunti» sposti quello che vale la pena tenere. In «Archivio» finisce ciò che è chiuso. Con venti cartelle passeresti il tempo a scegliere quella giusta.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>mkdir -p ~/Note/{"Da sistemare",Appunti,Archivio}</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Scrivi una nota per argomento</h3>
+<p>Il titolo è la parola che cercherai. «Lavatrice» si ritrova, «Nota 14 maggio» no.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code># Lavatrice
+
+Comprata il 14 maggio 2025.
+Garanzia di due anni, scade il 14 maggio 2027.
+Lo scontrino è nella busta blu.</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Collega le note tra loro</h3>
+<p>Scrivi il titolo di un’altra nota tra doppie parentesi quadre e diventa un link. Fallo solo quando ti viene naturale. Prima di andare avanti scrivi almeno dieci note vere.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Lo scontrino è insieme agli altri: [[Busta blu]]</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Scarica lo script e fai una domanda</h3>
+<p>Avvia Unsloth e carica il modello. Lo script cerca le note con le parole della domanda, ne passa al massimo quattro al modello e ti dice quali ha letto. Non modifica niente.</p>
+</div>
+<div>
+<p><a class="lab-download" href="/downloads/ai-lab/chiedi.py" download>Scarica chiedi.py</a></p>
+<details class="lab-script"><summary>Guarda il codice dello script</summary><div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>import json, os, re, sys, urllib.request
+from pathlib import Path
+
+SERVER = os.environ.get("AI_SERVER", "http://localhost:8888/v1")
+CHIAVE = os.environ.get("AI_KEY", "")
+
+def chiama(percorso, dati=None):
+    richiesta = urllib.request.Request(
+        SERVER + percorso,
+        data=json.dumps(dati).encode() if dati else None,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {CHIAVE}"},
+    )
+    return json.load(urllib.request.urlopen(richiesta, timeout=600))
+
+cartella, domanda = Path(sys.argv[1]).expanduser(), sys.argv[2]
+
+# 1. Cerca le note che contengono le parole della domanda.
+parole = {p for p in re.findall(r"\w+", domanda.lower()) if len(p) &gt; 3}
+punteggi = []
+for nota in cartella.rglob("*.md"):
+    testo = nota.read_text(encoding="utf-8")
+    trovate = sum(p in (nota.stem + " " + testo).lower() for p in parole)
+    if trovate:
+        punteggi.append((trovate, nota.name, testo[:3000]))
+migliori = sorted(punteggi, reverse=True)[:4]
+if not migliori:
+    sys.exit("Nessuna nota contiene queste parole. Prova a scriverle in un altro modo.")
+
+# 2. Passa al modello solo quelle note, con il nome del file.
+note = "\n\n".join(f"### {nome}\n{testo}" for _, nome, testo in migliori)
+risposta = chiama("/chat/completions", {
+    "model": chiama("/models")["data"][0]["id"],
+    "messages": [{"role": "user", "content":
+        "Rispondi in breve usando solo queste note e indica il nome del file da cui "
+        f"prendi la risposta. Se la risposta non c'è, scrivi «Non lo trovo nelle note».\n\n{note}\n\nDomanda: {domanda}"}],
+    "temperature": 0,
+    "chat_template_kwargs": {"enable_thinking": False},
+})["choices"][0]["message"]["content"]
+
+print(risposta)
+print("\nNote lette:", ", ".join(nome for _, nome, _ in migliori))</code></pre></div></details>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~/Scaricati
+python3 chiedi.py ~/Note "Quando scade la garanzia della lavatrice?"</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Una volta alla settimana, svuota «Da sistemare»</h3>
+<p>Dieci minuti: tieni, sposta o butta. Poi copia la cartella «Note» su una chiavetta. È tutta lì, quindi la copia è semplice.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cp -r ~/Note /percorso/della/chiavetta/</code></pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section class="lab-section" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">Com’è andata a me</h2>
+<p>Ho provato lo script con quattro note inventate e il modello Qwen3.5 4B, sul mio portatile. Ogni risposta ha richiesto tra 5 e 8 secondi.</p>
+<dl class="project-record">
+  <div><dt>Quando scade la garanzia della lavatrice?</dt><dd>Giusta: 14 maggio 2027, con il nome della nota</dd></div>
+  <div><dt>Chi consegna le foto del sito?</dt><dd>Giusta: Luca, con il nome della nota</dd></div>
+  <div><dt>Quanto costa la lavatrice?</dt><dd>Giusta: «Non lo trovo nelle note»</dd></div>
+  <div><dt>Quale elettrodomestico ho comprato?</dt><dd>Niente: nella nota c’è scritto «lavatrice»</dd></div>
+</dl>
+<p>La risposta che mi è piaciuta di più è la terza. Il prezzo non c’era e il modello lo ha detto, invece di inventarlo.</p>
+</section>
+<section class="lab-section" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Dove sbaglia</h2>
+<ul>
+  <li>Cerca le parole, non il significato. Se la nota dice «lavatrice» e chiedi «elettrodomestico», non trova nulla.</li>
+  <li>Legge solo l’inizio delle note molto lunghe, circa una pagina. Meglio note corte.</li>
+  <li>La risposta può essere sbagliata. Apri la nota che ti indica e controlla, ci vuole un attimo.</li>
+</ul>
+</section>
+<section class="lab-section" id="next" aria-labelledby="next-title">
+<h2 id="next-title">Da qui in avanti</h2>
+<p>Usalo per un mese prima di aggiungere altro. Se ti capita spesso di non trovare una nota per colpa di una parola diversa, il passo successivo è la <a href="/it/tutorial/abc-ai/#embeddings">ricerca per significato</a>.</p>
+<p>A me resta da collegare gli appunti all’<a href="/it/ai-lab/archivio-documentale/">archivio dei documenti</a>. Non l’ho ancora fatto.</p>
+</section>
+</div>
+      </div>
+      <nav class="related-links" aria-labelledby="related-links-title">
+        <h2 id="related-links-title">Per approfondire</h2>
+        <ul>
+          <li><a href="/it/tutorial/abc-ai/#second-brain">Un archivio personale sul computer</a><span>Dalla domanda alla nota originale, passo per passo.</span></li>
+          <li><a href="/it/tutorial/abc-ai/#rag">Che cos’è il RAG</a><span>Come un modello risponde partendo dai tuoi documenti.</span></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+</body>
+
+</html>

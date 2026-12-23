@@ -1,7 +1,7 @@
 # CODEDGE
 
 [![lint · tests · build · browser](https://img.shields.io/github/actions/workflow/status/aledtr77/codedge/deploy.yml?branch=main&label=lint%20%C2%B7%20tests%20%C2%B7%20build%20%C2%B7%20browser)](https://github.com/aledtr77/codedge/actions/workflows/deploy.yml)
-[![341 tests](https://img.shields.io/badge/tests-341%20(Vitest)-3fb950)](tests/)
+[![368 tests](https://img.shields.io/badge/tests-368%20(Vitest)-3fb950)](tests/)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-0969da)](LICENSE)
 
 Source of **[codedge.it](https://codedge.it)** — a bilingual front-end learning
@@ -33,7 +33,12 @@ corrections are welcome through the repository issue tracker.
   generators, an image compressor, a palette extractor
 - **UI components** — four components with the full commented source, plus a snippet
   library ready to paste
-- **Templates** — live demos of the portfolio projects
+- **Portfolio** — working apps and tools first (GymLog, Palette Extractor, Tallero, Mirror
+  Time), each with its goal, technology, checks and known limits; website and template
+  demos are kept apart
+- **AI Lab** — four step-by-step guides to local AI on an ordinary computer: a first local
+  model, notes you can question, a document archive and a text anonymiser, with what worked
+  and what did not
 
 ## How it's built
 
@@ -62,7 +67,7 @@ A few things worth pointing at, because they show what the project currently ver
   if the language lever stops swapping in place, or if the palette extractor and
   the glossary search stop doing their one job. Every one of those got past a
   green build once already.
-- **Accessibility is checked, not asserted.** All 80 paired pages, in the browser, on
+- **Accessibility is checked, not asserted.** All 90 paired pages, in the browser, on
   every push: contrast against the background actually painted behind the text,
   a name on every control, a label on every field, one h1 and one main, no
   skipped heading levels. It went in on 6 August 2026 and found four things on
@@ -107,6 +112,28 @@ The Services pages are temporarily suspended through `SUSPENDED_ROUTES` in
 `src/i18n/routes.mjs`. Their sources remain in `pages/`, but the build and sitemap
 exclude them and their URLs redirect to Contact with a 302. To restore them,
 remove the suspension entries and restore their navigation and internal links.
+
+## Writing in AI Lab
+
+Each project is a guide a beginner can follow to the end. It has a page under
+`pages/it/ai-lab/` and its English twin under `pages/en/ai-lab/`, with the same block
+structure and six sections in a fixed order: `problem`, `needs`, `steps`, `experience`,
+`limits`, `next`.
+
+- **Steps:** simple commands that work, checked against the official documentation.
+- **Experience:** only what was really tried, with the computer and the number of tests.
+- **Scripts:** they live in `public/downloads/ai-lab/`, one per language, and need only
+  Python. The page shows the same code: when you change one, change the other.
+- **Add a project:** copy a project page, add the route pair to `src/i18n/routes.mjs` and a
+  card to both indexes.
+- **Images:** `public/images/ai-lab/` holds each picture at 836 and 1672 px wide. Keep the
+  "illustrative" captions until a real screenshot replaces the picture.
+
+`tests/ai-lab.test.js` checks these rules. Finish with `npm run i18n:sync` and
+`npm run verify`.
+
+`project-record` and `related-links` are shared components in `src/styles/components/`,
+used by the portfolio and tool pages too.
 
 ## Codebase knowledge graph
 

@@ -36,6 +36,9 @@ const RESET = '\x1b[0m';
 const PAGES = [
   '/',
   '/it/',
+  '/ai-lab/',
+  '/ai-lab/local-anonymisation/',
+  '/it/portfolio/',
   '/resources/css-glossary/',
   '/tools/palette-extractor/',
   '/tutorials/git-without-panic/',

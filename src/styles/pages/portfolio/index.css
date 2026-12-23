@@ -44,6 +44,15 @@
   text-align-last: center !important;
 }
 
+.portfolio-group-title {
+  max-width: var(--shop-content-width);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 1.25rem;
+  color: #fff;
+  font-family: var(--heading-font);
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.2;
+}
+
 .portfolio-paths {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -60,6 +69,7 @@
   border: 1px solid var(--shop-line);
   border-radius: 22px;
   background: rgba(10, 24, 42, 0.8);
+  scroll-margin-top: 7rem;
 }
 
 .portfolio-path-media {
@@ -93,7 +103,6 @@
 .portfolio-path--project {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  scroll-margin-top: 7rem;
 }
 
 .portfolio-path--project .portfolio-path-media {
@@ -114,7 +123,7 @@
   padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-.portfolio-path h2,
+.portfolio-path :is(h2, h3),
 .tallero-details h2 {
   margin: 0;
   color: #fff;
@@ -360,6 +369,15 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+.portfolio-path .shop-card-meta {
+  margin-top: 0;
+}
+
+.portfolio-path-content .project-record + .portfolio-actions,
+.portfolio-path-content .shop-card-meta + .portfolio-actions {
+  margin-top: 1.25rem;
 }
 
 .portfolio-pwa-layout .portfolio-intro {

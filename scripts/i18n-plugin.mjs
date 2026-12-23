@@ -61,7 +61,8 @@ const NAV_HREFS = {
     TOOLS_HREF: '/it/strumenti/',
     COMPONENTS_HREF: '/it/componenti-ui/',
     TUTORIALS_HREF: '/it/tutorial/',
-    TEMPLATES_HREF: '/it/portfolio/'
+    TEMPLATES_HREF: '/it/portfolio/',
+    AI_LAB_HREF: '/it/ai-lab/'
   },
   en: {
     HOME_HREF: '/',
@@ -69,7 +70,8 @@ const NAV_HREFS = {
     TOOLS_HREF: '/tools/',
     COMPONENTS_HREF: '/ui-components/',
     TUTORIALS_HREF: '/tutorials/',
-    TEMPLATES_HREF: '/portfolio/'
+    TEMPLATES_HREF: '/portfolio/',
+    AI_LAB_HREF: '/ai-lab/'
   }
 };
 
@@ -132,6 +134,7 @@ function navbarTokens(route, lang) {
     NAV_COMPONENTS: s['nav.uiComponents'],
     NAV_TUTORIALS: s['nav.tutorials'],
     NAV_TEMPLATES: s['nav.templates'],
+    NAV_AI_LAB: s['nav.aiLab'],
     SWITCH_HREF: twin || fallbackHome,
     SWITCH_LANG: other,
     SWITCH_LABEL: s['nav.switchLabel'],

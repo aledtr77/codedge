@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it" data-page-ready="false">
+
+<head>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-v12-latin.woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/critical.css" />
+<title>Archivio documentale intelligente | AI Lab | Codedge</title>
+  <meta name="description"
+    content="Ricevute e bollette in Paperless-ngx sul tuo computer, passo per passo: installazione con Docker, etichette automatiche, domande a un modello locale.">
+  <link rel="canonical" href="https://codedge.it/it/ai-lab/archivio-documentale/">
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CODEDGE" />
+  <meta property="og:title" content="Archivio documentale intelligente | AI Lab | Codedge" />
+  <meta property="og:description" content="Ricevute e bollette in Paperless-ngx sul tuo computer, passo per passo: installazione con Docker, etichette automatiche, domande a un modello locale." />
+  <meta property="og:url" content="https://codedge.it/it/ai-lab/archivio-documentale/" />
+  <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Anteprima CODEDGE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Archivio documentale intelligente | AI Lab | Codedge" />
+  <meta name="twitter:description" content="Ricevute e bollette in Paperless-ngx sul tuo computer, passo per passo: installazione con Docker, etichette automatiche, domande a un modello locale." />
+  <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+
+  <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/favicon-16.png?v=4" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-512.png" sizes="512x512" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/icons/favicon-mask.svg?v=2" color="#00A8FF" />
+  <meta name="theme-color" content="#00A8FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Navigazione principale">
+      <!-- Stub: la navbar servita viene interamente sostituita da src/partials/navbar.html
+           (staticNavbarHtmlPlugin, vite.config.js). Da qui viene estratto solo il titolo. -->
+      <span class="navbar-title resize-text">Archivio documentale intelligente</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+      <div class="lab-hero">
+        <div>
+          <p class="section-kicker"><a href="/it/ai-lab/">AI Lab</a></p>
+          <h1 id="ai-lab-title">Archivio documentale intelligente</h1>
+          <p class="shop-lead">Ricevute, bollette e garanzie passano dal cassetto a un archivio in cui puoi cercare. Trova le parole anche dentro le scansioni, e i documenti restano sul tuo computer.</p>
+          <p>È la mia piccola esperienza, non la soluzione migliore in assoluto. Funziona, è semplice e puoi rifarla.</p>
+        </div>
+        <figure class="lab-figure">
+          <img src="/images/ai-lab/document-archive-836.webp" srcset="/images/ai-lab/document-archive-836.webp 836w, /images/ai-lab/document-archive-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Archivio digitale con miniature di documenti, etichette e dati letti da una fattura" width="1672" height="941" decoding="async">
+          <figcaption>Immagine illustrativa: non è una schermata del progetto.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-guide">
+<aside class="lab-aside" aria-labelledby="brief-title">
+<h2 id="brief-title">In breve</h2>
+<dl class="project-record project-record--stacked">
+  <div><dt>Alla fine avrai</dt><dd>Un archivio in cui cerchi dentro le scansioni</dd></div>
+  <div><dt>Programmi</dt><dd>Docker e Paperless-ngx</dd></div>
+  <div><dt>Facoltativo</dt><dd>Il modello della guida <a href="/it/ai-lab/ai-locale/">AI locale</a></dd></div>
+  <div><dt>Costo</dt><dd>Nessuno</dd></div>
+</dl>
+<nav aria-labelledby="toc-title">
+<h2 id="toc-title">In questa pagina</h2>
+<ul>
+<li><a href="#problem">Il problema</a></li>
+<li><a href="#needs">Che cosa serve</a></li>
+<li><a href="#steps">I passaggi</a></li>
+<li><a href="#experience">Com’è andata a me</a></li>
+<li><a href="#limits">Dove sbaglia</a></li>
+<li><a href="#next">Da qui in avanti</a></li>
+</ul>
+</nav>
+</aside>
+<div class="lab-body">
+<section class="lab-section" id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">Il problema</h2>
+<p>La lavatrice si rompe e la ricevuta è «da qualche parte». Magari è una foto sul telefono, magari un PDF in una mail.</p>
+<p>Paperless-ngx raccoglie tutto in un posto e legge anche le scansioni. Così cerchi «lavatrice» e trovi la ricevuta, anche se il file si chiama scan_0043.pdf.</p>
+</section>
+<section class="lab-section" id="needs" aria-labelledby="needs-title">
+<h2 id="needs-title">Che cosa serve</h2>
+<ul>
+  <li>Memoria: Paperless da solo è leggero, sul mio computer a riposo occupa circa 1 GB. Mentre legge le scansioni ne usa di più. Il modello è facoltativo: se lo vuoi, conta anche la memoria di <a href="/it/ai-lab/ai-locale/#needs">AI locale</a>.</li>
+  <li>Spazio su disco: circa 4,5 GB per i programmi, più i tuoi documenti.</li>
+  <li>Docker, il programma che fa girare Paperless senza installare i pezzi uno a uno.</li>
+  <li>Cinque documenti per iniziare. Resisti alla tentazione di caricarne duecento.</li>
+  <li>Uno scanner, oppure la fotocamera del telefono e un po’ di luce.</li>
+</ul>
+<h3>Ambiente di implementazione utilizzato</h3>
+<dl class="project-record">
+  <div><dt>Sistema</dt><dd>Linux Mint 22.3</dd></div>
+  <div><dt>Computer</dt><dd>Portatile con Intel Core Ultra 5 225H, 32 GB di memoria, grafica integrata</dd></div>
+  <div><dt>Programmi</dt><dd>Docker 29.1, Paperless-ngx 3.6</dd></div>
+</dl>
+<p>Non è un requisito: è dove ho provato i passaggi. Questi programmi esistono anche per Windows e macOS, dove cambiano i comandi di installazione. Per quelli segui le istruzioni ufficiali di <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener noreferrer">Docker</a> e <a href="https://docs.paperless-ngx.com/setup/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a>.</p>
+</section>
+<section class="lab-section" id="steps" aria-labelledby="steps-title">
+<h2 id="steps-title">I passaggi</h2>
+<ol class="lab-steps">
+<li>
+<div>
+<h3>Installa Docker</h3>
+<p>Con il terzo comando puoi usarlo senza scrivere sempre «sudo». Dopo esci dalla sessione e rientra, altrimenti non ha effetto.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>sudo apt update
+sudo apt install docker.io docker-compose-v2
+sudo usermod -aG docker $USER</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Avvia l’installazione di Paperless</h3>
+<p>È lo script ufficiale: ti fa qualche domanda e prepara tutto. Lancialo dalla tua cartella personale.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~
+bash -c "$(curl -sSL https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/install-paperless-ngx.sh)"</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Rispondi alle domande</h3>
+<p>Quasi sempre basta Invio. Queste sono le due da cambiare, più il nome utente e la password alla fine. La lingua è importante: con quella sbagliata le lettere accentate vengono lette male.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Current time zone:  Europe/Rome
+OCR language:       ita+eng</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Chiudilo dentro il tuo computer</h3>
+<p>Di solito Paperless risponde anche agli altri dispositivi della rete di casa. Apri il file <code>docker-compose.yml</code> nella cartella <code>paperless-ngx</code>, trova la riga <code>"8000:8000"</code> e cambiala così. Poi riavvia.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>- "127.0.0.1:8000:8000"</code></pre></div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~/paperless-ngx
+docker compose up -d</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Carica cinque documenti</h3>
+<p>Vai su <code>http://127.0.0.1:8000</code>, entra e trascina i file nella pagina. Aspetta che finisca, poi cerca una parola che sai essere scritta in una scansione. Se la trova, il più è fatto.</p>
+</div>
+</li>
+<li>
+<div>
+<h3>Crea poche etichette</h3>
+<p>Per esempio «Garanzie», «Bollette» e «Casa». Come tipo di corrispondenza lascia «Automatico», poi assegnale tu ai primi documenti. Paperless guarda come fai e, con un po’ di esempi, inizia a proporle da solo. Ricontrolla una volta all’ora, quindi non subito.</p>
+</div>
+</li>
+<li>
+<div>
+<h3>Fai una domanda a un documento</h3>
+<p>Apri un documento, vai sul testo letto dalla scansione e copialo nella chat di Unsloth insieme a questa richiesta. È un copia e incolla, niente di automatico, ma il documento non esce dal computer.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Da questo testo copia: negozio, data, importo, durata della garanzia.
+Se un dato non c’è, scrivi «non c’è».</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Fai subito una copia di sicurezza</h3>
+<p>Il comando esporta documenti ed etichette nella cartella <code>export</code>. Copiala su un disco esterno. Per ora tieni anche la carta.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~/paperless-ngx
+docker compose exec -T webserver document_exporter ../export</code></pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section class="lab-section" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">Com’è andata a me</h2>
+<p>Sul mio portatile Paperless gira così, con Docker, ed è raggiungibile solo dal computer stesso.</p>
+<dl class="project-record">
+  <div><dt>Versione</dt><dd>Paperless-ngx 3.6</dd></div>
+  <div><dt>Lingua delle scansioni</dt><dd>Italiano e inglese</dd></div>
+  <div><dt>Accesso</dt><dd>Solo da 127.0.0.1</dd></div>
+  <div><dt>In più</dt><dd>Tika e Gotenberg, per leggere anche i file di Office</dd></div>
+</dl>
+<p>Se riparti da zero, Tika e Gotenberg puoi lasciarli stare: per PDF e foto non servono. Lo script te lo chiede e la risposta predefinita è «no».</p>
+<p>Non ho ancora contato quante etichette automatiche sono giuste e quante no. Quando lo avrò fatto, lo scriverò qui.</p>
+</section>
+<section class="lab-section" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Dove sbaglia</h2>
+<ul>
+  <li>La lettura delle scansioni sbaglia. Un 6 può diventare un 8, e l’importo cambia. Prima di usare una cifra guarda l’immagine.</li>
+  <li>Le etichette automatiche hanno bisogno di esempi. Con cinque documenti non aspettarti niente.</li>
+  <li>Una foto storta e scura si legge male. Rifarla costa meno che correggerla.</li>
+</ul>
+</section>
+<section class="lab-section" id="next" aria-labelledby="next-title">
+<h2 id="next-title">Da qui in avanti</h2>
+<p>Aggiungi i documenti quando ti passano in mano, non tutti insieme. Tra un mese avrai quelli che servono davvero.</p>
+<p>Le versioni recenti di Paperless possono anche collegarsi da sole a un modello AI, per suggerire titoli ed etichette. È il passo che viene dopo. Se lo provi, controlla che il modello sia locale: il testo dei documenti va a lui.</p>
+</section>
+</div>
+      </div>
+      <nav class="related-links" aria-labelledby="related-links-title">
+        <h2 id="related-links-title">Per approfondire</h2>
+        <ul>
+          <li><a href="/it/tutorial/abc-ai/#second-brain">Un archivio personale sul computer</a><span>L’esempio della ricevuta della lavatrice.</span></li>
+          <li><a href="/it/tutorial/abc-ai/#embeddings">Cercare per significato</a><span>Perché puoi trovare un documento senza usare le sue parole.</span></li>
+          <li><a href="/it/tutorial/abc-ai/#privacy-security">Privacy e sicurezza</a><span>Che cosa controllare prima di affidare dati a un modello.</span></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+</body>
+
+</html>

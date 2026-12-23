@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-page-ready="false">
+
+<head>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-v12-latin.woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/critical.css" />
+<title>Local AI on everyday hardware | AI Lab | Codedge</title>
+  <meta name="description"
+    content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on an ordinary laptop.">
+  <link rel="canonical" href="https://codedge.it/ai-lab/local-ai/">
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CODEDGE" />
+  <meta property="og:title" content="Local AI on everyday hardware | AI Lab | Codedge" />
+  <meta property="og:description" content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on an ordinary laptop." />
+  <meta property="og:url" content="https://codedge.it/ai-lab/local-ai/" />
+  <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CODEDGE preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Local AI on everyday hardware | AI Lab | Codedge" />
+  <meta name="twitter:description" content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on an ordinary laptop." />
+  <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+
+  <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/favicon-16.png?v=4" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-512.png" sizes="512x512" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/icons/favicon-mask.svg?v=2" color="#00A8FF" />
+  <meta name="theme-color" content="#00A8FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <!-- Stub: the navbar served here is replaced wholesale by src/partials/navbar.html
+           (chromeI18nPlugin, scripts/i18n-plugin.mjs). Only the title is taken from this. -->
+      <span class="navbar-title resize-text">Local AI on everyday hardware</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+      <div class="lab-hero">
+        <div>
+          <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
+          <h1 id="ai-lab-title">Local AI on everyday hardware</h1>
+          <p class="shop-lead">You install an AI model on your computer and talk to it even without the internet. It is the starting point, with the speed I measured on an ordinary laptop.</p>
+          <p>This is my small experience, not the best solution there is. It works, it is simple and you can repeat it.</p>
+        </div>
+        <figure class="lab-figure">
+          <img src="/images/ai-lab/local-ai-836.webp" srcset="/images/ai-lab/local-ai-836.webp 836w, /images/ai-lab/local-ai-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Desktop with a code editor, a chat with a model, terminals and memory use" width="1672" height="941" decoding="async">
+          <figcaption>Illustrative image: it is not a screenshot of the project.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-guide">
+<aside class="lab-aside" aria-labelledby="brief-title">
+<h2 id="brief-title">In short</h2>
+<dl class="project-record project-record--stacked">
+  <div><dt>What you get</dt><dd>An AI chat that works without the internet too</dd></div>
+  <div><dt>Program</dt><dd>Unsloth Studio, which uses llama.cpp</dd></div>
+  <div><dt>Environment used</dt><dd>Linux Mint, 32 GB of memory, no dedicated graphics card</dd></div>
+  <div><dt>Cost</dt><dd>None</dd></div>
+</dl>
+<nav aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li><a href="#problem">The problem</a></li>
+<li><a href="#needs">What you need</a></li>
+<li><a href="#steps">The steps</a></li>
+<li><a href="#experience">How it went for me</a></li>
+<li><a href="#limits">Where it goes wrong</a></li>
+<li><a href="#next">From here on</a></li>
+</ul>
+</nav>
+</aside>
+<div class="lab-body">
+<section class="lab-section" id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">The problem</h2>
+<p>When you write to an online chat, the text travels to someone else’s computer. For a recipe that is fine. For a bill or a medical report, maybe not.</p>
+<p>A local model works on your computer. It is less capable than the online ones, but it is often enough to summarise a page or find a date. It is also the base for the other three guides.</p>
+</section>
+<section class="lab-section" id="needs" aria-labelledby="needs-title">
+<h2 id="needs-title">What you need</h2>
+<ul>
+  <li>Memory: at least 16 GB, 32 is better. It depends on the model you load and how you use it: the bigger the model and the longer the text, the more memory you need. For large models 32 GB may not be enough.</li>
+  <li>Disk space: the file of the model I use weighs 2.7 GB.</li>
+  <li>A dedicated graphics card helps, but you do not need one here.</li>
+</ul>
+<h3>Implementation environment used</h3>
+<dl class="project-record">
+  <div><dt>System</dt><dd>Linux Mint 22.3</dd></div>
+  <div><dt>Computer</dt><dd>Laptop with Intel Core Ultra 5 225H, 32 GB of memory, integrated graphics</dd></div>
+  <div><dt>Programs</dt><dd>Unsloth Studio 2026.12</dd></div>
+  <div><dt>Model</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
+</dl>
+<p>It is not a requirement: it is where I tried the steps. These programs exist for Windows and macOS too, where the installation commands are different. For those, follow the official instructions for <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a>.</p>
+</section>
+<section class="lab-section" id="steps" aria-labelledby="steps-title">
+<h2 id="steps-title">The steps</h2>
+<ol class="lab-steps">
+<li>
+<div>
+<h3>See how much memory you have</h3>
+<p>Open the terminal and look at the “available” column. That is the space you can really use.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>free -h</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Install Unsloth Studio</h3>
+<p>The first command sets up the basic tools. The second installs the light version of Unsloth, which is for using models and not for training them.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>sudo apt install git curl cmake build-essential
+curl -fsSL https://unsloth.ai/install.sh | UNSLOTH_NO_TORCH=1 sh</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Start it</h3>
+<p>Open <code>http://127.0.0.1:8888</code> in the browser and choose a password. That 127.0.0.1 means “this computer”: others cannot get in.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>unsloth studio</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Download a model</h3>
+<p>In the chat press “Select model” at the top left and search for the name below. Among the versions choose Q4_K_M: it is compressed, takes less space and loses little.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>unsloth/Qwen3.5-4B-GGUF</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Try something you already know the answer to</h3>
+<p>Paste these lines and look at the three answers. The third matters most: the price is not in the text, so the model should tell you it does not know.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>The washing machine was bought on 14 May 2025.
+The warranty lasts two years.
+
+When was it bought?
+When does the warranty expire?
+How much did it cost?</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Go offline and try again</h3>
+<p>Turn off the Wi-Fi and ask another question. If it answers, the model really is working on your computer. To close everything go back to the terminal and press Ctrl+C.</p>
+</div>
+</li>
+<li>
+<div>
+<h3>Create a key for the other guides</h3>
+<p>The scripts that talk to the model need it. In Unsloth open “Settings”, then “API”, and create a key. Copy it straight away, because you see it only once. Then write it in the terminal like this:</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>export AI_KEY="sk-unsloth-your-key"</code></pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section class="lab-section" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">How it went for me</h2>
+<p>My laptop has an Intel Core Ultra 5 225H processor and integrated graphics. I measured the speed with Qwen3.5 4B, three times for each test.</p>
+<dl class="project-record">
+  <div><dt>With integrated graphics</dt><dd>About 11 tokens per second</dd></div>
+  <div><dt>Processor only</dt><dd>About 7 tokens per second</dd></div>
+  <div><dt>Loading the model</dt><dd>4 seconds</dd></div>
+  <div><dt>Memory used by the model</dt><dd>About 4 GB, 5 with room for long texts</dd></div>
+</dl>
+<p>The memory is for the model alone: the system, the browser and Unsloth come on top.</p>
+<p>A token is a small piece of a word. At 11 per second the answer forms as you read it: not lightning fast, but usable. For a whole page, though, you wait.</p>
+<p>The surprise was the integrated graphics: it is no gaming card, yet it runs one and a half times as fast as the processor alone. Unsloth uses it by itself.</p>
+</section>
+<section class="lab-section" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Where it goes wrong</h2>
+<ul>
+  <li>A small model knows less and sometimes makes things up. Give it the text to work on, instead of asking it for facts from memory.</li>
+  <li>If the computer suddenly slows down, the model does not fit in memory. Get a smaller one.</li>
+  <li>With long documents you wait longer. Better to give it only the part you need.</li>
+</ul>
+</section>
+<section class="lab-section" id="next" aria-labelledby="next-title">
+<h2 id="next-title">From here on</h2>
+<p>If you prefer the terminal, you can use llama.cpp on its own. The second command downloads the same model and opens a chat at <code>http://127.0.0.1:8080</code>.</p>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>curl -LsSf https://llama.app/install.sh | sh
+llama serve -hf unsloth/Qwen3.5-4B-GGUF:Q4_K_M</code></pre></div>
+<p>Once the chat answers, try the model on something of yours: your <a href="/ai-lab/second-brain/">notes</a> or a <a href="/ai-lab/local-anonymisation/">document to clean up</a>.</p>
+</section>
+</div>
+      </div>
+      <nav class="related-links" aria-labelledby="related-links-title">
+        <h2 id="related-links-title">Read more</h2>
+        <ul>
+          <li><a href="/tutorials/ai-literacy/#hardware">The computer you need</a><span>Memory and graphics card, explained calmly.</span></li>
+          <li><a href="/tutorials/ai-literacy/#quantization">Quantization</a><span>How a model gets lighter.</span></li>
+          <li><a href="/tutorials/ai-literacy/#inference-engines">The programs that run models</a><span>What llama.cpp is for.</span></li>
+          <li><a href="/tutorials/ai-literacy/#first-local-model">Your first local model</a><span>Where to start.</span></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+</body>
+
+</html>

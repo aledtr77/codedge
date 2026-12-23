@@ -2,6 +2,8 @@ import "@/styles/components/main.css";
 import "@/styles/components/navbar.css";
 import "@/styles/components/footer.css";
 import "@/styles/components/button.css";
+import "@/styles/components/project-record.css";
+import "@/styles/components/related-links.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
 import '@/styles/pages/tools/palette-extractor/index.css';

@@ -39,6 +39,11 @@ export const ROUTE_MAP = {
   '/it/portfolio/app-android/': '/portfolio/android-apps/',
   '/it/portfolio/pwa/': '/portfolio/pwas/',
   '/it/portfolio/tallero/': '/portfolio/tallero/',
+  '/it/ai-lab/': '/ai-lab/',
+  '/it/ai-lab/second-brain/': '/ai-lab/second-brain/',
+  '/it/ai-lab/archivio-documentale/': '/ai-lab/document-archive/',
+  '/it/ai-lab/anonimizzazione-locale/': '/ai-lab/local-anonymisation/',
+  '/it/ai-lab/ai-locale/': '/ai-lab/local-ai/',
 
   // Resources
   '/it/risorse/': '/resources/',

@@ -21,13 +21,15 @@ import initLangSwitch from "./lang-switch.js";
     "/tools": { text: "Tools", ariaLabel: "Tools" },
     "/ui-components": { text: "UI Components", ariaLabel: "UI Components" },
     "/tutorials": { text: "Tutorials", ariaLabel: "Tutorials" },
-    "/templates": { text: "Templates", ariaLabel: "Templates" },
+    "/portfolio": { text: "Portfolio", ariaLabel: "Portfolio" },
+    "/ai-lab": { text: "AI Lab", ariaLabel: "AI Lab" },
     "/it": { text: "Home", ariaLabel: "Home" },
     "/it/risorse": { text: "Risorse", ariaLabel: "Risorse" },
     "/it/strumenti": { text: "Strumenti", ariaLabel: "Strumenti" },
     "/it/componenti-ui": { text: "Componenti UI", ariaLabel: "Componenti UI" },
     "/it/tutorial": { text: "Tutorial", ariaLabel: "Tutorial" },
-    "/it/template": { text: "Template", ariaLabel: "Template" },
+    "/it/portfolio": { text: "Portfolio", ariaLabel: "Portfolio" },
+    "/it/ai-lab": { text: "AI Lab", ariaLabel: "AI Lab" },
   };
 
   function log(...args) {

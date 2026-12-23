@@ -1,0 +1,39 @@
+/* The facts about a project: goal, features, technology, checks, limits. */
+.project-record {
+  width: 100%;
+  margin: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-record > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border-color);
+  line-height: 1.55;
+}
+
+.project-record dt {
+  color: rgba(155, 211, 255, 0.92);
+  font-weight: 700;
+}
+
+.project-record dd {
+  margin: 0;
+  color: var(--text-color);
+}
+
+.project-record--stacked > div {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 560px) {
+  .project-record > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+p + .project-record {
+  margin-top: 1rem;
+}

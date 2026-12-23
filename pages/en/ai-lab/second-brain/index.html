@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-page-ready="false">
+
+<head>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-v12-latin.woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/critical.css" />
+<title>Second Brain | AI Lab | Codedge</title>
+  <meta name="description"
+    content="Notes in text files with Obsidian and a small script that answers questions and names the note. A step-by-step guide, with tests and limits.">
+  <link rel="canonical" href="https://codedge.it/ai-lab/second-brain/">
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CODEDGE" />
+  <meta property="og:title" content="Second Brain | AI Lab | Codedge" />
+  <meta property="og:description" content="Notes in text files with Obsidian and a small script that answers questions and names the note. A step-by-step guide, with tests and limits." />
+  <meta property="og:url" content="https://codedge.it/ai-lab/second-brain/" />
+  <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CODEDGE preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Second Brain | AI Lab | Codedge" />
+  <meta name="twitter:description" content="Notes in text files with Obsidian and a small script that answers questions and names the note. A step-by-step guide, with tests and limits." />
+  <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
+
+  <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/favicon-16.png?v=4" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/icons/android-chrome-512.png" sizes="512x512" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/icons/favicon-mask.svg?v=2" color="#00A8FF" />
+  <meta name="theme-color" content="#00A8FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <!-- Stub: the navbar served here is replaced wholesale by src/partials/navbar.html
+           (chromeI18nPlugin, scripts/i18n-plugin.mjs). Only the title is taken from this. -->
+      <span class="navbar-title resize-text">Second Brain</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="section shop-layout portfolio-layout ai-lab" aria-labelledby="ai-lab-title">
+      <div class="lab-hero">
+        <div>
+          <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
+          <h1 id="ai-lab-title">Second Brain</h1>
+          <p class="shop-lead">A folder of notes in plain text files, and a small script to ask it questions. It answers and tells you which note the answer came from.</p>
+          <p>This is my small experience, not the best solution there is. It works, it is simple and you can repeat it.</p>
+        </div>
+        <figure class="lab-figure">
+          <img src="/images/ai-lab/second-brain-836.webp" srcset="/images/ai-lab/second-brain-836.webp 836w, /images/ai-lab/second-brain-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Graph of connected notes, with clusters of purple and light blue dots" width="1672" height="941" decoding="async">
+          <figcaption>Illustrative image: it is not a screenshot of the project.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-guide">
+<aside class="lab-aside" aria-labelledby="brief-title">
+<h2 id="brief-title">In short</h2>
+<dl class="project-record project-record--stacked">
+  <div><dt>What you get</dt><dd>A folder of notes you can ask questions</dd></div>
+  <div><dt>Programs</dt><dd>Obsidian and a local model</dd></div>
+  <div><dt>First</dt><dd>Follow the <a href="/ai-lab/local-ai/">Local AI</a> guide, you need it from step 6</dd></div>
+  <div><dt>Cost</dt><dd>None</dd></div>
+</dl>
+<nav aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li><a href="#problem">The problem</a></li>
+<li><a href="#needs">What you need</a></li>
+<li><a href="#steps">The steps</a></li>
+<li><a href="#experience">How it went for me</a></li>
+<li><a href="#limits">Where it goes wrong</a></li>
+<li><a href="#next">From here on</a></li>
+</ul>
+</nav>
+</aside>
+<div class="lab-body">
+<section class="lab-section" id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">The problem</h2>
+<p>You jot one thing down on your phone, one in an email, one on a sheet of paper. Three months later you remember writing it, but not where.</p>
+<p>The trick is boring and it works: one place only. AI comes later, and it helps you find things, not write them for you.</p>
+</section>
+<section class="lab-section" id="needs" aria-labelledby="needs-title">
+<h2 id="needs-title">What you need</h2>
+<ul>
+  <li>Memory: any computer will do for writing and finding notes with Obsidian. Asking questions with the script needs the model too, so the <a href="/ai-lab/local-ai/#needs">Local AI</a> figures apply: at least 16 GB, 32 is better.</li>
+  <li>Obsidian, a free program that writes ordinary text files in a folder. If you remove it one day, the notes stay.</li>
+  <li>Python 3, the program that runs the script.</li>
+  <li>The model from the <a href="/ai-lab/local-ai/">Local AI</a> guide, only for asking your notes questions.</li>
+</ul>
+<h3>Implementation environment used</h3>
+<dl class="project-record">
+  <div><dt>System</dt><dd>Linux Mint 22.3</dd></div>
+  <div><dt>Computer</dt><dd>Laptop with Intel Core Ultra 5 225H, 32 GB of memory, integrated graphics</dd></div>
+  <div><dt>Programs</dt><dd>Obsidian 1.16, Python 3.12.3</dd></div>
+  <div><dt>Model</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
+</dl>
+<p>It is not a requirement: it is where I tried the steps. These programs exist for Windows and macOS too, where the installation commands are different. For those, follow the official instructions for <a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">Obsidian</a>.</p>
+</section>
+<section class="lab-section" id="steps" aria-labelledby="steps-title">
+<h2 id="steps-title">The steps</h2>
+<ol class="lab-steps">
+<li>
+<div>
+<h3>Install Obsidian</h3>
+<p>You can also find it in the Software Manager. From the terminal it is one line.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>flatpak install flathub md.obsidian.Obsidian</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Create a single folder</h3>
+<p>Open Obsidian, create a new vault and call it “Notes”, in your home folder. A vault is just a folder: you can open it from the file manager too.</p>
+</div>
+</li>
+<li>
+<div>
+<h3>Split it into three, no more</h3>
+<p>In “To sort” you drop everything on the fly. In “Notes” you move what is worth keeping. “Archive” is for what is finished. With twenty folders you would spend your time choosing the right one.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>mkdir -p ~/Notes/{"To sort",Notes,Archive}</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Write one note per subject</h3>
+<p>The title is the word you will search for. You will find “Washing machine”, but not “Note of 14 May”.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code># Washing machine
+
+Bought on 14 May 2025.
+Two-year warranty, it expires on 14 May 2027.
+The receipt is in the blue envelope.</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Link the notes together</h3>
+<p>Write the title of another note between double square brackets and it becomes a link. Do it only when it comes naturally. Before you go on, write at least ten real notes.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>The receipt is with the others: [[Blue envelope]]</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Download the script and ask a question</h3>
+<p>Start Unsloth and load the model. The script looks for notes with the words in your question, gives the model four at most and tells you which ones it read. It changes nothing.</p>
+</div>
+<div>
+<p><a class="lab-download" href="/downloads/ai-lab/ask.py" download>Download ask.py</a></p>
+<details class="lab-script"><summary>See the script code</summary><div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>import json, os, re, sys, urllib.request
+from pathlib import Path
+
+SERVER = os.environ.get("AI_SERVER", "http://localhost:8888/v1")
+KEY = os.environ.get("AI_KEY", "")
+
+def call(path, data=None):
+    request = urllib.request.Request(
+        SERVER + path,
+        data=json.dumps(data).encode() if data else None,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"},
+    )
+    return json.load(urllib.request.urlopen(request, timeout=600))
+
+folder, question = Path(sys.argv[1]).expanduser(), sys.argv[2]
+
+# 1. Look for the notes that contain the words in the question.
+words = {w for w in re.findall(r"\w+", question.lower()) if len(w) &gt; 3}
+scores = []
+for path in folder.rglob("*.md"):
+    text = path.read_text(encoding="utf-8")
+    hits = sum(w in (path.stem + " " + text).lower() for w in words)
+    if hits:
+        scores.append((hits, path.name, text[:3000]))
+best = sorted(scores, reverse=True)[:4]
+if not best:
+    sys.exit("No note contains these words. Try writing them another way.")
+
+# 2. Give the model only those notes, with their file names.
+notes = "\n\n".join(f"### {name}\n{text}" for _, name, text in best)
+answer = call("/chat/completions", {
+    "model": call("/models")["data"][0]["id"],
+    "messages": [{"role": "user", "content":
+        "Answer briefly using only these notes and name the file the "
+        f"answer comes from. If the answer is not there, write 'I cannot find it in the notes'.\n\n{notes}\n\nQuestion: {question}"}],
+    "temperature": 0,
+    "chat_template_kwargs": {"enable_thinking": False},
+})["choices"][0]["message"]["content"]
+
+print(answer)
+print("\nNotes read:", ", ".join(name for _, name, _ in best))</code></pre></div></details>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~/Downloads
+python3 ask.py ~/Notes "When does the washing machine warranty expire?"</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Once a week, empty “To sort”</h3>
+<p>Ten minutes: keep, move or throw away. Then copy the “Notes” folder to a USB stick. Everything is in there, so the copy is simple.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cp -r ~/Notes /path/to/usb-stick/</code></pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section class="lab-section" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">How it went for me</h2>
+<p>I tried the script with four made-up notes and the Qwen3.5 4B model, on my laptop. Each answer took between 5 and 8 seconds.</p>
+<dl class="project-record">
+  <div><dt>When does the washing machine warranty expire?</dt><dd>Right: 14 May 2027, with the name of the note</dd></div>
+  <div><dt>Who will deliver the website photos?</dt><dd>Right: Luke, with the name of the note</dd></div>
+  <div><dt>How much did the washing machine cost?</dt><dd>Right: “I cannot find it in the notes”</dd></div>
+  <div><dt>Which appliance did I buy?</dt><dd>Nothing: the note says “washing machine”</dd></div>
+</dl>
+<p>The answer I liked most is the third. The price was not there and the model said so, instead of making it up.</p>
+</section>
+<section class="lab-section" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Where it goes wrong</h2>
+<ul>
+  <li>It searches words, not meaning. If the note says “washing machine” and you ask about an “appliance”, it finds nothing.</li>
+  <li>It reads only the start of very long notes, about a page. Short notes work better.</li>
+  <li>The answer can be wrong. Open the note it names and check, it takes a moment.</li>
+</ul>
+</section>
+<section class="lab-section" id="next" aria-labelledby="next-title">
+<h2 id="next-title">From here on</h2>
+<p>Use it for a month before adding anything. If you often miss a note because of a different word, the next step is <a href="/tutorials/ai-literacy/#embeddings">searching by meaning</a>.</p>
+<p>I still have to connect the notes to the <a href="/ai-lab/document-archive/">document archive</a>. I have not done it yet.</p>
+</section>
+</div>
+      </div>
+      <nav class="related-links" aria-labelledby="related-links-title">
+        <h2 id="related-links-title">Read more</h2>
+        <ul>
+          <li><a href="/tutorials/ai-literacy/#second-brain">A personal archive on your computer</a><span>From the question to the original note, step by step.</span></li>
+          <li><a href="/tutorials/ai-literacy/#rag">What RAG is</a><span>How a model answers starting from your documents.</span></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <script type="module" src="/src/scripts/pages/ai-lab/main.js"></script>
+</body>
+
+</html>
