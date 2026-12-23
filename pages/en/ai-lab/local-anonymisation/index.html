@@ -57,120 +57,46 @@
         <div class="page-intro">
           <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
           <h1 id="ai-lab-title">Covering personal data in documents</h1>
-          <p class="shop-lead">Open a PDF, a Word file or a text and download a copy with names, addresses and codes covered. You install nothing and the document stays on your computer.</p>
-          <p>This is my small experience, not the best solution there is. It works, it is simple and you can repeat it.</p>
+          <p class="shop-lead">Before you send a letter to an AI chat or a contract to someone, cover the names, addresses and codes. It works with PDF, Word and text files, in the browser, and the document stays on your computer.</p>
+          <a class="button-simple lab-open-tool" href="/tools/cover-personal-data/">Open the tool</a>
         </div>
         <figure class="lab-figure">
           <img src="/images/ai-lab/local-anonymisation-836.webp" srcset="/images/ai-lab/local-anonymisation-836.webp 836w, /images/ai-lab/local-anonymisation-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="The same document before and after, with sensitive parts covered or highlighted" width="1672" height="941" decoding="async">
           <figcaption>Illustrative image: it is not a screenshot of the project.</figcaption>
         </figure>
       </div>
-      <div class="lab-guide">
-<aside class="lab-aside" aria-labelledby="brief-title">
-<h2 id="brief-title">In short</h2>
-<dl class="project-record project-record--stacked">
-  <div><dt>What you get</dt><dd>A copy of the document with personal data covered</dd></div>
-  <div><dt>Programs</dt><dd>Just the browser</dd></div>
-  <div><dt>Time</dt><dd>A few minutes</dd></div>
-  <div><dt>Cost</dt><dd>None</dd></div>
-</dl>
-<nav aria-labelledby="toc-title">
-<h2 id="toc-title">On this page</h2>
-<ul>
-<li><a href="#problem">The problem</a></li>
-<li><a href="#needs">What you need</a></li>
-<li><a href="#steps">The steps</a></li>
-<li><a href="#experience">How it went for me</a></li>
-<li><a href="#limits">Where it goes wrong</a></li>
-<li><a href="#next">From here on</a></li>
-</ul>
-</nav>
-</aside>
-<div class="lab-body">
-<p class="lab-warning"><strong>Always reread the copy.</strong> The tool saves you most of the work, but it can miss something.</p>
-<section class="lab-section" id="problem" aria-labelledby="problem-title">
-<h2 id="problem-title">The problem</h2>
-<p>You want an AI chat to summarise a letter, or to send someone a contract for an opinion. But it contains names, an address, a National Insurance number and an IBAN.</p>
-<p>Covering them by hand is dull, and by page three you miss one. Besides, a black box on top of a PDF is often not enough: the text underneath is still there and can be copied.</p>
-<p>The first version of this guide used a script, the terminal and text files only. Too much effort to cover four names, so I started again.</p>
-</section>
-<section class="lab-section" id="needs" aria-labelledby="needs-title">
-<h2 id="needs-title">What you need</h2>
-<ul>
-  <li>An up-to-date browser, preferably on a computer.</li>
-  <li>A connection the first time: it downloads 153 MB, which then stay in the browser.</li>
-  <li>A PDF, a .docx or a text file. Use a made-up one to try it.</li>
-</ul>
-<h3>What is inside</h3>
-<dl class="project-record">
-  <div><dt>Model for names and places</dt><dd><a href="https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl" target="_blank" rel="noopener noreferrer">Multilingual DistilBERT</a>, AFL 3.0 licence</dd></div>
-  <div><dt>Codes, phone numbers, IBAN</dt><dd>Fixed rules</dd></div>
-  <div><dt>Reading PDFs</dt><dd><a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a></dd></div>
-  <div><dt>Model engine</dt><dd><a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime Web</a></dd></div>
-</dl>
-
-</section>
-<section class="lab-section" id="steps" aria-labelledby="steps-title">
-<h2 id="steps-title">The steps</h2>
-<ol class="lab-steps">
-<li>
-<div>
-<h3>Prepare the tool</h3>
-<p>Open <a href="/tools/cover-personal-data/">Cover personal data</a> and press “Prepare the tool”. Next time it starts by itself.</p>
-</div>
-</li>
-<li>
-<div>
-<h3>Disconnect from the internet, if you like</h3>
-<p>You do not have to. It is the simplest way to see for yourself that the document goes nowhere.</p>
-</div>
-</li>
-<li>
-<div>
-<h3>Drop the document in</h3>
-<p>The data it finds is already covered, with a list on the side.</p>
-</div>
-</li>
-<li>
-<div>
-<h3>Correct it with a click</h3>
-<p>Click a word to cover it everywhere, or a cover to remove it. In a PDF you can also draw a box over a signature or a photo.</p>
-</div>
-</li>
-<li>
-<div>
-<h3>Reread and download</h3>
-<p>Do not look at the covered parts. Read the rest and ask yourself: can you still tell who this is? Then download the copy.</p>
-</div>
-</li>
-</ol>
-</section>
-<section class="lab-section" id="experience" aria-labelledby="experience-title">
-<h2 id="experience-title">How it went for me</h2>
-<p>The test uses ten made-up documents, in Italian and English: letters, a bill, minutes of a residents’ meeting, a contract, a medical report, a CV and some messages. On my laptop each one takes less than half a second.</p>
-<dl class="project-record">
-  <div><dt>People’s names</dt><dd>All found, after I added a rule for surnames that follow “Dr” or “Mr”</dd></div>
-  <div><dt>Codes, IBAN, phone numbers, email</dt><dd>All found, after I added a rule for UK sort codes</dd></div>
-  <div><dt>Words covered by mistake</dt><dd>A few, such as the Italian words for “bill” and “lease”</dd></div>
-  <div><dt>Internet requests with a document open</dt><dd>Zero</dd></div>
-</dl>
-<p>These are small tests: with your documents it may do worse.</p>
-<p>The part I worked on most is the isolation. The document opens in an area of the page where the browser forbids any connection. An automatic check tries to get it out in every way I know, each time the site is published. If one works, publishing stops.</p>
-</section>
-<section class="lab-section" id="limits" aria-labelledby="limits-title">
-<h2 id="limits-title">Where it goes wrong</h2>
-<ul>
-  <li>It can miss names that are rare, misspelled or split at the end of a line.</li>
-  <li>It does not read pictures, signatures, stamps and scans. In a PDF you cover those yourself by drawing a box.</li>
-  <li>It does not understand context. “The teacher at the school in Headingley” has no name, yet everyone in the area knows who it is.</li>
-  <li>Covering names does not necessarily make a document anonymous. If the rest leads back to the person, under the GDPR that text still contains personal data.</li>
-</ul>
-</section>
-<section class="lab-section" id="next" aria-labelledby="next-title">
-<h2 id="next-title">From here on</h2>
-<p>The next step is reading scans too. If it always misses one kind of data, <a href="/contact/">tell me which</a>, without sending me the document.</p>
-</section>
-</div>
+      <div class="lab-guide lab-guide--short">
+        <div class="lab-body">
+          <section class="lab-section" id="use" aria-labelledby="use-title">
+            <h2 id="use-title">How to use it</h2>
+            <ol class="lab-steps">
+            <li>
+              <div>
+                <h3>Prepare the tool</h3>
+                <p>The first time it downloads 153 MB. After that it starts by itself.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Drop the document in</h3>
+                <p>The data it finds is already covered. One click adds or removes a cover.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Reread and download</h3>
+                <p>It can miss something: check the remaining text before you send the copy.</p>
+              </div>
+            </li>
+            </ol>
+          </section>
+          <section class="lab-section" id="inside" aria-labelledby="inside-title">
+            <h2 id="inside-title">How it is made</h2>
+            <p>Codes, phone numbers and IBANs are recognised by their shape. A <a href="https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl" target="_blank" rel="noopener noreferrer">small AI model</a>, running in the browser with <a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime Web</a>, looks for names and places. PDFs open with <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a>.</p>
+            <p>The document sits in an area of the page where the browser forbids the internet. Each time the site is published, an automatic check tries to get it out: if it succeeds, publishing stops.</p>
+            <p>In ten made-up documents it covered all the data I was looking for, plus a few words too many. These are small tests: with yours it may do worse.</p>
+          </section>
+        </div>
       </div>
       <nav class="related-links" aria-labelledby="related-links-title">
         <h2 id="related-links-title">Read more</h2>

@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { routePairs, sourceDirForRoute } from '@/i18n/routes.mjs';
 
 const SECTIONS = ['problem', 'needs', 'steps', 'experience', 'limits', 'next'];
+// A guide to a ready-made tool has nothing to install: the tool page says the rest.
+const TOOL_SECTIONS = ['use', 'inside'];
 
 const pagesRoot = path.resolve(import.meta.dirname, '../pages');
 const read = (route) => fs.readFileSync(path.join(pagesRoot, sourceDirForRoute(route), 'index.html'), 'utf8');
@@ -17,8 +19,9 @@ const projects = routePairs()
 
 describe('AI Lab projects', () => {
   it.each(projects)('%s follows the editorial structure', (route) => {
-    const sections = [...read(route).matchAll(/<section class="lab-section" id="([^"]+)"/g)].map(([, id]) => id);
-    expect(sections).toEqual(SECTIONS);
+    const html = read(route);
+    const sections = [...html.matchAll(/<section class="lab-section" id="([^"]+)"/g)].map(([, id]) => id);
+    expect(sections).toEqual(html.includes('lab-open-tool') ? TOOL_SECTIONS : SECTIONS);
   });
 
   it.each(projects)('%s shows the same script it lets you download', (route) => {
