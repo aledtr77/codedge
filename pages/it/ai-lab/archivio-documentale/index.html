@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="/critical.css" />
 <title>Archivio documentale intelligente | AI Lab | Codedge</title>
   <meta name="description"
-    content="Ricevute e bollette in Paperless-ngx sul tuo computer, passo per passo: installazione con Docker, etichette automatiche, domande a un modello locale.">
+    content="PDF, foto e mail in un archivio sul tuo computer: Paperless-ngx li legge e li cerca, un modello locale con Unsloth suggerisce titoli e risponde.">
   <link rel="canonical" href="https://codedge.it/it/ai-lab/archivio-documentale/">
   <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
   <meta property="og:title" content="Archivio documentale intelligente | AI Lab | Codedge" />
-  <meta property="og:description" content="Ricevute e bollette in Paperless-ngx sul tuo computer, passo per passo: installazione con Docker, etichette automatiche, domande a un modello locale." />
+  <meta property="og:description" content="PDF, foto e mail in un archivio sul tuo computer: Paperless-ngx li legge e li cerca, un modello locale con Unsloth suggerisce titoli e risponde." />
   <meta property="og:url" content="https://codedge.it/it/ai-lab/archivio-documentale/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="CODEDGE, laboratorio personale di software e AI" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Archivio documentale intelligente | AI Lab | Codedge" />
-  <meta name="twitter:description" content="Ricevute e bollette in Paperless-ngx sul tuo computer, passo per passo: installazione con Docker, etichette automatiche, domande a un modello locale." />
+  <meta name="twitter:description" content="PDF, foto e mail in un archivio sul tuo computer: Paperless-ngx li legge e li cerca, un modello locale con Unsloth suggerisce titoli e risponde." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -57,8 +57,8 @@
         <div class="page-intro">
           <p class="section-kicker"><a href="/it/ai-lab/">AI Lab</a></p>
           <h1 id="ai-lab-title">Archivio documentale intelligente</h1>
-          <p class="shop-lead">Ricevute, bollette e garanzie passano dal cassetto a un archivio in cui puoi cercare. Trova le parole anche dentro le scansioni, e i documenti restano sul tuo computer.</p>
-          <p>È la mia piccola esperienza, non la soluzione migliore in assoluto. Funziona, è semplice e puoi rifarla.</p>
+          <p class="shop-lead">PDF, foto, mail e file di Office in un solo posto, sul tuo computer. Paperless-ngx li legge e li ritrova. Un modello locale, acceso con Unsloth, suggerisce titoli ed etichette e risponde alle domande.</p>
+          <p>Io l’ho fatto così, ma i modi sono infiniti. È un riferimento pratico, non la soluzione perfetta: quella non esiste.</p>
         </div>
         <figure class="lab-figure">
           <img src="/images/ai-lab/document-archive-836.webp" srcset="/images/ai-lab/document-archive-836.webp 836w, /images/ai-lab/document-archive-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Archivio digitale con miniature di documenti, etichette e dati letti da una fattura" width="1672" height="941" decoding="async">
@@ -69,9 +69,9 @@
 <aside class="lab-aside" aria-labelledby="brief-title">
 <h2 id="brief-title">In breve</h2>
 <dl class="project-record project-record--stacked">
-  <div><dt>Alla fine avrai</dt><dd>Un archivio in cui cerchi dentro le scansioni</dd></div>
-  <div><dt>Programmi</dt><dd>Docker e Paperless-ngx</dd></div>
-  <div><dt>Facoltativo</dt><dd>Il modello della guida <a href="/it/ai-lab/ai-locale/">AI locale</a></dd></div>
+  <div><dt>Alla fine avrai</dt><dd>Un archivio in cui cercare e a cui fare domande</dd></div>
+  <div><dt>Programmi</dt><dd>Docker, Paperless-ngx e Unsloth Studio</dd></div>
+  <div><dt>Prima di iniziare</dt><dd>La guida <a href="/it/ai-lab/ai-locale/">AI locale</a></dd></div>
   <div><dt>Costo</dt><dd>Nessuno</dd></div>
 </dl>
 <nav aria-labelledby="toc-title">
@@ -90,24 +90,26 @@
 <section class="lab-section" id="problem" aria-labelledby="problem-title">
 <h2 id="problem-title">Il problema</h2>
 <p>La lavatrice si rompe e la ricevuta è «da qualche parte». Magari è una foto sul telefono, magari un PDF in una mail.</p>
-<p>Paperless-ngx raccoglie tutto in un posto e legge anche le scansioni. Così cerchi «lavatrice» e trovi la ricevuta, anche se il file si chiama scan_0043.pdf.</p>
+<p>Qui i lavori sono due e li fanno due programmi. Paperless-ngx è l’archivio: conserva i file, legge anche le scansioni e cerca le parole. Unsloth fa girare il modello AI, che legge il testo trovato da Paperless e ti risponde.</p>
+<p>Se il modello è spento, l’archivio funziona lo stesso: perdi solo suggerimenti e risposte.</p>
 </section>
 <section class="lab-section" id="needs" aria-labelledby="needs-title">
 <h2 id="needs-title">Che cosa serve</h2>
 <ul>
-  <li>Memoria: Paperless da solo è leggero, sul mio computer a riposo occupa circa 1 GB. Mentre legge le scansioni ne usa di più. Il modello è facoltativo: se lo vuoi, conta anche la memoria di <a href="/it/ai-lab/ai-locale/#needs">AI locale</a>.</li>
-  <li>Spazio su disco: circa 4,5 GB per i programmi, più i tuoi documenti.</li>
-  <li>Docker, il programma che fa girare Paperless senza installare i pezzi uno a uno.</li>
-  <li>Cinque documenti per iniziare. Resisti alla tentazione di caricarne duecento.</li>
-  <li>Uno scanner, oppure la fotocamera del telefono e un po’ di luce.</li>
+  <li>Memoria: almeno 16 GB, meglio 32. Sul mio computer Paperless e il modello insieme ne occupano circa 6, senza contare sistema e browser.</li>
+  <li>Spazio su disco: circa 20 GB per programmi e modelli, più i tuoi documenti.</li>
+  <li>Una scheda grafica dedicata aiuta, ma non è obbligatoria. Senza, le risposte sono lente.</li>
+  <li>Unsloth Studio già installato, con il modello e la chiave: sono i passaggi della guida <a href="/it/ai-lab/ai-locale/#steps">AI locale</a>.</li>
+  <li>Un po’ di pazienza con il terminale. Il collegamento tra i due programmi è la parte più delicata.</li>
 </ul>
 <h3>Ambiente di implementazione utilizzato</h3>
 <dl class="project-record">
   <div><dt>Sistema</dt><dd>Linux Mint 22.3</dd></div>
   <div><dt>Computer</dt><dd>Portatile con Intel Core Ultra 5 225H, 32 GB di memoria, grafica integrata</dd></div>
-  <div><dt>Programmi</dt><dd>Docker 29.1, Paperless-ngx 3.6</dd></div>
+  <div><dt>Programmi</dt><dd>Docker 29.1, Paperless-ngx 3.6, Unsloth Studio 2026.12</dd></div>
+  <div><dt>Modello</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
 </dl>
-<p>Non è un requisito: è dove ho provato i passaggi. Questi programmi esistono anche per Windows e macOS, dove cambiano i comandi di installazione. Per quelli segui le istruzioni ufficiali di <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener noreferrer">Docker</a> e <a href="https://docs.paperless-ngx.com/setup/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a>.</p>
+<p>Non è un requisito: è dove uso questo archivio. I programmi esistono anche per Windows e macOS, ma lì cambiano l’installazione e il collegamento del passaggio 7. Segui le istruzioni ufficiali di <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener noreferrer">Docker</a>, <a href="https://docs.paperless-ngx.com/setup/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a> e <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a>.</p>
 </section>
 <section class="lab-section" id="steps" aria-labelledby="steps-title">
 <h2 id="steps-title">I passaggi</h2>
@@ -115,38 +117,33 @@
 <li>
 <div>
 <h3>Installa Docker</h3>
-<p>Con il terzo comando puoi usarlo senza scrivere sempre «sudo». Dopo esci dalla sessione e rientra, altrimenti non ha effetto.</p>
+<p>Docker fa girare Paperless senza installare i pezzi uno a uno. Socat servirà più avanti per il collegamento.</p>
+<p>Con il terzo comando usi Docker senza scrivere sempre «sudo». Dopo esci dalla sessione e rientra, altrimenti non ha effetto.</p>
 </div>
 <div>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>sudo apt update
-sudo apt install docker.io docker-compose-v2
+sudo apt install docker.io docker-compose-v2 socat
 sudo usermod -aG docker $USER</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Avvia l’installazione di Paperless</h3>
-<p>È lo script ufficiale: ti fa qualche domanda e prepara tutto. Lancialo dalla tua cartella personale.</p>
+<h3>Installa Paperless</h3>
+<p>È lo script ufficiale. Quasi sempre basta Invio: queste sono le risposte da cambiare, più il nome utente e la password alla fine.</p>
+<p>Tika serve per le mail e i file di Office. La lingua serve per leggere bene le lettere accentate.</p>
 </div>
 <div>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~
 bash -c "$(curl -sSL https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/install-paperless-ngx.sh)"</code></pre></div>
-</div>
-</li>
-<li>
-<div>
-<h3>Rispondi alle domande</h3>
-<p>Quasi sempre basta Invio. Queste sono le due da cambiare, più il nome utente e la password alla fine. La lingua è importante: con quella sbagliata le lettere accentate vengono lette male.</p>
-</div>
-<div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Current time zone:  Europe/Rome
-OCR language:       ita+eng</code></pre></div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Current time zone:    Europe/Rome
+Enable Apache Tika?   yes
+OCR language:         ita+eng</code></pre></div>
 </div>
 </li>
 <li>
 <div>
 <h3>Chiudilo dentro il tuo computer</h3>
-<p>Di solito Paperless risponde anche agli altri dispositivi della rete di casa. Apri il file <code>docker-compose.yml</code> nella cartella <code>paperless-ngx</code>, trova la riga <code>"8000:8000"</code> e cambiala così. Poi riavvia.</p>
+<p>Di solito Paperless risponde anche agli altri dispositivi della rete di casa. Apri <code>docker-compose.yml</code> nella cartella <code>paperless-ngx</code>, trova la riga <code>"8000:8000"</code> e cambiala così. Poi riavvia.</p>
 </div>
 <div>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>- "127.0.0.1:8000:8000"</code></pre></div>
@@ -157,23 +154,72 @@ docker compose up -d</code></pre></div>
 <li>
 <div>
 <h3>Carica cinque documenti</h3>
-<p>Vai su <code>http://127.0.0.1:8000</code>, entra e trascina i file nella pagina. Aspetta che finisca, poi cerca una parola che sai essere scritta in una scansione. Se la trova, il più è fatto.</p>
+<p>Vai su <code>http://127.0.0.1:8000</code>, entra e trascina i file nella pagina: PDF, foto, file di Office. Poi cerca una parola che sai essere scritta in una scansione.</p>
+<p>Per le mail, salvale dal programma di posta come file <code>.eml</code> e trascina anche quelle. Gli allegati caricali a parte: dentro la mail Paperless ne scrive solo il nome.</p>
 </div>
 </li>
 <li>
 <div>
 <h3>Crea poche etichette</h3>
-<p>Per esempio «Garanzie», «Bollette» e «Casa». Come tipo di corrispondenza lascia «Automatico», poi assegnale tu ai primi documenti. Paperless guarda come fai e, con un po’ di esempi, inizia a proporle da solo. Ricontrolla una volta all’ora, quindi non subito.</p>
+<p>Per esempio «Casa», «Lavoro» e «Garanzie». Poche e chiare: se sono troppe, si confonde anche il modello. Io ne ho dieci per tutto l’archivio.</p>
 </div>
 </li>
 <li>
 <div>
-<h3>Fai una domanda a un documento</h3>
-<p>Apri un documento, vai sul testo letto dalla scansione e copialo nella chat di Unsloth insieme a questa richiesta. È un copia e incolla, niente di automatico, ma il documento non esce dal computer.</p>
+<h3>Accendi il modello</h3>
+<p>Chiudi Unsloth se è già aperto, poi avvialo così. Lascia aperto il terminale: finché resta aperto, il modello è acceso.</p>
 </div>
 <div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Da questo testo copia: negozio, data, importo, durata della garanzia.
-Se un dato non c’è, scrivi «non c’è».</code></pre></div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>unsloth studio run \
+  --model unsloth/Qwen3.5-4B-GGUF:Q4_K_M \
+  --port 8888 --parallel 1 \
+  --context-length 16384 \
+  --reasoning off \
+  --disable-tools --no-cloudflare</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Collega Paperless al modello</h3>
+<p>Docker tiene Paperless in una stanza separata, da cui non vede il modello. Il primo comando ti dice l’indirizzo della porta tra le due parti. Il mio è <code>172.18.0.1</code>: se il tuo è diverso, cambialo anche nei comandi e nei passaggi che seguono.</p>
+<p>Il secondo apre il passaggio: lascialo attivo in un altro terminale. Il terzo serve solo se usi il firewall di Linux, e fa entrare soltanto Docker.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>docker network inspect paperless_backend -f '{{(index .IPAM.Config 0).Gateway}}'</code></pre></div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>socat TCP-LISTEN:8899,bind=172.18.0.1,reuseaddr,fork TCP:127.0.0.1:8888</code></pre></div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>sudo ufw allow from 172.18.0.0/16 to 172.18.0.1 port 8899 proto tcp</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Imposta l’AI in Paperless</h3>
+<p>Apri «Configurazione», poi «Impostazioni IA». Accendi «IA abilitata», compila questi campi e salva. La chiave è quella creata nella guida <a href="/it/ai-lab/ai-locale/#steps">AI locale</a>.</p>
+<p>Il «modello di embedding» è un secondo modello, piccolo, che aiuta a trovare i passaggi giusti. La prima volta Paperless lo scarica da Internet. L’ultimo comando prepara l’indice dei documenti.</p>
+</div>
+<div>
+<dl class="project-record">
+  <div><dt>Backend di embedding LLM</dt><dd><code>huggingface</code></dd></div>
+  <div><dt>Modello di embedding LLM</dt><dd><code>intfloat/multilingual-e5-base</code></dd></div>
+  <div><dt>Dimensione del blocco di incorporamento LLM</dt><dd><code>512</code></dd></div>
+  <div><dt>Dimensione del contesto LLM</dt><dd><code>16384</code></dd></div>
+  <div><dt>Backend LLM</dt><dd><code>openai-like</code></dd></div>
+  <div><dt>Modello LLM</dt><dd><code>default</code></dd></div>
+  <div><dt>Chiave API LLM</dt><dd>la tua chiave</dd></div>
+  <div><dt>Endpoint LLM</dt><dd><code>http://172.18.0.1:8899/v1</code></dd></div>
+  <div><dt>Timeout della richiesta LLM</dt><dd><code>300</code></dd></div>
+</dl>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>cd ~/paperless-ngx
+docker compose exec webserver document_llmindex rebuild</code></pre></div>
+</div>
+</li>
+<li>
+<div>
+<h3>Provalo</h3>
+<p>Apri un documento e chiedi i suggerimenti dell’IA con «Suggerisci»: propone titolo, etichette e data. Accetta solo quelli giusti.</p>
+<p>Poi apri la chat in alto e fai una domanda di cui sai già la risposta. Sotto trovi i documenti da cui l’ha presa: aprili e controlla.</p>
+</div>
+<div>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copia</button><pre><code>Quando scade la garanzia della lavatrice?</code></pre></div>
 </div>
 </li>
 <li>
@@ -190,28 +236,31 @@ docker compose exec -T webserver document_exporter ../export</code></pre></div>
 </section>
 <section class="lab-section" id="experience" aria-labelledby="experience-title">
 <h2 id="experience-title">Com’è andata a me</h2>
-<p>Sul mio portatile Paperless gira così, con Docker, ed è raggiungibile solo dal computer stesso.</p>
+<p>Uso questo archivio con i miei documenti veri. Potevo scrivere un programma tutto mio, ma ho preferito appoggiarmi a software che esiste già: mi evita un percorso molto più lungo e incerto, e al momento copre quello che mi serve.</p>
 <dl class="project-record">
-  <div><dt>Versione</dt><dd>Paperless-ngx 3.6</dd></div>
-  <div><dt>Lingua delle scansioni</dt><dd>Italiano e inglese</dd></div>
-  <div><dt>Accesso</dt><dd>Solo da 127.0.0.1</dd></div>
-  <div><dt>In più</dt><dd>Tika e Gotenberg, per leggere anche i file di Office</dd></div>
+  <div><dt>Documenti</dt><dd>Poco più di 400: quasi tutti PDF, poi 16 mail, 10 immagini e qualche file di Office</dd></div>
+  <div><dt>Domanda su una ricevuta di prova</dt><dd>26 secondi</dd></div>
+  <div><dt>Suggerimenti per la stessa ricevuta</dt><dd>64 secondi</dd></div>
+  <div><dt>Domanda su tutto l’archivio</dt><dd>Da 40 a 90 secondi, anche di più se i documenti trovati sono molti</dd></div>
 </dl>
-<p>Se riparti da zero, Tika e Gotenberg puoi lasciarli stare: per PDF e foto non servono. Lo script te lo chiede e la risposta predefinita è «no».</p>
-<p>Non ho ancora contato quante etichette automatiche sono giuste e quante no. Quando lo avrò fatto, lo scriverò qui.</p>
+<p>Sono tempi misurati usando solo il processore. Sulla ricevuta di prova ha calcolato bene la scadenza della garanzia e ha detto che cosa mancava. Come tipo di documento, però, ha proposto sia «fattura» sia «ricevuta».</p>
+<p>Il mio non è più il Paperless che installi tu. Ho modificato la ricerca della chat, perché quella originale perdeva dei documenti, e ho aggiunto un controllo dei doppioni. Queste modifiche non sono nella guida: valgono solo per la versione 3.6 e vanno riviste a ogni aggiornamento.</p>
+<p>Ho cambiato anche il modello di embedding con Qwen3-Embedding 0.6B. Nelle mie prove trova più documenti giusti, ma prepara l’indice circa sette volte più lentamente. Per iniziare ti consiglio quello del passaggio 8.</p>
 </section>
 <section class="lab-section" id="limits" aria-labelledby="limits-title">
 <h2 id="limits-title">Dove sbaglia</h2>
 <ul>
+  <li>La chat non legge tutto l’archivio: Paperless le passa solo i cinque passaggi che sembrano più vicini alla domanda. Quando le ho chiesto tutti i documenti di una banca, ne ha trovati 3 su 6. Per avere un elenco completo usa la ricerca e i filtri.</li>
   <li>La lettura delle scansioni sbaglia. Un 6 può diventare un 8, e l’importo cambia. Prima di usare una cifra guarda l’immagine.</li>
-  <li>Le etichette automatiche hanno bisogno di esempi. Con cinque documenti non aspettarti niente.</li>
-  <li>Una foto storta e scura si legge male. Rifarla costa meno che correggerla.</li>
+  <li>Il modello può sbagliare anche con il documento giusto davanti. Vale come aiuto per trovare le cose, non come prova.</li>
+  <li>Se la chat non risponde, controlla che siano accesi sia il modello sia il collegamento del passaggio 7. Dopo un riavvio del computer vanno riaperti.</li>
 </ul>
 </section>
 <section class="lab-section" id="next" aria-labelledby="next-title">
 <h2 id="next-title">Da qui in avanti</h2>
-<p>Aggiungi i documenti quando ti passano in mano, non tutti insieme. Tra un mese avrai quelli che servono davvero.</p>
-<p>Le versioni recenti di Paperless possono anche collegarsi da sole a un modello AI, per suggerire titoli ed etichette. È il passo che viene dopo. Se lo provi, controlla che il modello sia locale: il testo dei documenti va a lui.</p>
+<p>Per lavori come questo, programmi e computer di casa sono ancora acerbi. I modelli piccoli sbagliano, quelli grandi chiedono macchine costose, e tra sei mesi alcuni passaggi potrebbero essere diversi. Prendi questa guida come un punto di partenza che oggi funziona.</p>
+<p>Puoi cambiare ogni pezzo: un altro archivio, un altro modello, oppure un programma scritto da te. Io ho scelto la strada più corta per le mie esigenze.</p>
+<p>Per coprire i dati personali il discorso è diverso: lì uno strumento l’ho costruito, e lo trovi in <a href="/it/ai-lab/anonimizzazione-locale/">Coprire i dati personali nei documenti</a>.</p>
 </section>
 </div>
       </div>
