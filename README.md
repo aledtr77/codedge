@@ -33,8 +33,8 @@ corrections are welcome through the repository issue tracker.
   generators, an image compressor, a palette extractor
 - **UI components** — four components with the full commented source, plus a snippet
   library ready to paste
-- **Portfolio** — working apps and tools first (GymLog, Palette Extractor, Tallero, Mirror
-  Time), each with its goal, technology, checks and known limits; website and template
+- **Portfolio** — working apps and tools first (Inkover, GymLog, Palette Extractor, Tallero,
+  Mirror Time), each with its goal, technology, checks and known limits; website and template
   demos are kept apart
 - **AI Lab** — four step-by-step guides to local AI on an ordinary computer: a first local
   model, notes you can question, a document archive and a text anonymiser, with what worked
