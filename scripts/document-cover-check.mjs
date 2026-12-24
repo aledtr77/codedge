@@ -101,6 +101,24 @@ async function openTool(lang) {
   return { context, page, frame };
 }
 
+// A click aims at a point of the screen: it misses if the outer page is still
+// scrolling smoothly after the previous step.
+async function clickWhenStill(page, target) {
+  await target.scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise((resolve) => {
+    let last = scrollY;
+    let still = 0;
+    const check = () => {
+      still = scrollY === last ? still + 1 : 0;
+      last = scrollY;
+      if (still === 20) resolve();
+      else requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  }));
+  await target.click();
+}
+
 async function coverFile({ page, frame }, name, buffer) {
   await frame.locator('#document').setInputFiles({ name, mimeType: 'application/octet-stream', buffer });
   await frame.locator('.workspace').waitFor({ timeout: START_TIMEOUT });
@@ -212,10 +230,10 @@ async function checkReview() {
   await frame.locator('#document').setInputFiles({ name: 'prova.txt', mimeType: 'text/plain', buffer: Buffer.from('Il signor Rossi vede la maestra. Poi Rossi saluta.') });
   await frame.locator('.workspace').waitFor();
   assert.equal(await frame.locator('.cover').count(), 2);
-  await frame.locator('.word', { hasText: 'maestra' }).click();
+  await clickWhenStill(page, frame.locator('.word', { hasText: 'maestra' }));
   assert.equal(await frame.locator('.cover').count(), 3);
   await frame.locator('#reviewed').press('Space');
-  await frame.locator('.cover').first().click();
+  await clickWhenStill(page, frame.locator('.cover').first());
   assert.equal(await frame.locator('.cover').count(), 1, 'one click uncovers the same name everywhere');
   assert.equal(await frame.locator('#reviewed').isChecked(), false, 'a change asks for a new reread');
   await frame.locator('#extra').fill('vede la');
