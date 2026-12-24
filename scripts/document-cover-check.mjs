@@ -225,8 +225,24 @@ async function checkReview() {
 
   const saved = await page.evaluate(async () => (await (await caches.open('document-engine')).keys()).length);
   assert.ok(saved > 0);
+  // From the first frame drawn: the button must not flash and nothing may move.
+  await page.addInitScript(() => {
+    if (window !== window.top) return;
+    window.guidePositions = new Set();
+    window.buttonSeen = false;
+    const watch = () => {
+      const guide = document.querySelector('.lab-guide');
+      const button = document.querySelector('[data-prepare]');
+      if (guide && document.readyState === 'complete') window.guidePositions.add(Math.round(guide.getBoundingClientRect().top + scrollY));
+      if (button?.checkVisibility({ visibilityProperty: true })) window.buttonSeen = true;
+      requestAnimationFrame(watch);
+    };
+    watch();
+  });
   await page.reload();
   await page.locator('.document-cover--started').waitFor({ timeout: START_TIMEOUT });
+  await page.waitForTimeout(300);
+  assert.deepEqual(await page.evaluate(() => [window.guidePositions.size, window.buttonSeen]), [1, false], 'opening the tool again moves nothing');
   await page.locator('[data-forget]').click();
   await page.waitForFunction(async () => !(await caches.has('document-engine')));
   await tool.context.close();

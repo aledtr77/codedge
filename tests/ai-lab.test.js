@@ -9,7 +9,7 @@ import { routePairs, sourceDirForRoute } from '@/i18n/routes.mjs';
 const SECTIONS = ['needs', 'program', 'steps', 'expect'];
 // A page that holds a working tool needs no steps, only what to know about it and
 // where to install it as an app.
-const TOOL_SECTIONS = ['privacy', 'limits', 'install', 'terms'];
+const TOOL_SECTIONS = ['install', 'privacy', 'limits', 'terms'];
 // Second Brain is one message to paste, with nothing to install or download.
 const MESSAGE_SECTIONS = ['how', 'know'];
 // The document archive goes from what works alone to what adds the model.
