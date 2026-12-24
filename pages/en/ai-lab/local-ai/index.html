@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="/critical.css" />
 <title>Local AI on everyday hardware | AI Lab | Codedge</title>
   <meta name="description"
-    content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on an ordinary laptop.">
+    content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on my laptop.">
   <link rel="canonical" href="https://codedge.it/ai-lab/local-ai/">
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CODEDGE" />
   <meta property="og:title" content="Local AI on everyday hardware | AI Lab | Codedge" />
-  <meta property="og:description" content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on an ordinary laptop." />
+  <meta property="og:description" content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on my laptop." />
   <meta property="og:url" content="https://codedge.it/ai-lab/local-ai/" />
   <meta property="og:image" content="https://codedge.it/og/opengraph-en-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="CODEDGE, personal software and AI lab" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Local AI on everyday hardware | AI Lab | Codedge" />
-  <meta name="twitter:description" content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on an ordinary laptop." />
+  <meta name="twitter:description" content="An AI model on your own computer with Unsloth Studio, step by step: installation, first model, tests and the speed measured on my laptop." />
   <meta name="twitter:image" content="https://codedge.it/og/opengraph-en-1200x630.jpg" />
 
   <link rel="icon" href="/icons/favicon.svg?v=4" sizes="any" type="image/svg+xml" />
@@ -57,7 +57,7 @@
         <div class="page-intro">
           <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
           <h1 id="ai-lab-title">Local AI on everyday hardware</h1>
-          <p class="shop-lead">You install an AI model on your computer and talk to it even without the internet. It is the starting point, with the speed I measured on an ordinary laptop.</p>
+          <p class="shop-lead">You install an AI model on your computer and talk to it even without the internet. It is the starting point, with the speed I measured on my laptop.</p>
           <p>This guide describes my own experience. It is not the best solution there is, but it works, it is simple and you can repeat it.</p>
         </div>
         <figure class="lab-figure">
@@ -69,22 +69,35 @@
 <div class="lab-body">
 <section class="lab-section" id="needs" aria-labelledby="needs-title">
 <h2 id="needs-title">What you need</h2>
-<p>You need a computer with at least 16 GB of memory, better 32. The AI model I use in this guide takes 2.7 GB on disk and about 4 GB of memory while it works. Larger models answer better, but they need much more memory. A dedicated graphics card helps, but it is not required.</p>
-<p>I use a laptop with Linux Mint 22.3, an Intel Core Ultra 5 225H processor, 32 GB of memory and integrated graphics. The commands in this guide are for Linux. For Windows and macOS follow the official <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a> instructions.</p>
+<p>You need a powerful machine, there is no point in pretending otherwise. A small model starts almost anywhere, but there is little you can do with it. Local AI makes sense when the computer can handle models capable of real tasks, such as reading a document and answering well.</p>
+<p><strong>How much memory.</strong> Usually the whole model has to fit in memory (RAM), together with the system and the programs you have open. On a laptop, consider 32 GB the minimum. With 64 GB you can try larger models, which usually answer better.</p>
+<p><strong>How fast the memory is.</strong> To write each word, the computer reads most of the model again. If the memory is slow, the answer comes slowly, even when you have plenty of memory. This speed is called bandwidth, and it is the difference between a model that starts and a model you are happy to use.</p>
+<p><strong>What changes with better suited hardware.</strong> A dedicated graphics card has much faster memory, but the model has to fit inside it. Computers with AMD Strix Halo processors (Ryzen AI Max) have up to 128 GB of memory shared with the graphics, faster than that of an ordinary laptop. On machines like these the answers flow better and more tasks become possible.</p>
+<p>My laptop sits at the minimum: 32 GB of memory, an Intel Core Ultra 5 225H processor and integrated graphics. That is why this guide uses a small model, which takes about 4 GB of memory. If your machine is more powerful, the steps are the same and you can choose a larger model.</p>
 </section>
 <section class="lab-section" id="program" aria-labelledby="program-title">
 <h2 id="program-title">Which program to use</h2>
-<p>An AI model is a file, and on its own it does nothing. To talk to it you need a program that loads it into memory and gives you a chat to write in. There are many programs like that, and I tried several before choosing:</p>
+<p>An AI model is a file, and on its own it does nothing. To use it you need two things: an engine, which does the calculations, and an application, which gives you the chat to write in. Usually you install the application and the engine is already inside.</p>
+<h3>The engines</h3>
+<p>The engine loads the model into memory and generates the answer. On its own it is used mostly from the terminal.</p>
 <dl class="project-record">
-  <div><dt><a href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer">LM Studio</a></dt><dd>An application with windows and buttons, where you search for a model, download it and open the chat</dd></div>
-  <div><dt><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a></dt><dd>A simple program for downloading models and using them, from the terminal too</dd></div>
-  <div><dt><a href="https://github.com/JustVugg/colibri" target="_blank" rel="noopener noreferrer">colibrì</a></dt><dd>A program that runs very large models by reading part of them from the disk</dd></div>
-  <div><dt><a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a></dt><dd>A chat that opens in the browser, where you download models and adjust how they use the computer</dd></div>
+  <div><dt><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp</a></dt><dd>The most common engine on home computers. It works without a graphics card too, and it is the one at work inside Unsloth Studio and LM Studio</dd></div>
+  <div><dt><a href="https://github.com/JustVugg/colibri" target="_blank" rel="noopener noreferrer">colibrì</a></dt><dd>An engine for very large models: it keeps part of the model in memory and reads the rest from the disk</dd></div>
 </dl>
-<p>Unsloth Studio is the one I got on with best, and it gave me the best results on my laptop, so this guide uses Unsloth. That choice is tied to my computer: on yours another program might do better, and trying them costs nothing.</p>
+<h3>The applications</h3>
+<p>The application lets you download models, opens the chat and passes your questions to the engine.</p>
+<dl class="project-record">
+  <div><dt><a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a></dt><dd>It opens in the browser and lets you adjust how the model uses the computer</dd></div>
+  <div><dt><a href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer">LM Studio</a></dt><dd>It has windows and buttons, and helps you search for models and download them</dd></div>
+  <div><dt><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a></dt><dd>It is minimal: you use it with a few commands and it connects easily to other programs</dd></div>
+  <div><dt><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener noreferrer">Strata</a></dt><dd>It has its own engine, designed to run very large models by splitting them between the graphics card and the computer’s memory</dd></div>
+</dl>
+<p>Before choosing I tried LM Studio, Ollama and colibrì. Unsloth Studio is the one I got on with best, and it gave me the best results on my laptop, so this guide uses Unsloth, with llama.cpp inside it. That choice is tied to my computer: on yours another program might do better.</p>
+<p>You can try these programs for free, but the real price is time and patience. You fail several times before you reach something that works, and even then the result is sometimes better and sometimes worse. This guide is here to spare you some of those attempts.</p>
 </section>
 <section class="lab-section" id="steps" aria-labelledby="steps-title">
 <h2 id="steps-title">Install and try it</h2>
+<p>The commands in this guide are for Linux: I use Linux Mint 22.3. For Windows and macOS follow the official <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a> instructions.</p>
 <ol class="lab-steps">
 <li>
 <div>
