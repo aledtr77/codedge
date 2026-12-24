@@ -139,10 +139,10 @@
 <p><strong>If you choose a graphics accelerator.</strong> A graphics card is a component, not a computer: to use it you need a PC to connect it to. There are two ways.</p>
 <ul>
   <li><strong>Inside a desktop PC.</strong> This is the most common solution. The PC needs a case large enough and a power supply strong enough for that card. If you do not already have such a PC, you have to add the price of the computer to the price of the card: the dots in the table show the cost of the two together.</li>
-  <li><strong>Outside the computer, as an eGPU.</strong> The graphics card sits in an external box with its own power supply, and a cable connects it to a laptop or a mini PC. The computer needs a Thunderbolt, USB4 or OCuLink port. The cable moves data more slowly than the internal slot of a desktop PC, so the model takes longer to load into the VRAM. Once it is fully loaded, the calculations happen on the card, and the answer speed is close to what you would get in a desktop PC.</li>
+  <li><strong>Outside the computer, as an eGPU.</strong> The graphics card sits in an external box with its own power supply, and a cable connects it to a laptop or a mini PC. The computer needs a Thunderbolt, USB4 or OCuLink port. The cable moves data more slowly than the internal slot of a desktop PC, so the model takes longer to load into the VRAM. Once it is fully loaded, the calculations happen on the card, and the response speed is close to what you would get in a desktop PC.</li>
 </ul>
 <p><strong>Noise and cooling.</strong> While the model answers, the graphics card works at full load and almost all the power it uses turns into heat. An RTX 5060 Ti can draw about 180 W, an RTX 3090 350 W and an RTX 5090 575 W, plus the rest of the PC. To get rid of that heat the case needs fans and good airflow, otherwise the card gets too hot and slows itself down for protection. You can hear the fans, especially with the most powerful cards and with long answers, and the room warms up too. With an eGPU the heat of the card stays outside the laptop, but the noise of the box is on the desk, close to you. Macs and mini PCs use much less power than a PC with a high-end card, so they usually run cooler and quieter.</p>
-<p><strong>How much it costs.</strong> In December 2026, as I write this guide, <strong>a basic machine</strong> costs roughly from €1,000 to €6,000, new or used. By basic machine I mean a computer suitable for getting started, with DDR5 memory as a minimum.</p>
+<p><strong>How much it costs.</strong> In December 2026, as I write this guide, <strong>a basic machine</strong> costs roughly from €1,000 to €6,000, counting both new and used. By basic machine I mean a computer suitable for getting started, with DDR5 memory as a minimum.</p>
 <p>The market also offers much more expensive machines, starting with a PC with an RTX 5090 or a Mac Studio with M5 Ultra. Those figures are hard to justify for home use, and the higher you go, the harder the setup is to build at home, between power use, heat and noise. Prices change all the time, so use the dots to compare the machines with each other, not as an exact price.</p>
 <p>Bandwidths are the declared maximums. The laptop’s is calculated for two channels of DDR5-5600.</p>
 <p>My laptop sits at the minimum: 32 GB of memory, an Intel Core Ultra 5 225H processor and integrated graphics. That is why this guide uses a small model, which takes about 4 GB of memory. If your machine is more powerful, the steps are the same and you can choose a larger model.</p>
@@ -150,8 +150,8 @@
 <section class="lab-section" id="program" aria-labelledby="program-title">
 <h2 id="program-title">Which program to use</h2>
 <p>An AI model is a file, and on its own it does nothing. To use it you need two programs with different jobs. The <strong>inference engine</strong> loads the model and does the calculations. The <strong>application</strong> gives you the chat, manages the models you download and passes your questions to the engine.</p>
-<p>The two complement each other and are often installed together, so it is easy to mistake them for a single program. For example, when I installed Unsloth Studio on my laptop, the installation added llama.cpp as well. Since then Unsloth Studio is the application I open to write, while llama.cpp is the engine that calculates the answers inside it. They are still two separate programs, so much so that the same application can use different engines. Unsloth uses llama.cpp for models in GGUF format, like the one in this guide, and on Macs it can use MLX too. With a suitable graphics card you can add other engines, such as vLLM or ExLlamaV3.</p>
-<p>Engines and applications are used in two ways. With a <strong>GUI</strong>, a graphical interface, you work with windows and buttons, in a program or in the browser. Or with a <strong>CLI</strong>, the command line, where you type commands in the terminal. Many programs offer both.</p>
+<p>The two complement each other and are often installed together, so it is easy to mistake them for a single program. For example, when I installed Unsloth Studio on my laptop, the installation added llama.cpp as well. Since then, Unsloth Studio has been the application I open to write, while llama.cpp has been the engine that calculates the answers inside it. They are still two separate programs, so much so that the same application can use different engines. Unsloth uses llama.cpp for models in GGUF format, like the one in this guide, and on Macs it can use MLX too. With a suitable graphics card you can add other engines, such as vLLM or ExLlamaV3.</p>
+<p>Engines and applications are used in two ways. With a <strong>GUI</strong>, a graphical interface, you work with windows and buttons, in a program or in the browser. Or, with a <strong>CLI</strong>, the command line, you type commands in the terminal. Many programs offer both.</p>
 <h3>The inference engines</h3>
 <p>The inference engine loads the model into memory and generates the answer. There are many of them: these are only a few examples. Which one suits you depends mostly on the hardware.</p>
 <table class="guide-table lab-table">
@@ -161,13 +161,13 @@
   <th scope="row"><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer"><span class="lab-software-label"><img src="/images/ai-lab/software/llama-cpp.svg" alt="" width="44" height="44" loading="lazy">llama.cpp</span></a></th>
   <td data-label="GUI">Yes</td>
   <td data-label="CLI">Yes</td>
-  <td data-label="What it does">The most common inference engine on home computers. It works without a graphics card too, and it is the one at work inside Unsloth Studio and LM Studio. It starts from the terminal and has a chat that opens in the browser</td>
+  <td data-label="What it does">The most common inference engine on home computers. It works without a graphics card too, and it is the one at work inside Unsloth Studio and LM Studio. You start it from the terminal and it has a chat that opens in the browser</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://github.com/JustVugg/colibri" target="_blank" rel="noopener noreferrer"><span class="lab-software-label"><img src="/images/ai-lab/software/colibri.svg" alt="" width="44" height="44" loading="lazy">colibrì</span></a></th>
   <td data-label="GUI">Yes</td>
   <td data-label="CLI">Yes</td>
-  <td data-label="What it does">An inference engine for very large models: it keeps part of the model in memory and reads the rest from the disk. It starts from the terminal and has a chat that opens in the browser</td>
+  <td data-label="What it does">An inference engine for very large models: it keeps part of the model in memory and reads the rest from the disk. You start it from the terminal and it has a chat that opens in the browser</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer"><span class="lab-software-label"><img src="/images/ai-lab/software/vllm.webp" alt="" width="44" height="44" loading="lazy">vLLM</span></a></th>
@@ -198,7 +198,7 @@
   <th scope="row"><a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer"><span class="lab-software-label"><img src="/images/ai-lab/software/unsloth-studio.png" alt="" width="44" height="44" loading="lazy">Unsloth Studio</span></a></th>
   <td data-label="GUI">Yes</td>
   <td data-label="CLI">Yes</td>
-  <td data-label="What it does">It lets you adjust how the model uses the computer. It starts from the terminal and opens in the browser</td>
+  <td data-label="What it does">It lets you adjust how the model uses the computer. You start it from the terminal and it opens in the browser</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer"><span class="lab-software-label"><img src="/images/ai-lab/software/lm-studio.svg" alt="" width="44" height="44" loading="lazy">LM Studio</span></a></th>
@@ -286,7 +286,7 @@ How much did it cost?</code></pre></div>
 <section class="lab-section" id="expect" aria-labelledby="expect-title">
 <h2 id="expect-title">What to expect</h2>
 <p><strong>Cloud model.</strong> The models behind ChatGPT, Claude or Gemini run in the provider’s data centres, on accelerators with far more memory and bandwidth than a home computer. They can therefore be much larger, work on longer texts and answer more quickly.</p>
-<p><strong>Local model.</strong> Here inference, the calculation of the answer, happens on your computer. The model has to fit in your memory, so it usually has fewer parameters and is quantized, which means compressed with a small loss of precision. It is generally slower and makes more mistakes. In return, your questions and documents do not pass through a provider’s servers, the model works without the Internet too, and you pay no subscription. For a bill or a medical report, that can matter more than speed.</p>
+<p><strong>Local model.</strong> Here inference, the calculation of the answer, happens on your computer. The model has to fit in your memory, so it usually has fewer parameters and is quantized, which means compressed with a small loss of precision. It is generally slower and makes more mistakes. In return, your questions and documents do not pass through a provider’s servers, the model works without the internet too, and you pay no subscription. For a bill or a medical report, that can matter more than speed.</p>
 <p>Speed is measured in tokens per second, and a token is a small piece of a word. On my laptop the model writes about 11 per second: the answer forms as you read it. Unsloth uses the integrated graphics by itself. With the processor alone, the tokens drop to about 7 per second.</p>
 <p>Knowledge depends on the size of the model. A small model like this one knows less and sometimes makes things up. That is why it is better to give it the text to work on, as in the washing machine test, instead of asking it for facts from memory. If the text is very long, give it only the part you need: the model answers sooner.</p>
 <p>If the whole computer suddenly slows down while you use it, the model is too big for your memory. In that case download a smaller one.</p>
