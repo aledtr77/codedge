@@ -312,11 +312,12 @@ function devPagesRewrite() {
         const [pathname, query = ''] = req.url.split('?');
         if (!pathname || pathname.startsWith('//')) return next();
 
-        // The runner lives in public/ and its sandbox has an opaque origin: give
-        // it the directory index and the CORS header production has.
-        if (pathname.startsWith('/js-runner/')) {
+        // The runners live in public/ and their sandbox has an opaque origin: give
+        // them the directory index and the CORS header production has.
+        const [runner] = /^\/(?:js-runner|devtools-page)\//.exec(pathname) ?? [];
+        if (runner) {
           res.setHeader('Access-Control-Allow-Origin', '*');
-          if (pathname === '/js-runner/') req.url = '/js-runner/index.html';
+          if (pathname === runner) req.url = `${runner}index.html`;
           return next();
         }
 
@@ -458,7 +459,7 @@ function cspHashesPlugin(outDir) {
       const rewritten = fs
         .readFileSync(headersFile, 'utf8')
         .replace(/^(\s*Content-Security-Policy:\s*)(.+)$/gim, (line, label, policy) => {
-          // /js-runner/ and /document-cover/ have a policy of their own: neither
+          // /js-runner/, /devtools-page/ and /document-cover/ have a policy of their own: none
           // receives the site's inline scripts.
           const sandboxed = /^sandbox\s/.test(policy);
           const directives = policy.split(';').map((part) => {

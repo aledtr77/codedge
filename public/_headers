@@ -8,12 +8,21 @@
   X-Permitted-Cross-Domain-Policies: none
 
 # Runs the code readers type in the JavaScript guide. Inline scripts are allowed
-# here and only here, because the sandbox directive gives the page an opaque
+# only here and in /devtools-page/ below, because the sandbox directive gives the page an opaque
 # origin: it cannot read the site's storage or touch the page that frames it.
 /js-runner/*
   ! Content-Security-Policy
   ! X-Frame-Options
   Content-Security-Policy: sandbox allow-scripts allow-forms; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+
+# The page the DevTools guide inspects, with the same confinement: the reader
+# types JavaScript in its Console. Its network is simulated, so it needs none.
+/devtools-page/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 

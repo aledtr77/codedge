@@ -1,6 +1,7 @@
-// Run after npm run build. The DevTools, Git and GitHub guides let readers fix
-// real errors and run commands: check in a real browser that every example
-// answers the way its text says, in both languages.
+// Run after npm run build. The DevTools, Git and GitHub guides let readers
+// inspect a page and run commands: check in a real browser that every example
+// answers the way its text says, in both languages. An argument limits the
+// run to the routes that contain it.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { chromePath, serveDist } from './lib/serve-dist.mjs';
@@ -30,7 +31,8 @@ const LABS = {
 const GOALS = { git: 4, github: 5 };
 
 async function openGuide(route) {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+  // Without the smooth scrolling, which can carry a button away from a click.
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await context.addInitScript(() => {
     if (window === window.top) localStorage.setItem('codedge:lang', location.pathname.startsWith('/it/') ? 'it' : 'en');
   });
@@ -38,7 +40,7 @@ async function openGuide(route) {
   const errors = [];
   page.on('pageerror', (error) => { if (error.stack?.includes('/assets/')) errors.push(error.message); });
   await page.goto(base + route);
-  await page.waitForSelector(':is(.code-explorer, .git-lab).is-ready');
+  await page.waitForSelector(':is(.code-explorer, .git-lab, .devtools-lab).is-ready');
   return { context, page, errors };
 }
 
@@ -48,7 +50,7 @@ async function checkWidths(page, route) {
     await page.waitForTimeout(150);
     const wide = await page.evaluate(() => {
       if (document.documentElement.scrollWidth > innerWidth) return ['the page'];
-      return [...document.querySelectorAll(':is(.git-lab, .tool-window, .code-explorer__btn)')]
+      return [...document.querySelectorAll(':is(.git-lab, .tool-window, .code-explorer__btn, .dt-window, .dt-toolbar, .dt-bar)')]
         .filter((box) => box.clientWidth && box.scrollWidth > box.clientWidth + 1).map((box) => box.id || box.textContent.slice(0, 40));
     });
     assert.deepEqual(wide, [], `Overflow at ${width}: ${route}`);
@@ -116,100 +118,247 @@ async function checkGitGuide(guide, route) {
   console.log(`PASS ${route}: every step, the challenge, 4 widths, language switch`);
 }
 
-async function checkDevToolsGuide(route) {
+// The windows do not depend on each other: a few pages share them out.
+const DEVTOOLS_PAGES = 3;
+
+async function playDevToolsWindows(route, turn) {
   const { context, page, errors } = await openGuide(route);
+  page.setDefaultTimeout(8000);
   const italian = route.startsWith('/it/');
   const say = (it, en) => (italian ? it : en);
-  const explorer = (key) => page.locator(`#explorer-${key}`);
-  const view = async (key, number) => {
-    await explorer(key).scrollIntoViewIfNeeded();
-    await explorer(key).locator(`.code-explorer__btn[data-piece="${number}"]`).click();
-  };
-  const until = async (read, expected, what) => {
-    const matches = (value) => (expected instanceof RegExp ? expected.test(value) : value === expected);
-    const deadline = Date.now() + 9000;
-    let value;
-    do {
-      value = await read().catch((error) => error.message);
-      if (matches(value)) return;
-      await page.waitForTimeout(60);
-    } while (Date.now() < deadline);
-    assert.fail(`${route} ${what}: expected ${expected}, got ${value}`);
-  };
-  const logged = (key, expected, what) => until(async () => (await explorer(key).locator('.code-explorer__line').allTextContents()).join('|'), expected, `${key} ${what}`);
-  const edit = async (key, from, to) => {
-    const editor = explorer(key).locator('textarea');
-    const code = await editor.inputValue();
-    assert.ok(code.includes(from), `${key}: "${from}" is not in the code`);
-    await editor.fill(code.replace(from, to));
-  };
-  const inside = (key) => explorer(key).frameLocator('iframe');
-  const line = (number, text) => new RegExp(`^${say('Riga', 'Line')} ${number}: ${text}`);
 
-  await view('console', 1);
-  await logged('console', line(2, 'ReferenceError'), 'view 1');
-  await edit('console', say('(prezz)', '(pric)'), say('(prezzo)', '(price)'));
-  await logged('console', '20', 'view 1 fixed');
-  await view('console', 2);
-  await logged('console', line(2, 'TypeError.*null'), 'view 2');
-  await edit('console', say('#cartello', '#board'), say('#insegna', '#sign'));
-  await until(() => inside('console').locator('h3').textContent({ timeout: 500 }), say('Aperto', 'Open'), 'view 2 fixed');
-  await view('console', 3);
-  await logged('console', line(1, 'SyntaxError: missing'), 'view 3');
-  await view('console', 4);
-  await logged('console', '21', 'view 4');
-  await edit('console', '"2"', '2');
-  await logged('console', '3', 'view 4 fixed');
+  // Everything a reader does in one window, by the names on the screen.
+  const open = async (key) => {
+    const root = page.locator(`#devtools-${key}`);
+    await root.locator('.dt-browser').scrollIntoViewIfNeeded();
+    const inside = root.frameLocator('iframe');
+    const loaded = () => root.locator('.dt-viewport[aria-busy="false"]').waitFor();
+    await loaded();
+    const lab = {
+      root, inside,
+      tab: (name) => root.getByRole('tab', { name, exact: true }).click(),
+      row: (text) => root.locator('.dt-row', { hasText: text }).first(),
+      rule: (selector) => root.locator('.dt-rule', { has: page.getByText(`${selector} {`, { exact: true }) }).first(),
+      property: (selector, name) => lab.rule(selector).locator('.dt-declaration', { has: page.getByText(name, { exact: true }) }),
+      type: async (target, text, clicks = 1) => {
+        await target.click({ clickCount: clicks });
+        await root.locator('.dt-edit').fill(text);
+        await root.locator('.dt-edit').press('Enter');
+      },
+      switchOff: (selector, name) => lab.property(selector, name).locator('input[type="checkbox"]').uncheck(),
+      reload: async () => {
+        await root.locator('.dt-browser__bar').getByRole('button', { name: say('Ricarica', 'Reload') }).click();
+        await loaded();
+      },
+      ask: async (code, answer) => {
+        await root.locator('.dt-prompt__field').fill(code);
+        await root.locator('.dt-prompt__field').press('Enter');
+        await root.locator('.dt-line--answer', { hasText: answer }).last().waitFor();
+      },
+      pauseAtSeven: async () => {
+        await root.getByRole('button', { name: 'Breakpoint, line 7', exact: true }).click();
+        // The page is another process: an answer proves the breakpoint got there.
+        await lab.tab('Console');
+        await lab.ask('7', '7');
+        await inside.locator('button').click();
+        await root.locator('.dt-code .is-paused').waitFor();
+      },
+      style: (selector, name) => inside.locator(selector).first().evaluate((el, property) => getComputedStyle(el)[property], name),
+      until: async (read, expected) => {
+        const deadline = Date.now() + 6000;
+        let value;
+        do {
+          value = await read();
+          if (value === expected) return;
+          await page.waitForTimeout(50);
+        } while (Date.now() < deadline);
+        assert.fail(`${route} ${key}: expected ${expected}, got ${value}`);
+      },
+      finished: async () => {
+        await lab.until(() => root.locator('[data-goal]:not(.is-done)').evaluateAll((all) => all.map((goal) => goal.dataset.goal).join()), '');
+      },
+    };
+    return lab;
+  };
+  const cls = (it, en) => `.${say(it, en)}`;
+  const button = cls('pulsante', 'button');
+  const photo = say('treno.jpg', 'train.jpg');
 
-  const stops = say('fermate', 'stops');
-  for (const [index, answer] of [say('Linea 12', 'Line 12'), '3', 'null'].entries()) {
-    await view('ask', index + 1);
-    await logged('ask', answer, `view ${index + 1}`);
+  const scenes = {
+    open: async (lab) => {
+      await lab.inside.locator('h1').click({ button: 'right' });
+      await lab.root.getByRole('menuitem', { name: say('Ispeziona', 'Inspect') }).click();
+      assert.match(await lab.root.locator('.dt-row[aria-selected="true"]').textContent(), /<h1/);
+      await lab.tab('Network');
+      await lab.root.getByRole('button', { name: 'Close DevTools' }).click();
+      assert.equal(await lab.root.locator('.dt-tools').isVisible(), false);
+    },
+    elements: async (lab) => {
+      await lab.row('<ul').locator('.dt-arrow').click();
+      assert.equal(await lab.root.locator('.dt-row', { hasText: '<li>' }).count(), 3);
+      await lab.root.getByRole('button', { name: /Select an element/ }).click();
+      await lab.inside.locator('img').click();
+      await lab.row('<img').and(lab.root.locator('[aria-selected="true"]')).waitFor();
+      await lab.type(lab.row('<h1').locator('.dt-text'), 'Test', 2);
+      await lab.until(() => lab.inside.locator('h1').textContent(), 'Test');
+    },
+    styles: async (lab) => {
+      await lab.type(lab.property(button, 'padding').locator('.dt-declaration__value'), '12px 24px');
+      await lab.until(() => lab.style('button', 'paddingLeft'), '24px');
+      await lab.switchOff(button, 'background-color');
+      await lab.until(async () => await lab.style('button', 'backgroundColor') === 'rgb(30, 58, 95)', false);
+      await lab.reload();
+      await lab.until(() => lab.style('button', 'paddingLeft'), '4px');
+    },
+    struck: async (lab) => {
+      const lost = lab.property(button, 'color');
+      const isLost = () => lost.evaluate((line) => line.classList.contains('is-lost'));
+      await lab.until(isLost, true);
+      await lab.switchOff(`.menu ${button}`, 'color');
+      await lab.until(isLost, false);
+      await lab.until(() => lab.style('button', 'color'), 'rgb(255, 255, 255)');
+      await lab.type(lab.property(button, 'bordr-radius').locator('.dt-property'), 'border-radius');
+      await lab.until(() => lab.style('button', 'borderTopLeftRadius'), '8px');
+      assert.equal(await lab.root.locator('.dt-invalid').count(), 0);
+    },
+    box: async (lab) => {
+      assert.match(await lab.root.locator('.dt-box--padding').textContent(), /10.*24.*24.*10/);
+      await lab.root.locator('.dt-box--padding > .dt-box__top').hover();
+      await lab.root.locator('.dt-box--margin > .dt-box__bottom').hover();
+      await lab.tab('Styles');
+      await lab.type(lab.property(button, 'margin-bottom').locator('.dt-declaration__value'), '0');
+      await lab.until(() => lab.style('button', 'marginBottom'), '0px');
+    },
+    device: async (lab) => {
+      await lab.root.getByRole('button', { name: 'Toggle device toolbar' }).click();
+      await lab.root.getByLabel('Dimensions').selectOption('phone');
+      await lab.until(() => lab.style('h1', 'fontSize'), '18px');
+      const tooWide = () => lab.inside.locator('html').evaluate((el) => el.scrollWidth > innerWidth);
+      assert.equal(await tooWide(), true);
+      await lab.switchOff(cls('orari', 'times'), 'width');
+      await lab.until(tooWide, false);
+    },
+    errors: async (lab) => {
+      const line = lab.root.locator('.dt-line--error');
+      assert.match(await line.textContent(), /Uncaught TypeError.*null/);
+      assert.equal((await lab.root.locator('.dt-count').textContent()).trim(), '1');
+      await line.getByRole('button', { name: 'script.js:4' }).click();
+      assert.match(await lab.root.locator('.dt-code .is-marked').textContent(), /^4.*textContent/);
+      await lab.tab('Console');
+      await lab.ask(say('document.querySelector("#avviso")', 'document.querySelector("#notice")'), '<p id=');
+    },
+    ask: async (lab) => {
+      await lab.ask('document.querySelector("h1").textContent', say("'Orari dei treni'", "'Train times'"));
+      await lab.ask('document.querySelectorAll("li").length', '3');
+      await lab.ask(say('document.querySelector("#fermate")', 'document.querySelector("#stops")'), 'null');
+      await lab.ask('let n = 4; n * 2', '8');
+      await lab.ask('n + 1', '5');
+    },
+    network: async (lab) => {
+      assert.equal(await lab.root.locator('.dt-network tbody tr').count(), 0);
+      await lab.reload();
+      await lab.root.locator('.dt-status', { hasText: 'Finish' }).waitFor();
+      await lab.root.locator('.dt-network tbody .is-bad .dt-name').click();
+      assert.match(await lab.root.locator('.dt-headers').first().textContent(), /jpeg.*404 Not Found/);
+      await lab.tab('Elements');
+      await lab.type(lab.row('<img').locator('.dt-value').first(), photo, 2);
+      await lab.until(() => lab.inside.locator('img').evaluate((img) => img.naturalWidth > 0), true);
+      await lab.tab('Network');
+      await lab.inside.locator('button').click();
+      await lab.root.locator('.dt-name', { hasText: '.json' }).click();
+      await lab.tab('Response');
+      assert.match(await lab.root.locator('.dt-network__view').textContent(), /20/);
+      await lab.until(() => lab.inside.locator('p').textContent(), say('Bologna: 20 euro', 'Leeds: 20 euros'));
+    },
+    cache: async (lab) => {
+      const color = () => lab.style('button', 'backgroundColor');
+      await lab.reload();
+      await lab.until(color, 'rgb(30, 58, 95)');
+      await lab.root.locator('td', { hasText: '(memory cache)' }).first().waitFor();
+      await lab.root.getByLabel('Disable cache').check();
+      await lab.reload();
+      await lab.until(color, 'rgb(31, 138, 76)');
+    },
+    storage: async (lab) => {
+      const color = () => lab.style('body', 'backgroundColor');
+      await lab.until(color, 'rgb(27, 36, 48)');
+      await lab.root.getByRole('button', { name: 'Cookies' }).click();
+      await lab.root.getByRole('button', { name: 'Local storage' }).click();
+      const value = lab.root.getByRole('button', { name: say('scuro', 'dark'), exact: true });
+      await value.click();
+      await lab.type(value, say('chiaro', 'light'));
+      await lab.reload();
+      await lab.until(color, 'rgba(0, 0, 0, 0)');
+      await lab.root.getByRole('button', { name: 'Storage', exact: true }).click();
+      await lab.root.getByRole('button', { name: 'Clear site data' }).click();
+      await lab.reload();
+      await lab.until(() => lab.inside.locator('p').textContent(), say('Da dove parti?', 'Where are you leaving from?'));
+    },
+    sources: async (lab) => {
+      const total = lab.inside.locator(say('#totale', '#total'));
+      await lab.inside.locator('button').click();
+      await lab.until(() => total.textContent(), say('Totale: 25 euro', 'Total: 25 euros'));
+      await lab.pauseAtSeven();
+      assert.match(await lab.root.locator('.dt-code .is-paused').textContent(), /^7/);
+      await lab.root.getByRole('button', { name: /^Step over/ }).click();
+      await lab.root.locator('.dt-scope', { hasText: say('totale: 25', 'total: 25') }).waitFor();
+      await lab.tab('Console');
+      await lab.ask(say('prezzo - sconto', 'price - discount'), '15');
+      await lab.tab('Sources');
+      await lab.root.getByRole('button', { name: /^Step out/ }).click();
+      assert.match(await lab.root.locator('.dt-code .is-paused').textContent(), /^13/);
+      await lab.root.getByRole('button', { name: /^Resume/ }).click();
+      await lab.root.locator('.dt-paused').waitFor({ state: 'detached' });
+    },
+    lighthouse: async (lab) => {
+      await lab.root.getByRole('button', { name: 'Analyze page load' }).click();
+      await lab.root.locator('.dt-audits summary').first().click();
+      assert.equal(await lab.root.locator('.dt-gauge').count(), 4);
+    },
+    challenge: async (lab) => {
+      await lab.tab('Elements');
+      await lab.row('<button').click();
+      await lab.switchOff(`p + ${button}`, 'color');
+      await lab.until(() => lab.style('button', 'color'), 'rgb(255, 255, 255)');
+      await lab.type(lab.row('<img').locator('.dt-value').first(), photo, 2);
+      await lab.tab('Sources');
+      await lab.pauseAtSeven();
+      await lab.root.getByRole('button', { name: /^Step over/ }).click();
+    },
+  };
+  assert.deepEqual(await page.locator('.devtools-lab').evaluateAll((all) => all.map((lab) => lab.dataset.scene)), Object.keys(scenes));
+  for (const [key, play] of Object.entries(scenes).filter((_, index) => index % DEVTOOLS_PAGES === turn)) {
+    const lab = await open(key);
+    await play(lab).catch((error) => { throw new Error(`${route} ${key}: ${error.message}`, { cause: error }); });
+    await lab.finished();
   }
-  await edit('ask', `"#${stops}")`, `".${stops}").children.length`);
-  await logged('ask', '3', 'view 3 fixed');
-  await view('ask', 4);
-  await until(() => inside('ask').locator('h3').textContent({ timeout: 500 }), say('Linea 99', 'Line 99'), 'view 4');
-
-  const button = inside('elements').locator('a');
-  const style = (property) => button.evaluate((el, name) => getComputedStyle(el)[name], property);
-  await view('elements', 1);
-  await until(() => style('paddingLeft'), '4px', 'elements 1');
-  await view('elements', 3);
-  await until(() => style('backgroundColor'), 'rgba(0, 0, 0, 0)', 'elements 3');
-
-  const slider = explorer('device').locator('input[type="range"]');
-  const direction = () => inside('device').locator('div').evaluate((el) => getComputedStyle(el).flexDirection);
-  await view('device', 3);
-  await slider.fill('700');
-  await until(direction, 'row', 'device wide');
-  await slider.fill('400');
-  await until(direction, 'column', 'device narrow');
-
-  const total = () => inside('challenge').locator('p').textContent({ timeout: 500 });
-  const press = async () => {
-    await page.waitForTimeout(900);
-    await inside('challenge').locator('button').click();
-  };
-  await view('challenge', 1);
-  await press();
-  await logged('challenge', /TypeError.*null/, 'first fault');
-  await edit('challenge', say('#totalei', '#totals'), say('#totale', '#total'));
-  await press();
-  await until(total, say('Totale: 18 euro', 'Total: 18 euros'), 'second fault');
-  await view('challenge', 2);
-  await press();
-  await inside('challenge').locator('button').click();
-  await until(total, say('Totale: 16 euro', 'Total: 16 euros'), 'solution');
-
-  await view('network', 2);
-  assert.equal(await explorer('network').locator('.code-explorer__panel.is-active .is-bad').textContent(), '404');
-  await checkWidths(page, route);
-  await switchLanguage(page, italian);
-  assert.equal(await explorer('network').locator('.code-explorer__btn[data-piece="2"]').getAttribute('aria-pressed'), 'true');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(`PASS ${route}: every error and fix, 4 widths, language switch`);
+}
+
+async function checkDevToolsGuide(route) {
+  await Promise.all(Array.from({ length: DEVTOOLS_PAGES }, (_, turn) => playDevToolsWindows(route, turn)));
+
+  const { context, page, errors } = await openGuide(route);
+  const italian = route.startsWith('/it/');
+  await page.locator('#devtools-elements .dt-browser').scrollIntoViewIfNeeded();
+  await page.locator('#devtools-elements .dt-tree .dt-dots').first().waitFor();
+  // Windows start on their own as they get close: that must not move the guide.
+  await page.locator('#devtools-struck').evaluate((lab) => {
+    scrollTo({ top: lab.getBoundingClientRect().top + scrollY - innerHeight - 200, behavior: 'instant' });
+  });
+  const before = await page.evaluate(() => scrollY);
+  await page.locator('#devtools-struck .dt-row[aria-selected="true"]').waitFor({ state: 'attached' });
+  await page.waitForTimeout(700);
+  assert.equal(await page.evaluate(() => scrollY), before, `${route}: a window scrolled the guide`);
+  await checkWidths(page, route);
+  await switchLanguage(page, italian);
+  assert.equal(await page.locator('.devtools-lab .is-done').count(), 0, 'A translated window starts again');
+  await page.locator('#devtools-elements .dt-browser').scrollIntoViewIfNeeded();
+  await page.frameLocator('#devtools-elements iframe').getByText(italian ? 'Train times' : 'Orari dei treni').waitFor();
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log(`PASS ${route}: every goal in every window, 4 widths, language switch`);
 }
 
 async function checkWithoutJavaScript(route) {
@@ -219,6 +368,7 @@ async function checkWithoutJavaScript(route) {
   const shown = (selector) => page.locator(`${selector}:visible`).count();
   assert.equal(await shown('.code-explorer__explain'), await page.locator('.code-explorer__btn').count());
   assert.equal(await shown('.git-lab__step'), await page.locator('.git-lab__step').count());
+  assert.equal(await shown('.devtools-lab__fallback'), await page.locator('.devtools-lab').count());
   assert.equal(await shown(':is(.code-explorer__reset, .code-explorer__restart, .git-lab__restart, .git-lab__terminal)'), 0);
   await context.close();
   console.log(`PASS ${route}: readable without JavaScript`);
@@ -233,7 +383,8 @@ try {
     ['/it/tutorial/github-operativo/', (route) => checkGitGuide('github', route)],
     ['/tutorials/github-in-practice/', (route) => checkGitGuide('github', route)],
   ];
-  await Promise.all(guides.flatMap(([route, check]) => [check(route), checkWithoutJavaScript(route)]));
+  const wanted = guides.filter(([route]) => !process.argv[2] || route.includes(process.argv[2]));
+  await Promise.all(wanted.flatMap(([route, check]) => [check(route), checkWithoutJavaScript(route)]));
 } finally {
   await browser.close();
   server.close();

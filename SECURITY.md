@@ -32,9 +32,9 @@ The CSP permits exact build-generated hashes for required early scripts,
 disallows inline event handlers and JavaScript evaluation, and permits
 WebAssembly compilation for AVIF. HTML/CSS previews run in opaque sandboxed
 iframes with a separate restrictive policy; only the preview helper may execute.
-The JavaScript guide runs reader code in `/js-runner/`, the only page that allows
-inline scripts. Its own CSP has a `sandbox` directive without `allow-same-origin`,
-so even opened directly it has an opaque origin: no access to the site's storage,
+The JavaScript guide runs reader code in `/js-runner/`, the DevTools guide in
+`/devtools-page/`: the only two pages that allow inline scripts. Their own CSP has a `sandbox` directive without `allow-same-origin`,
+so even opened directly they have an opaque origin: no access to the site's storage,
 cookies or framing page, and no connections outside the site.
 Saved quiz results are validated and rendered through text nodes.
 
