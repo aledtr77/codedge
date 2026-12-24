@@ -12,9 +12,9 @@ multi-page Vite site with semantic HTML, modular CSS and JavaScript.
 
 ## Project role and AI use
 
-This is an AI-assisted personal project, not professional reference material. I set
+This is a personal project written entirely with AI, not professional reference material. I set
 the scope, organise the learning experience, choose what to publish and define the
-checks a change must pass. AI supports much of the implementation, translation and
+checks a change must pass. AI writes all the code, translations and
 documentation; I review the output, run the verification workflow and maintain the
 published result.
 
