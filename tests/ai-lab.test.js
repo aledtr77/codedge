@@ -11,9 +11,12 @@ const SECTIONS = ['problem', 'needs', 'steps', 'experience', 'limits', 'next'];
 const TOOL_SECTIONS = ['privacy', 'limits', 'terms'];
 // Second Brain is one message to paste, with nothing to install or download.
 const MESSAGE_SECTIONS = ['how', 'know'];
+// The document archive goes from what works alone to what adds the model.
+const ARCHIVE_SECTIONS = ['needs', 'archive', 'model', 'know'];
 
 const sectionsFor = (html) => {
   if (html.includes('data-document-cover')) return TOOL_SECTIONS;
+  if (html.includes('id="archive"')) return ARCHIVE_SECTIONS;
   return html.includes('AGENTS.md') ? MESSAGE_SECTIONS : SECTIONS;
 };
 
