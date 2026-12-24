@@ -167,6 +167,55 @@ body main > .ai-lab .lab-entries .lab-entry a.portfolio-text-link::after {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
 }
 
+.lab-table {
+  margin: 1rem 0 0.5rem;
+  line-height: 1.5;
+}
+
+.lab-table :is(th, td) {
+  text-align: left;
+  vertical-align: middle;
+}
+
+.lab-table tbody th {
+  color: #fff;
+}
+
+.lab-machines tbody th {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.lab-machines img {
+  flex: none;
+  width: 72px;
+  height: auto;
+}
+
+.lab-machines small {
+  display: block;
+  color: var(--shop-muted);
+  font-weight: 400;
+}
+
+.lab-bar {
+  display: block;
+  width: 100%;
+  min-width: 8rem;
+  height: 8px;
+  margin-top: 0.35rem;
+  border-radius: 4px;
+  background: var(--shop-line);
+  fill: var(--site-link-color);
+}
+
+.lab-dots {
+  color: #f2c46d;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
 .lab-steps {
   display: grid;
   gap: 2.25rem;
@@ -258,6 +307,34 @@ body main > .ai-lab .lab-entries .lab-entry a.portfolio-text-link::after {
   line-height: 1.6;
 }
 
+/* Too narrow for columns: each row becomes a block with its own labels. */
+@container (max-width: 640px) {
+  .lab-table thead {
+    display: none;
+  }
+
+  .lab-table :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .lab-table tr {
+    padding: 0.9rem 0;
+  }
+
+  .lab-table :is(th, td) {
+    padding: 0.2rem 0;
+  }
+
+  .lab-machines tbody th {
+    display: flex;
+  }
+
+  .lab-table td::before {
+    content: attr(data-label) ": ";
+    color: var(--shop-muted);
+  }
+}
+
 @container (min-width: 820px) {
   /* Heading beside its text. */
   .lab-section {
@@ -271,7 +348,7 @@ body main > .ai-lab .lab-entries .lab-entry a.portfolio-text-link::after {
   }
 
   .lab-section > h2 {
-    grid-row: 1 / span 9;
+    grid-row: 1 / span 12;
     grid-column: 1;
   }
 }
