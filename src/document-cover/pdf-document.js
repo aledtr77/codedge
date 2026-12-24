@@ -114,6 +114,7 @@ export async function openPdf(bytes) {
     blocks: pages.map(({ text }) => text),
     pages,
     coversOn,
+    boxOf: ({ block, start, end }) => boxesBetween(pages[block].boxes, start, end)[0],
     paintPreview: (index, width, canvas) => paint(pages[index], width / pages[index].width, canvas),
     characterAt: (index, x, y) => pages[index].boxes
       .findIndex((box) => box && x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]),

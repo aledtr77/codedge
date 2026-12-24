@@ -1,0 +1,56 @@
+const SITE = 'https://codedge.it';
+
+export const TEXTS = {
+  it: {
+    heading: 'Copri i dati personali nei documenti',
+    lead: 'Apri un PDF, un Word o un testo. L’app trova nomi, indirizzi e codici e li copre. Tu controlli e salvi la copia.',
+    prepare: 'Prepara l’app',
+    size: 'La prima volta scarica 153 MB. Poi funziona anche senza internet, e il documento resta sul tuo computer.',
+    reread: 'Rileggi sempre la copia prima di mandarla: qualcosa può sfuggire.',
+    install: 'Installa l’app',
+    guide: 'Come funziona',
+    terms: 'Termini',
+    privacy: 'Privacy',
+    licenses: 'Licenze',
+    forget: 'Elimina i 153 MB',
+    progress: 'Scaricamento',
+    states: {
+      frameTitle: 'Area isolata dove apri il documento',
+      downloading: 'Scarico quello che serve…',
+      starting: 'Avvio l’app…',
+      failed: 'Non sono riuscito ad avviare l’app. Controlla la connessione e riprova.',
+      forgotten: 'Eliminati',
+    },
+    links: {
+      guide: `${SITE}/it/ai-lab/anonimizzazione-locale/`,
+      terms: `${SITE}/it/termini-servizio/#document-cover`,
+      privacy: `${SITE}/it/privacy-policy/#ai-and-data`,
+    },
+  },
+  en: {
+    heading: 'Cover the personal data in your documents',
+    lead: 'Open a PDF, a Word file or a text. The app finds names, addresses and codes and covers them. You check and save the copy.',
+    prepare: 'Set up the app',
+    size: 'The first time it downloads 153 MB. After that it also works offline, and the document stays on your computer.',
+    reread: 'Always reread the copy before you send it: something can be missed.',
+    install: 'Install the app',
+    guide: 'How it works',
+    terms: 'Terms',
+    privacy: 'Privacy',
+    licenses: 'Licences',
+    forget: 'Delete the 153 MB',
+    progress: 'Download',
+    states: {
+      frameTitle: 'Isolated area where you open the document',
+      downloading: 'Downloading what the app needs…',
+      starting: 'Starting the app…',
+      failed: 'I could not start the app. Check the connection and try again.',
+      forgotten: 'Deleted',
+    },
+    links: {
+      guide: `${SITE}/ai-lab/local-anonymisation/`,
+      terms: `${SITE}/terms-of-service/#document-cover`,
+      privacy: `${SITE}/privacy-policy/#ai-and-data`,
+    },
+  },
+};

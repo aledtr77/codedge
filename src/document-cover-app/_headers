@@ -1,0 +1,9 @@
+# The frame that holds the document gets its page from this one, so it inherits
+# this policy; its own, stricter one is written inside it by the build and closes
+# the network. frame-src 'none': the frame cannot be sent to any address.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval' __FRAME_SCRIPT__; style-src 'self' __FRAME_STYLE__; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()

@@ -106,6 +106,7 @@ function close() {
   opened?.close();
   opened = null;
   coverage = null;
+  lastShown.clear();
   workspace.replaceChildren();
   workspace.hidden = true;
   start.hidden = false;
@@ -116,6 +117,7 @@ function close() {
 // ---- Preview ---------------------------------------------------------------
 
 let refreshPreview = () => {};
+let elementAt = () => null;
 let isDrawing = false;
 
 function change(action) {
@@ -165,8 +167,17 @@ function textPreview() {
       paragraph.replaceChildren(...nodes);
     });
   };
+  elementAt = ({ block, start: from }) => [...paragraphs[block].querySelectorAll('[data-offset]')]
+    .findLast(({ dataset }) => Number(dataset.offset) <= from);
   refreshPreview();
   return holder;
+}
+
+function placeOn(node, page, box) {
+  Object.assign(node.style, {
+    left: `${box[0] / page.width * 100}%`, top: `${box[1] / page.height * 100}%`,
+    width: `${(box[2] - box[0]) / page.width * 100}%`, height: `${(box[3] - box[1]) / page.height * 100}%`,
+  });
 }
 
 async function pdfPreview(holder) {
@@ -178,13 +189,21 @@ async function pdfPreview(holder) {
       const page = opened.pages[index];
       layer.replaceChildren(...opened.coversOn(index, coverage).map(({ item, box }) => {
         const cover = element('span', { className: 'page__cover', title: item ? label(item) : '' });
-        Object.assign(cover.style, {
-          left: `${box[0] / page.width * 100}%`, top: `${box[1] / page.height * 100}%`,
-          width: `${(box[2] - box[0]) / page.width * 100}%`, height: `${(box[3] - box[1]) / page.height * 100}%`,
-        });
+        placeOn(cover, page, box);
         return cover;
       }));
     });
+  };
+
+  // Lies over the page only while it is being shown.
+  const pointer = element('span', { className: 'page__spot' });
+  elementAt = (spot) => {
+    const box = opened.boxOf(spot);
+    const sheet = layers[spot.block]?.parentElement;
+    if (!box || !sheet) return null;
+    placeOn(pointer, opened.pages[spot.block], box);
+    sheet.append(pointer);
+    return pointer;
   };
 
   const current = opened;
@@ -249,6 +268,23 @@ const reviewed = element('input', { type: 'checkbox', id: 'reviewed' });
 const save = element('button', { type: 'button', className: 'button button--main', textContent: messages.download, disabled: true });
 const outcome = element('p', { className: 'status', role: 'status' });
 
+// Every press goes to the next place where the value appears.
+const lastShown = new Map();
+function showInDocument(key) {
+  const preview = workspace.querySelector('.preview');
+  const spots = coverage.spots(key);
+  const turn = ((lastShown.get(key) ?? -1) + 1) % spots.length;
+  lastShown.set(key, turn);
+  const target = elementAt(spots[turn]);
+  if (!target) return;
+  const area = preview.getBoundingClientRect();
+  const { top, height } = target.getBoundingClientRect();
+  preview.scrollTop += top - area.top - (area.height - height) / 2;
+  // On a narrow screen the list is below the document.
+  if (area.bottom < 0 || area.top < 0) preview.scrollIntoView();
+  target.animate([{ outline: '4px solid #ff9f1c', outlineOffset: '3px' }, { outline: '4px solid transparent', outlineOffset: '3px' }], { duration: 1800, easing: 'ease-in' });
+}
+
 function refreshPanel() {
   // A change after the reread asks for another look.
   reviewed.checked = false;
@@ -265,7 +301,10 @@ function refreshPanel() {
       box.dataset.key = item.key;
       box.addEventListener('change', () => change(() => coverage.setCovered(item.key, box.checked)));
       const times = item.count > 1 ? [element('small', { textContent: fill(messages.times, { n: item.count }) })] : [];
-      return element('label', {}, box, element('span', { textContent: item.value }), ...times);
+      const show = element('button', { type: 'button', className: 'found__show', textContent: messages.show });
+      show.setAttribute('aria-label', fill(messages.showLabel, { value: item.value }));
+      show.addEventListener('click', () => showInDocument(item.key));
+      return element('div', { className: 'found__item' }, element('label', {}, box, element('span', { textContent: item.value }), ...times), show);
     }))];
   });
   list.replaceChildren(...(groups.length ? groups : [element('p', { className: 'note', textContent: messages.nothingFound })]));

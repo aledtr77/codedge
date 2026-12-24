@@ -140,6 +140,7 @@ export function createCoverage(blocks) {
     rangesIn,
     labels,
     list: () => inReadingOrder().map((item) => ({ ...item, count: spotsOf(item).reduce((sum, spots) => sum + spots.length, 0) })),
+    spots: (key) => spotsOf(items.get(key)).flatMap((spots, block) => spots.map(([start, end]) => ({ block, start, end }))),
     setCovered: (key, covered) => { items.get(key).covered = covered; },
   };
 }

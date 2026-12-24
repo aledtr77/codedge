@@ -2,7 +2,9 @@ import { deleteEngine, isEngineSaved, loadEngine } from "./engine-download.js";
 
 // This page prepares the engine and hands it to the isolated frame. It never
 // receives the document: the frame only reports its own state.
-export function initDocumentCover() {
+const openSitePage = (frame) => { frame.src = `/document-cover/?lang=${document.documentElement.lang}`; };
+
+export function initDocumentCover({ openPage = openSitePage } = {}) {
   const tool = document.querySelector("[data-document-cover]");
   const setup = tool.querySelector(".document-cover__setup");
   const prepare = tool.querySelector("[data-prepare]");
@@ -36,7 +38,7 @@ export function initDocumentCover() {
       frame.title = tool.dataset.frameTitle;
       frame.setAttribute("sandbox", "allow-scripts allow-downloads");
       frame.setAttribute("referrerpolicy", "no-referrer");
-      frame.src = `/document-cover/?lang=${document.documentElement.lang}`;
+      await openPage(frame);
       const states = {
         ready: () => frame.contentWindow.postMessage(
           { type: "document-cover:engine", files }, "*", Object.values(files).map(({ buffer }) => buffer),

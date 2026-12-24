@@ -19,6 +19,8 @@ const MESSAGES = {
     add: 'Copri',
     notFound: '"{value}" non c\'è nel documento.',
     times: '{n} volte',
+    show: 'Trova',
+    showLabel: 'Trova «{value}» nel documento',
     images: 'Codici a barre, QR, firme e immagini non vengono coperti da soli, e un codice può contenere nome e indirizzo. Coprili con «Disegna una copertura».',
     wordImages: 'Le immagini di questo documento non finiscono nella copia.',
     unreadable: 'Non riesco a leggere il testo di queste pagine: {pages}. Qui non viene coperto niente da solo: copri tu ogni dato con il riquadro.',
@@ -66,6 +68,8 @@ const MESSAGES = {
     add: 'Cover',
     notFound: '"{value}" is not in the document.',
     times: '{n} times',
+    show: 'Find',
+    showLabel: 'Find “{value}” in the document',
     images: 'Barcodes, QR codes, signatures and pictures are not covered automatically, and a code can hold a name and address. Cover them with “Draw a cover”.',
     wordImages: 'The pictures in this document are left out of the copy.',
     unreadable: 'I cannot read the text on these pages: {pages}. Nothing is covered automatically there: cover every detail yourself by drawing over it.',
@@ -95,6 +99,8 @@ const MESSAGES = {
   },
 };
 
-export const lang = new URLSearchParams(location.search).get('lang') === 'it' ? 'it' : 'en';
+// The site asks for a language in the address, the app writes it in the page.
+const requested = new URLSearchParams(location.search).get('lang') ?? document.documentElement.lang;
+export const lang = requested === 'it' ? 'it' : 'en';
 export const messages = MESSAGES[lang];
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_match, name) => values[name]);

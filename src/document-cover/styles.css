@@ -30,15 +30,17 @@ h2 { font-size: 1.125rem; }
 
 .start {
   display: grid;
-  align-content: start;
+  flex: 1;
+  grid-template-rows: 1fr auto;
   gap: 1rem;
   text-align: center;
 }
 
 .drop {
   display: grid;
+  align-content: center;
   gap: 0.375rem;
-  padding: 4rem 1rem;
+  padding: 2rem 1rem;
   border: 2px dashed var(--line);
   border-radius: 0.75rem;
   background: var(--surface);
@@ -117,6 +119,8 @@ h2 { font-size: 1.125rem; }
 .page canvas { display: block; width: 100%; height: auto; }
 .page__covers { position: absolute; inset: 0; }
 .page__cover { position: absolute; background: #000; }
+/* Shows where a value is, without changing what is covered. */
+.page__spot { position: absolute; pointer-events: none; }
 .page__cover:hover { background: #1f5f86; }
 .preview--drawing .page { cursor: crosshair; touch-action: none; }
 
@@ -127,7 +131,22 @@ h2 { font-size: 1.125rem; }
   padding: 1rem;
 }
 
-.found { display: grid; gap: 0.75rem; }
+/* The list scrolls alone, so the button that saves the copy stays in sight. */
+.found { display: grid; flex: 1 1 0; align-content: start; gap: 0.75rem; min-height: 10rem; overflow: auto; }
+.found__item { display: flex; align-items: flex-start; gap: 0.75rem; }
+.found__item label { flex: 1; min-width: 0; }
+
+.found__show {
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.found__show:hover { text-decoration: underline; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
 
@@ -194,5 +213,6 @@ input[type="text"] {
 
   .preview { max-height: 36rem; }
 
-  .panel { overflow: visible; }
+  .panel, .found { overflow: visible; }
+  .found { flex: none; min-height: 0; }
 }
