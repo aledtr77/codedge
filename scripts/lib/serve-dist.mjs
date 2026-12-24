@@ -32,10 +32,10 @@ const MIME = {
   '.wasm': 'application/wasm',
 };
 
-function resolveFile(directory, urlPath) {
+function resolveFile(urlPath) {
   const clean = decodeURIComponent(urlPath.split('?')[0]);
-  const target = resolve(directory, `.${clean}`);
-  const localPath = relative(directory, target);
+  const target = resolve(DIST, `.${clean}`);
+  const localPath = relative(DIST, target);
   if (localPath === '..' || localPath.startsWith(`..${sep}`)) return null;
   if (existsSync(target) && statSync(target).isFile()) return target;
   const index = join(target, 'index.html');
@@ -44,10 +44,10 @@ function resolveFile(directory, urlPath) {
 
 // Use the same response policies as production. A browser check without the
 // CSP can pass while an iframe or a WASM encoder is blocked on the live site.
-function responseHeaders(directory) {
+function responseHeaders() {
   const rules = [];
   let current;
-  for (const line of readFileSync(join(directory, '_headers'), 'utf8').split('\n')) {
+  for (const line of readFileSync(join(DIST, '_headers'), 'utf8').split('\n')) {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
     if (!/^\s/.test(line)) {
       const pattern = line.trim().split('*').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*');
@@ -67,12 +67,12 @@ function responseHeaders(directory) {
 }
 
 /** Resolves to { server, base }. Call server.close() when finished. */
-export function serveDist({ directory = DIST, port = 0 } = {}) {
-  const headersFor = responseHeaders(directory);
+export function serveDist() {
+  const headersFor = responseHeaders();
   const server = createServer((req, res) => {
     let file;
     try {
-      file = resolveFile(directory, req.url || '/');
+      file = resolveFile(req.url || '/');
     } catch {
       res.writeHead(400);
       res.end('Bad request');
@@ -80,7 +80,7 @@ export function serveDist({ directory = DIST, port = 0 } = {}) {
     }
     const headers = headersFor((req.url || '/').split('?')[0]);
     if (!file) {
-      const notFound = join(directory, '404.html');
+      const notFound = join(DIST, '404.html');
       res.writeHead(404, { ...headers, 'content-type': MIME['.html'] });
       res.end(existsSync(notFound) ? readFileSync(notFound) : 'not found');
       return;
@@ -89,9 +89,8 @@ export function serveDist({ directory = DIST, port = 0 } = {}) {
     res.end(readFileSync(file));
   });
 
-  return new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(port, '127.0.0.1', () => {
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => {
       resolve({ server, base: `http://127.0.0.1:${server.address().port}` });
     });
   });
