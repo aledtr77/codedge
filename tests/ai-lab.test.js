@@ -6,7 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { routePairs, sourceDirForRoute } from '@/i18n/routes.mjs';
 
-const SECTIONS = ['problem', 'needs', 'steps', 'experience', 'limits', 'next'];
+const SECTIONS = ['needs', 'program', 'steps', 'expect'];
 // A page that holds a working tool needs no steps, only what to know about it.
 const TOOL_SECTIONS = ['privacy', 'limits', 'terms'];
 // Second Brain is one message to paste, with nothing to install or download.

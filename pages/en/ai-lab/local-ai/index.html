@@ -58,7 +58,7 @@
           <p class="section-kicker"><a href="/ai-lab/">AI Lab</a></p>
           <h1 id="ai-lab-title">Local AI on everyday hardware</h1>
           <p class="shop-lead">You install an AI model on your computer and talk to it even without the internet. It is the starting point, with the speed I measured on an ordinary laptop.</p>
-          <p>This is my small experience, not the best solution there is. It works, it is simple and you can repeat it.</p>
+          <p>This guide describes my own experience. It is not the best solution there is, but it works, it is simple and you can repeat it.</p>
         </div>
         <figure class="lab-figure">
           <img src="/images/ai-lab/local-ai-836.webp" srcset="/images/ai-lab/local-ai-836.webp 836w, /images/ai-lab/local-ai-1672.webp 1672w" sizes="(max-width: 1000px) 90vw, 50vw" alt="Desktop with a code editor, a chat with a model, terminals and memory use" width="1672" height="941" decoding="async">
@@ -66,146 +66,85 @@
         </figure>
       </div>
       <div class="lab-guide">
-<aside class="lab-aside" aria-labelledby="brief-title">
-<h2 id="brief-title">In short</h2>
-<dl class="project-record project-record--stacked">
-  <div><dt>What you get</dt><dd>An AI chat that works without the internet too</dd></div>
-  <div><dt>Program</dt><dd>Unsloth Studio, which uses llama.cpp</dd></div>
-  <div><dt>Environment used</dt><dd>Linux Mint, 32 GB of memory, no dedicated graphics card</dd></div>
-  <div><dt>Cost</dt><dd>None</dd></div>
-</dl>
-<nav aria-labelledby="toc-title">
-<h2 id="toc-title">On this page</h2>
-<ul>
-<li><a href="#problem">The problem</a></li>
-<li><a href="#needs">What you need</a></li>
-<li><a href="#steps">The steps</a></li>
-<li><a href="#experience">How it went for me</a></li>
-<li><a href="#limits">Where it goes wrong</a></li>
-<li><a href="#next">From here on</a></li>
-</ul>
-</nav>
-</aside>
 <div class="lab-body">
-<section class="lab-section" id="problem" aria-labelledby="problem-title">
-<h2 id="problem-title">The problem</h2>
-<p>When you write to an online chat, the text travels to someone else’s computer. For a recipe that is fine. For a bill or a medical report, maybe not.</p>
-<p>A local model works on your computer. It is less capable than the online ones, but it is often enough to summarise a page or find a date. It is also the base for the other three guides.</p>
-</section>
 <section class="lab-section" id="needs" aria-labelledby="needs-title">
 <h2 id="needs-title">What you need</h2>
-<ul>
-  <li>Memory: at least 16 GB, 32 is better. It depends on the model you load and how you use it: the bigger the model and the longer the text, the more memory you need. For large models 32 GB may not be enough.</li>
-  <li>Disk space: the file of the model I use weighs 2.7 GB.</li>
-  <li>A dedicated graphics card helps, but you do not need one here.</li>
-</ul>
-<h3>Implementation environment used</h3>
+<p>You need a computer with at least 16 GB of memory, better 32. The AI model I use in this guide takes 2.7 GB on disk and about 4 GB of memory while it works. Larger models answer better, but they need much more memory. A dedicated graphics card helps, but it is not required.</p>
+<p>I use a laptop with Linux Mint 22.3, an Intel Core Ultra 5 225H processor, 32 GB of memory and integrated graphics. The commands in this guide are for Linux. For Windows and macOS follow the official <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a> instructions.</p>
+</section>
+<section class="lab-section" id="program" aria-labelledby="program-title">
+<h2 id="program-title">Which program to use</h2>
+<p>An AI model is a file, and on its own it does nothing. To talk to it you need a program that loads it into memory and gives you a chat to write in. There are many programs like that, and I tried several before choosing:</p>
 <dl class="project-record">
-  <div><dt>System</dt><dd>Linux Mint 22.3</dd></div>
-  <div><dt>Computer</dt><dd>Laptop with Intel Core Ultra 5 225H, 32 GB of memory, integrated graphics</dd></div>
-  <div><dt>Programs</dt><dd>Unsloth Studio 2026.12</dd></div>
-  <div><dt>Model</dt><dd>Qwen3.5 4B, Q4_K_M</dd></div>
+  <div><dt><a href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer">LM Studio</a></dt><dd>An application with windows and buttons, where you search for a model, download it and open the chat</dd></div>
+  <div><dt><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a></dt><dd>A simple program for downloading models and using them, from the terminal too</dd></div>
+  <div><dt><a href="https://github.com/JustVugg/colibri" target="_blank" rel="noopener noreferrer">colibrì</a></dt><dd>A program that runs very large models by reading part of them from the disk</dd></div>
+  <div><dt><a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a></dt><dd>A chat that opens in the browser, where you download models and adjust how they use the computer</dd></div>
 </dl>
-<p>It is not a requirement: it is where I tried the steps. These programs exist for Windows and macOS too, where the installation commands are different. For those, follow the official instructions for <a href="https://unsloth.ai/docs/new/studio/install" target="_blank" rel="noopener noreferrer">Unsloth Studio</a>.</p>
+<p>Unsloth Studio is the one I got on with best, and it gave me the best results on my laptop, so this guide uses Unsloth. That choice is tied to my computer: on yours another program might do better, and trying them costs nothing.</p>
 </section>
 <section class="lab-section" id="steps" aria-labelledby="steps-title">
-<h2 id="steps-title">The steps</h2>
+<h2 id="steps-title">Install and try it</h2>
 <ol class="lab-steps">
 <li>
 <div>
-<h3>See how much memory you have</h3>
-<p>Open the terminal and look at the “available” column. That is the space you can really use.</p>
-</div>
-<div>
+<h3>Check the free memory</h3>
+<p>Open the terminal and type this command. The “available” column says how much memory the model can use. This guide needs at least 5 GB.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>free -h</code></pre></div>
 </div>
 </li>
 <li>
 <div>
 <h3>Install Unsloth Studio</h3>
-<p>The first command sets up the basic tools. The second installs the light version of Unsloth, which is for using models and not for training them.</p>
-</div>
-<div>
+<p>The first command installs the tools Unsloth needs. The second installs the light version of Unsloth, which is for using models and not for training them.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>sudo apt install git curl cmake build-essential
 curl -fsSL https://unsloth.ai/install.sh | UNSLOTH_NO_TORCH=1 sh</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Start it</h3>
-<p>Open <code>http://127.0.0.1:8888</code> in the browser and choose a password. That 127.0.0.1 means “this computer”: others cannot get in.</p>
-</div>
-<div>
+<h3>Start Unsloth</h3>
+<p>After this command open <code>http://127.0.0.1:8888</code> in the browser and choose a password. The address 127.0.0.1 means your own computer: Unsloth cannot be opened from other devices. Leave the terminal open, because closing it stops Unsloth too.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>unsloth studio</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Download a model</h3>
-<p>In the chat press “Select model” at the top left and search for the name below. Among the versions choose Q4_K_M: it is compressed, takes less space and loses little.</p>
-</div>
-<div>
+<h3>Download the model</h3>
+<p>In the Unsloth chat press “Select model”, at the top left, and search for the name below. Unsloth offers several versions of the same model: choose Q4_K_M, which is compressed, takes less space and loses little quality.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>unsloth/Qwen3.5-4B-GGUF</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Try something you already know the answer to</h3>
-<p>Paste these lines and look at the three answers. The third matters most: the price is not in the text, so the model should tell you it does not know.</p>
-</div>
-<div>
+<h3>Ask the model a question</h3>
+<p>Paste this text into the chat. It contains two facts and three questions:</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>The washing machine was bought on 14 May 2025.
 The warranty lasts two years.
 
 When was it bought?
 When does the warranty expire?
 How much did it cost?</code></pre></div>
+<p>The first two answers can be worked out from the text. The price is not in the text, so the model should answer that it does not know. If it makes up a figure, you have just seen the main flaw of small models.</p>
 </div>
 </li>
 <li>
 <div>
-<h3>Go offline and try again</h3>
-<p>Turn off the Wi-Fi and ask another question. If it answers, the model really is working on your computer. To close everything go back to the terminal and press Ctrl+C.</p>
-</div>
-</li>
-<li>
-<div>
-<h3>Create a key for the other guides</h3>
-<p>The scripts that talk to the model need it. In Unsloth open “Settings”, then “API”, and create a key. Copy it straight away, because you see it only once. Then write it in the terminal like this:</p>
-</div>
-<div>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>export AI_KEY="sk-unsloth-your-key"</code></pre></div>
+<h3>Try it without the internet</h3>
+<p>Turn off the Wi-Fi and ask another question. If the model answers, it really is working on your computer and what you write goes nowhere else. When you are done, go back to the terminal and press Ctrl+C to close Unsloth.</p>
 </div>
 </li>
 </ol>
 </section>
-<section class="lab-section" id="experience" aria-labelledby="experience-title">
-<h2 id="experience-title">How it went for me</h2>
-<p>My laptop has an Intel Core Ultra 5 225H processor and integrated graphics. I measured the speed with Qwen3.5 4B, three times for each test.</p>
-<dl class="project-record">
-  <div><dt>With integrated graphics</dt><dd>About 11 tokens per second</dd></div>
-  <div><dt>Processor only</dt><dd>About 7 tokens per second</dd></div>
-  <div><dt>Loading the model</dt><dd>4 seconds</dd></div>
-  <div><dt>Memory used by the model</dt><dd>About 4 GB, 5 with room for long texts</dd></div>
-</dl>
-<p>The memory is for the model alone: the system, the browser and Unsloth come on top.</p>
-<p>A token is a small piece of a word. At 11 per second the answer forms as you read it: not lightning fast, but usable. For a whole page, though, you wait.</p>
-<p>The surprise was the integrated graphics: it is no gaming card, yet it runs one and a half times as fast as the processor alone. Unsloth uses it by itself.</p>
-</section>
-<section class="lab-section" id="limits" aria-labelledby="limits-title">
-<h2 id="limits-title">Where it goes wrong</h2>
-<ul>
-  <li>A small model knows less and sometimes makes things up. Give it the text to work on, instead of asking it for facts from memory.</li>
-  <li>If the computer suddenly slows down, the model does not fit in memory. Get a smaller one.</li>
-  <li>With long documents you wait longer. Better to give it only the part you need.</li>
-</ul>
-</section>
-<section class="lab-section" id="next" aria-labelledby="next-title">
-<h2 id="next-title">From here on</h2>
-<p>If you prefer the terminal, you can use llama.cpp on its own. The second command downloads the same model and opens a chat at <code>http://127.0.0.1:8080</code>.</p>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>curl -LsSf https://llama.app/install.sh | sh
-llama serve -hf unsloth/Qwen3.5-4B-GGUF:Q4_K_M</code></pre></div>
-<p>Once the chat answers, try the model on something of yours: your <a href="/ai-lab/second-brain/">notes</a> or a <a href="/ai-lab/local-anonymisation/">document to clean up</a>.</p>
+<section class="lab-section" id="expect" aria-labelledby="expect-title">
+<h2 id="expect-title">What to expect</h2>
+<p>A local model is slower and less knowledgeable than online chats. In return, what you write stays on your computer: for a bill or a medical report that can matter more than speed.</p>
+<p>Speed is measured in tokens per second, and a token is a small piece of a word. On my laptop the model writes about 11 per second: the answer forms as you read it. Unsloth uses the integrated graphics by itself. With the processor alone, the tokens drop to about 7 per second.</p>
+<p>Knowledge depends on the size of the model. A small model like this one knows less and sometimes makes things up. That is why it is better to give it the text to work on, as in the washing machine test, instead of asking it for facts from memory. If the text is very long, give it only the part you need: the model answers sooner.</p>
+<p>If the whole computer suddenly slows down while you use it, the model is too big for your memory. In that case download a smaller one.</p>
+<p>Programs for using AI locally change quickly and are still immature, like the home computers they run on. This guide describes what works on my laptop today. Once the model works on yours too, you can use it to ask questions about your documents with the <a href="/ai-lab/document-archive/">Smart document archive</a> guide.</p>
+<h3>The key for connecting other programs</h3>
+<p>The archive guide will ask you for a key: it is the password another program uses to talk to the model. To create it open “Settings” in Unsloth, then “API”. Copy the key and store it straight away, because Unsloth shows it only once. If you only use the chat, you do not need the key.</p>
 </section>
 </div>
       </div>
