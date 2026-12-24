@@ -78,7 +78,7 @@
 <li>
 <div>
 <h3>Install Docker</h3>
-<p>It is the program that runs Paperless. When it is done, log out and back in.</p>
+<p>Docker is the program that runs Paperless. After these commands, log out of Linux and back in, so that Docker is ready to use.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>sudo apt update
 sudo apt install docker.io docker-compose-v2 socat
 sudo usermod -aG docker $USER</code></pre></div>
@@ -87,41 +87,53 @@ sudo usermod -aG docker $USER</code></pre></div>
 <li>
 <div>
 <h3>Install Paperless</h3>
-<p>The script asks you some questions.</p>
+<p>This command starts the official Paperless installation, which asks you some questions in the terminal.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~
 bash -c "$(curl -sSL https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/install-paperless-ngx.sh)"</code></pre></div>
-<p>Check these three answers, using the language of your documents, choose a username and password, and press Enter for the rest.</p>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>Current time zone:    Europe/London
-Enable Apache Tika?   yes
-OCR language:         eng</code></pre></div>
+<p>Answer these three questions like this, using your own time zone and the language of your documents. At the end, the installation asks you to choose a username and a password. For every other question press Enter.</p>
+<dl class="project-record">
+  <div><dt>Current time zone</dt><dd><code>Europe/London</code></dd></div>
+  <div><dt>Enable Apache Tika?</dt><dd><code>yes</code></dd></div>
+  <div><dt>OCR language</dt><dd><code>eng</code></dd></div>
+</dl>
 </div>
 </li>
 <li>
 <div>
-<h3>Make it visible only to you</h3>
-<p>In the <code>docker-compose.yml</code> file, inside the <code>paperless-ngx</code> folder, replace the line <code>- "8000:8000"</code> with this one:</p>
+<h3>Make Paperless visible only from your computer</h3>
+<p>Once installed, Paperless can also be opened from the other devices on your home network. To prevent that, in the <code>docker-compose.yml</code> file, inside the <code>paperless-ngx</code> folder, replace the line <code>- "8000:8000"</code> with this one:</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>- "127.0.0.1:8000:8000"</code></pre></div>
-<p>Then restart:</p>
+<p>Then restart Paperless with these commands:</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~/paperless-ngx
 docker compose up -d</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Add your documents</h3>
-<p>Open <code>http://127.0.0.1:8000</code> and drag PDFs, photos and Office files onto the page. Save emails as <code>.eml</code> files, with their attachments separately.</p>
-<p>Now search for a word written in a scan. If it finds it, the archive works: you can even stop here.</p>
+<h3>Add your documents to Paperless</h3>
+<p>Open <code>http://127.0.0.1:8000</code> in your browser, log in with the username and password you chose, and drag PDFs, photos and Office files onto the page. To archive an email, save it from your mail program as an <code>.eml</code> file and drag that in too. The attachments of an email must be uploaded separately.</p>
+<p>When Paperless has finished reading the documents, search for a word written in a scan. If Paperless finds the document, the archive works.</p>
+</div>
+</li>
+<li>
+<div>
+<h3>Keep your documents safe</h3>
+<p>If your computer’s disk breaks, you lose the archive. This command makes a backup: it saves all documents and tags in the <code>export</code> folder, inside <code>paperless-ngx</code>. Then copy the <code>export</code> folder to an external drive, and repeat the backup from time to time.</p>
+<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~/paperless-ngx
+docker compose exec -T webserver document_exporter ../export</code></pre></div>
+<p>The archive is now complete. If searching your documents is all you need, you can stop here.</p>
 </div>
 </li>
 </ol>
 </section>
 <section class="lab-section" id="model" aria-labelledby="model-title">
 <h2 id="model-title">Then the AI</h2>
+<p>So far Paperless searches for words. With an AI model connected, you can also ask questions about your documents. The model runs on your own computer thanks to a second program, Unsloth.</p>
 <ol class="lab-steps">
 <li>
 <div>
 <h3>Turn the model on</h3>
-<p>Install Unsloth and create the key with the <a href="/ai-lab/local-ai/">Local AI</a> guide. Then start the model and leave the terminal open.</p>
+<p>If you do not have Unsloth yet, install it with the <a href="/ai-lab/local-ai/">Local AI</a> guide. That guide also has you create a key, which is the password Paperless will use to talk to the model. Then start the model with this command and leave the terminal open: if you close it, the model turns off.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>unsloth studio run \
   --model unsloth/Qwen3.5-4B-GGUF:Q4_K_M \
   --port 8888 --parallel 1 \
@@ -132,19 +144,19 @@ docker compose up -d</code></pre></div>
 </li>
 <li>
 <div>
-<h3>Connect it to Paperless</h3>
-<p>Ask Docker which address to use. Mine is <code>172.18.0.1</code>: if yours is different, replace it from here on.</p>
+<h3>Connect the model to Paperless</h3>
+<p>Paperless runs inside Docker and cannot see the model from there: it needs a connection. This command shows the address to create it on. On my computer the address is <code>172.18.0.1</code>. If yours is different, write yours instead of mine in the next commands and in the “LLM Endpoint” field of step 3.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>docker network inspect paperless_backend -f '{{(index .IPAM.Config 0).Gateway}}'</code></pre></div>
-<p>Open the connection in a second terminal and leave it open:</p>
+<p>Open a second terminal and create the connection with this command. This terminal has to stay open too.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>socat TCP-LISTEN:8899,bind=172.18.0.1,reuseaddr,fork TCP:127.0.0.1:8888</code></pre></div>
-<p>Only if you use the Linux firewall, allow it:</p>
+<p>If the Linux firewall is active on your computer, you also need this command, which lets Paperless use the connection:</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>sudo ufw allow from 172.18.0.0/16 to 172.18.0.1 port 8899 proto tcp</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Set up Paperless</h3>
-<p>In “Configuration”, “AI Settings”, turn on “AI Enabled”, fill in these fields and save.</p>
+<h3>Turn on AI in Paperless</h3>
+<p>In Paperless open the “Configuration” page and then “AI Settings”. Turn on “AI Enabled”, fill in the fields with these values and save.</p>
 <dl class="project-record">
   <div><dt>LLM Embedding Backend</dt><dd><code>huggingface</code></dd></div>
   <div><dt>LLM Embedding Model</dt><dd><code>intfloat/multilingual-e5-base</code></dd></div>
@@ -154,30 +166,28 @@ docker compose up -d</code></pre></div>
   <div><dt>LLM Model</dt><dd><code>default</code></dd></div>
   <div><dt>LLM Endpoint</dt><dd><code>http://172.18.0.1:8899/v1</code></dd></div>
   <div><dt>LLM Request Timeout</dt><dd><code>300</code></dd></div>
-  <div><dt>LLM API Key</dt><dd>your key</dd></div>
+  <div><dt>LLM API Key</dt><dd>the key created in Unsloth</dd></div>
 </dl>
-<p>Then let it read the archive:</p>
+<p>With this command Paperless prepares the documents already in the archive for your questions. With many documents, it takes a while.</p>
 <div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~/paperless-ngx
 docker compose exec webserver document_llmindex rebuild</code></pre></div>
 </div>
 </li>
 <li>
 <div>
-<h3>Ask a question</h3>
-<p>Open the chat at the top and ask something you already know the answer to. Below it you find the documents it came from.</p>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>When does the washing machine warranty end?</code></pre></div>
+<h3>Ask your documents a question</h3>
+<p>In Paperless open the chat, at the top of the page, and ask something you already know the answer to. For example: “When does the washing machine warranty end?”. Below the answer, Paperless lists the documents it came from: open one and check that the answer is right.</p>
 </div>
 </li>
 </ol>
 </section>
 <section class="lab-section" id="know" aria-labelledby="know-title">
-<h2 id="know-title">Good to know</h2>
-<p><strong>It is my way, not the only one.</strong> I could have built a program from scratch, but I preferred software that already exists: it works for my needs, without a longer and less certain road. For <a href="/ai-lab/local-anonymisation/">covering personal data</a>, instead, I did build a tool.</p>
-<p><strong>It is all still immature.</strong> That goes for the software and for home computers. On my laptop a question about a single receipt took 26 seconds, one about the whole archive even more than a minute.</p>
-<p><strong>The chat can be wrong.</strong> It only reads the passages that look closest: once it found 3 documents out of 6. That is why I changed the search in my own archive. For a complete list use the filters, and check dates and amounts on the original.</p>
-<p><strong>Make a backup.</strong> This command saves everything in the <code>export</code> folder: copy it to an external drive.</p>
-<div class="lab-code"><button type="button" class="code-btn" data-copy>Copy</button><pre><code>cd ~/paperless-ngx
-docker compose exec -T webserver document_exporter ../export</code></pre></div>
+<h2 id="know-title">What to expect</h2>
+<p>I use this system with my own documents, and for what I need it works. It does have two limits, though: it is slow and it makes mistakes.</p>
+<p>The slowness depends on the computer. On my laptop, which has no dedicated graphics card, the model took 26 seconds to answer a question about a single receipt. For questions about the whole archive it can take more than a minute.</p>
+<p>The mistakes depend on how the chat works. Paperless does not have the model read the whole archive, only the few passages that look closest to the question. When I asked the chat for all the documents from one bank, it found 3 out of 6. So for a complete list, use the search and filters in Paperless, not the chat. And before you trust a date or an amount, open the original document. On my computer I later changed the search behind the chat to reduce these mistakes, but that is a programmer’s job and not part of this guide.</p>
+<p>Could I have avoided these limits by writing a program of my own? Maybe, but it would have been a much longer and less certain road. For archiving documents I preferred to start from programs that already exist. For <a href="/ai-lab/local-anonymisation/">covering personal data in documents</a> I made the opposite choice and built a tool for the job.</p>
+<p>Programs of this kind, and the home computers they run on, are still immature. So take this guide as a practical example that works today, to adapt to your own needs.</p>
 </section>
 </div>
       </div>
