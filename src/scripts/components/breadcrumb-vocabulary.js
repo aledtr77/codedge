@@ -40,6 +40,7 @@ const IT_VOCABULARY = {
   "termini-servizio": "Termini di Servizio",
   "chi-sono": "Chi Sono",
   "contatti": "Contatti",
+  "ai-locale": "AI locale su hardware comune",
 
   // Slug words that lose their accent in the URL
   "accessibilita": "Accessibilità",
@@ -74,6 +75,7 @@ const EN_VOCABULARY = {
   "terms-of-service": "Terms of Service",
   "about": "About",
   "contact": "Contact",
+  "local-ai": "Local AI on everyday hardware",
 
   // Articles and prepositions kept lowercase mid-title
   "a": "a",
