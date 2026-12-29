@@ -129,6 +129,25 @@ export function initSnippets() {
   const snippetMain = document.querySelector('.snippet-main');
   const mobileQuery = window.matchMedia('(max-width: 980px)');
 
+  function showCategory(categoryId) {
+    pills.forEach(pill => pill.classList.toggle('active', pill.dataset.target === categoryId));
+    sections.forEach(section => {
+      section.style.display = section.id === categoryId ? '' : 'none';
+    });
+  }
+
+  function revealLinkedSnippet() {
+    if (!mobileQuery.matches) return false;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target?.matches('.snippet-box')) return false;
+    const section = target.closest('.snippet-section');
+    if (!section) return false;
+
+    showCategory(section.id);
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    return true;
+  }
+
   boxes.forEach(box => {
     const titleBox = box.querySelector('.title-box');
     if (!titleBox) return;
@@ -158,13 +177,7 @@ export function initSnippets() {
     const pill = ev.target.closest('.category-pill');
     if (pill) {
       ev.preventDefault();
-      pills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-
-      const target = pill.dataset.target;
-      sections.forEach(sec => {
-        sec.style.display = sec.id === target ? '' : 'none';
-      });
+      showCategory(pill.dataset.target);
       return;
     }
 
@@ -202,7 +215,7 @@ export function initSnippets() {
         ev.preventDefault();
         const el = document.querySelector(href);
         if (el) {
-          const isDesktop = window.innerWidth > 980;
+          const isDesktop = !mobileQuery.matches;
           if (isDesktop && snippetMain) {
             const containerRect = snippetMain.getBoundingClientRect();
             const elRect = el.getBoundingClientRect();
@@ -216,6 +229,8 @@ export function initSnippets() {
             items.forEach(item => item.classList.remove('is-active'));
             it.classList.add('is-active');
           } else {
+            const section = el.closest('.snippet-section');
+            if (section) showCategory(section.id);
             el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
           }
         }
@@ -239,14 +254,7 @@ export function initSnippets() {
       });
     } else {
       const activePill = Array.from(pills).find(p => p.classList.contains('active')) || pills[0];
-      if (activePill) {
-        pills.forEach(p => p.classList.remove('active'));
-        activePill.classList.add('active');
-        const target = activePill.dataset.target;
-        sections.forEach(sec => {
-          sec.style.display = sec.id === target ? '' : 'none';
-        });
-      }
+      if (activePill) showCategory(activePill.dataset.target);
     }
   }
 
@@ -269,8 +277,9 @@ export function initSnippets() {
     }
     
     if (mobileQuery.matches) {
-      handleQueryChange();
+      if (!revealLinkedSnippet()) handleQueryChange();
     }
+    window.addEventListener('hashchange', revealLinkedSnippet);
   }
 
 }

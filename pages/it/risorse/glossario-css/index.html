@@ -98,9 +98,20 @@
                             <li class="clickable-item">@property</li>
                             <li class="clickable-item">CSS nesting</li>
                             <li class="clickable-item">Container queries</li>
+                            <li class="clickable-item">Style queries</li>
                             <li class="clickable-item">Anchor positioning</li>
                             <li class="clickable-item">animation-timeline</li>
                             <li class="clickable-item">light-dark()</li>
+                            <li class="clickable-item">sibling-index()</li>
+                            <li class="clickable-item">sibling-count()</li>
+                            <li class="clickable-item">progress()</li>
+                            <li class="clickable-item">interpolate-size</li>
+                            <li class="clickable-item">calc-size()</li>
+                            <li class="clickable-item">contrast-color()</li>
+                            <li class="clickable-item">::search-text</li>
+                            <li class="clickable-item">::highlight()</li>
+                            <li class="clickable-item">:open</li>
+                            <li class="clickable-item">cap, rcap, ch, rch</li>
                         </ul>
                     <li>1. Concetti</li>
                     <ul>
@@ -287,13 +298,14 @@
             </aside>
             <div>
                 <section>
-                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 15 novembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">CSS reference</a>.</p>
+                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 29 dicembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">CSS reference</a>. Per una panoramica, guarda il recap di <a href="https://www.youtube.com/watch?v=khHRu8zbnCA">Edoardo Midali</a>.</p>
                 <details>
                     <summary>@scope<span class="tag-description">Limita le regole a un sottoalbero</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
                         <li>Definisce un ambito per i selettori, con un limite opzionale; non equivale all’isolamento dello Shadow DOM.</li>
-                        <li>Esempio: <code>@scope (.card) { p { color: navy; } }</code></li>
+                        <li>Esempio: <code>@scope (.card) to (.nested-card) { p { color: navy; } }</code></li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope">MDN</a>.</li>
+                        <li>La regola parte da <code>.card</code> e si ferma prima dei sottoalberi che iniziano da <code>.nested-card</code>.</li>
                     </ol>
                 </details>
 
@@ -328,8 +340,18 @@
                     <summary>Container queries<span class="tag-description">Stili in base al contenitore</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
                         <li>Adatta un componente alle dimensioni del contenitore, invece che solo a quelle della finestra.</li>
-                        <li>Esempio: <code>@container (min-width: 30rem) { .card { display: flex; } }</code></li>
+                        <li>Esempio: <code>.panel { container-type: inline-size; } @container (min-width: 30rem) { .card { display: flex; } }</code></li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>Style queries<span class="tag-description">Stili in base a una proprietà del contenitore</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Usa <code>@container style()</code> per leggere il valore calcolato di una proprietà personalizzata del contenitore. Per una query sulle dimensioni usa la voce Container queries.</li>
+                        <li>Esempio: <code>.panel { --variant: compact; } @container style(--variant: compact) { .card { padding: .5rem; } }</code></li>
+                        <li>Mantieni lo stile base della scheda fuori dalla query.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -337,8 +359,9 @@
                     <summary>Anchor positioning<span class="tag-description">Posizionamento rispetto a un elemento</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
                         <li>Collega la posizione di un elemento a un’ancora, utile per tooltip e menu; verifica il supporto delle singole proprietà.</li>
-                        <li>Esempio: <code>.trigger { anchor-name: --trigger; } .tip { position: fixed; position-anchor: --trigger; position-area: bottom; }</code></li>
+                        <li>Esempio: <code>.tip { position: absolute; inset-block-start: 100%; inset-inline-start: 0; } @supports (position-area: bottom) and (position-anchor: --trigger) and (anchor-name: --trigger) { .trigger { anchor-name: --trigger; } .tip { inset: auto; position-anchor: --trigger; position-area: bottom; } }</code></li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning">MDN</a>.</li>
+                        <li>Per la posizione di base, racchiudi pulsante e pannello in un contenitore con <code>position: relative</code>. L’anchor positioning è tra le funzionalità seguite da <a href="https://web.dev/blog/interop-2026">Interop 2026</a>.</li>
                     </ol>
                 </details>
 
@@ -346,8 +369,9 @@
                     <summary>animation-timeline<span class="tag-description">Animazioni legate allo scorrimento</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
                         <li>Può collegare l’avanzamento di un’animazione allo scroll con scroll() o view(); controlla la compatibilità e rispetta prefers-reduced-motion.</li>
-                        <li>Esempio: <code>.progress { animation: grow linear; animation-timeline: scroll(); }</code></li>
+                        <li>Esempio: <code>@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .progress { animation: grow auto linear both; animation-timeline: scroll(); } } }</code></li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline">MDN</a>.</li>
+                        <li><code>scroll()</code> segue la posizione nel contenitore che scorre. <code>view()</code> segue il passaggio dell’elemento nell’area visibile. Prova lo <a href="/it/risorse/snippet-library/#css-reading-progress">snippet della barra di lettura</a>.</li>
                     </ol>
                 </details>
 
@@ -359,6 +383,107 @@
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark">MDN</a>.</li>
                     </ol>
                 </details>
+
+                <details>
+                    <summary>sibling-index()<span class="tag-description">Posizione numerica tra fratelli</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Restituisce la posizione dell’elemento tra i figli dello stesso genitore, a partire da 1. Usa il numero per ritardare un’animazione o variare un colore per ogni elemento.</li>
+                        <li>Esempio: <code>.cards &gt; li { animation-delay: calc((sibling-index() - 1) * 70ms); }</code></li>
+                        <li>Senza supporto, gli elementi possono partire insieme con il ritardo predefinito.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-index">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>sibling-count()<span class="tag-description">Numero totale di elementi fratelli</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Conta i figli diretti dello stesso genitore, incluso l’elemento corrente. Per esempio, puoi usare il totale per distribuire i colori attorno alla ruota cromatica.</li>
+                        <li>Esempio: <code>.swatches &gt; li { background: teal; background: hsl(calc((sibling-index() - 1) * 360deg / sibling-count()) 65% 45%); }</code></li>
+                        <li>La prima dichiarazione fornisce un colore di base.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-count">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>progress()<span class="tag-description">Posizione di un valore in un intervallo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Restituisce un rapporto numerico. Puoi combinarlo con le funzioni tra fratelli per calcolare un avanzamento da 0 a 1, anche se la funzione accetta qualunque intervallo compatibile.</li>
+                        <li>Esempio: <code>.cards &gt; li { opacity: 1; opacity: calc(.6 + .4 * progress(sibling-index(), 1, max(2, sibling-count()))); }</code></li>
+                        <li>Il limite minimo di 2 mantiene distinto l’inizio dalla fine anche con un solo elemento.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/progress">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>interpolate-size<span class="tag-description">Transizioni tra misure e dimensioni intrinseche</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Con <code>allow-keywords</code> puoi animare una misura come <code>0px</code> verso una dimensione intrinseca come <code>auto</code>. La proprietà è ereditata.</li>
+                        <li>Esempio: <code>.panel { interpolate-size: allow-keywords; } @media (prefers-reduced-motion: no-preference) { .panel { transition: height .2s; } }</code></li>
+                        <li>Imposta le altezze nei due stati. Dove l’interpolazione manca, il pannello passa direttamente all’altezza finale.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interpolate-size">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>calc-size()<span class="tag-description">Calcoli con dimensioni intrinseche</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Parti da una dimensione intrinseca come <code>fit-content</code> e usa <code>size</code> nel calcolo.</li>
+                        <li>Esempio: <code>.label { inline-size: fit-content; inline-size: calc-size(fit-content, size + 1rem); }</code></li>
+                        <li>La prima dichiarazione conserva la larghezza basata sul contenuto nei browser meno recenti.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc-size">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>contrast-color()<span class="tag-description">Bianco o nero in base allo sfondo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Dato un colore, il browser sceglie il nero o il bianco per il testo. Verifica comunque il contrasto sullo sfondo effettivo, soprattutto con testo piccolo o sfondi trasparenti.</li>
+                        <li>Esempio: <code>.badge { background: #193550; color: white; color: contrast-color(#193550); }</code></li>
+                        <li>Scegli un colore di base leggibile per lo stesso sfondo.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>::search-text<span class="tag-description">Evidenzia i risultati di Trova nella pagina</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Permette di stilare le corrispondenze della ricerca nativa del browser. Usa <code>:current</code> per distinguere il risultato selezionato.</li>
+                        <li>Esempio: <code>::search-text { background-color: #ffe27a; color: #201600; } ::search-text:current { background-color: #ffb347; }</code></li>
+                        <li>Senza supporto resta disponibile la ricerca con l’evidenziazione del browser.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::search-text">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>::highlight()<span class="tag-description">Stili per intervalli di testo personalizzati</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Per una ricerca interna, JavaScript trova le corrispondenze, crea gli intervalli <code>Range</code> e li registra in <code>CSS.highlights</code>. Il CSS li evidenzia senza inserire nuovi elementi nel DOM.</li>
+                        <li>Esempio: <code>::highlight(matches) { background-color: #ffe27a; color: #201600; }</code></li>
+                        <li>Verifica che <code>CSS.highlights</code> sia disponibile e mantieni accessibile l’elenco dei risultati.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Custom_highlight_API">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>:open<span class="tag-description">Stili per elementi nello stato aperto</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Seleziona elementi aperti come <code>&lt;details&gt;</code> e <code>&lt;dialog&gt;</code>. Usa <code>:popover-open</code> per i popover.</li>
+                        <li>Esempio: <code>details:open &gt; summary { font-weight: bold; }</code></li>
+                        <li>Per <code>&lt;details&gt;</code> e <code>&lt;dialog&gt;</code>, puoi usare una regola separata con il selettore <code>[open]</code> come alternativa.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>cap, rcap, ch, rch<span class="tag-description">Unità basate sulle metriche del font</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li><code>cap</code> segue l’altezza nominale delle maiuscole e <code>ch</code> l’avanzamento del glifo zero. <code>rcap</code> e <code>rch</code> usano le metriche del font dell’elemento radice.</li>
+                        <li>Esempio: <code>.label-icon { block-size: 1em; block-size: 1cap; }</code></li>
+                        <li>Usa <code>cap</code> per dimensionare un’icona sulla maiuscola del testo accanto e <code>em</code> come base.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length">MDN</a>.</li>
+                    </ol>
+                </details>
+
 
 
                 <!-- Dettaglio espandibile che contiene la definizione iniziale del glossario -->

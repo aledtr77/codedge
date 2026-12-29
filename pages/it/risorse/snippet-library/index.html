@@ -134,6 +134,12 @@
             <li>
               <a href="#validated-contact-form" class="clickable-item">4. Form validato</a>
             </li>
+            <li>
+              <a href="#css-reading-progress" class="clickable-item">Barra di lettura con CSS</a>
+            </li>
+            <li>
+              <a href="#declarative-dialog" class="clickable-item">Modale HTML dichiarativa</a>
+            </li>
           </ul>
         </details>
       </nav>
@@ -1198,6 +1204,93 @@ function initValidatedContactForm(selector = '[data-contact-form]') {
 initValidatedContactForm();
 &lt;/script&gt;
             </code></pre>
+        </div>
+        <div id="css-reading-progress" class="snippet-box">
+          <div class="title-box">
+            <h3>Barra di lettura con CSS</h3>
+            <button type="button" class="copy-btn">
+              <i class="fas fa-copy" aria-hidden="true"></i> Copia
+            </button>
+          </div>
+          <p>Scorri nel riquadro per provare <a href="/it/risorse/glossario-css/?q=animation-timeline"><code>animation-timeline</code></a>. La barra è decorativa e compare solo se il browser supporta la timeline di scorrimento e l’utente consente il movimento.</p>
+          <pre><code class="language-html">&lt;article class="reading-demo" aria-label="Guida rapida" tabindex="0"&gt;
+  &lt;div class="reading-demo__bar" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;section&gt;&lt;h2&gt;Introduzione&lt;/h2&gt;&lt;p&gt;Definisci il risultato da ottenere.&lt;/p&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Configurazione&lt;/h2&gt;&lt;p&gt;Aggiungi il markup e il foglio di stile.&lt;/p&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Verifica&lt;/h2&gt;&lt;p&gt;Scorri fino alla fine per controllare la barra.&lt;/p&gt;&lt;/section&gt;
+&lt;/article&gt;
+
+&lt;style&gt;
+.reading-demo {
+  max-block-size: 15rem;
+  overflow: auto;
+  padding-inline: 1rem;
+  border: 1px solid currentColor;
+}
+
+.reading-demo section {
+  min-block-size: 8rem;
+  display: flow-root;
+}
+
+.reading-demo__bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(nearest block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-demo__bar {
+      display: block;
+      position: sticky;
+      inset-block-start: 0;
+      block-size: .25rem;
+      background: #168375;
+      transform-origin: left center;
+      animation: reading-demo-fill auto linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+}
+
+@keyframes reading-demo-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+&lt;/style&gt;</code></pre>
+        </div>
+
+        <div id="declarative-dialog" class="snippet-box">
+          <div class="title-box">
+            <h3>Modale HTML dichiarativa</h3>
+            <button type="button" class="copy-btn">
+              <i class="fas fa-copy" aria-hidden="true"></i> Copia
+            </button>
+          </div>
+          <p>La finestra si apre dal pulsante e si chiude con «Chiudi», Esc o un clic all’esterno. Se devi supportare browser senza <code>commandfor</code>, collega <code>showModal()</code> e <code>close()</code> in uno script esterno. Il clic all’esterno richiede <a href="/it/risorse/glossario-html/?q=closedby"><code>closedby</code></a>.</p>
+          <pre><code class="language-html">&lt;div class="dialog-demo"&gt;
+  &lt;button type="button" commandfor="info-dialog" command="show-modal"&gt;
+    Apri le informazioni
+  &lt;/button&gt;
+
+  &lt;dialog id="info-dialog" closedby="any" aria-labelledby="info-dialog-title"&gt;
+    &lt;h2 id="info-dialog-title"&gt;Informazioni&lt;/h2&gt;
+    &lt;p&gt;Il documento è pronto per essere consultato.&lt;/p&gt;
+    &lt;button type="button" commandfor="info-dialog" command="close" autofocus&gt;
+      Chiudi
+    &lt;/button&gt;
+  &lt;/dialog&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.dialog-demo {
+  min-block-size: 15rem;
+}
+
+.dialog-demo dialog {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 2rem);
+}
+&lt;/style&gt;</code></pre>
         </div>
       </section>
     </main>

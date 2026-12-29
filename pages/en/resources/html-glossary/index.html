@@ -101,6 +101,7 @@
                             <li class="clickable-item">popover</li>
                             <li class="clickable-item">popovertarget</li>
                             <li class="clickable-item">commandfor</li>
+                            <li class="clickable-item">closedby</li>
                             <li class="clickable-item">selectedcontent</li>
                             <li class="clickable-item">inert</li>
                             <li class="clickable-item">loading</li>
@@ -242,7 +243,7 @@
 
             <div>
                 <section>
-                <p class="glossary-update-note">A selection of modern features, checked on November 15, 2026. Support varies across browsers and versions: each entry links to MDN. Reference: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
+                <p class="glossary-update-note">A selection of modern features, checked on December 29, 2026. Support varies across browsers and versions: each entry links to MDN. Reference: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
                 <details>
                     <summary>search<span class="tag-description">Semantic search area</span><div class="tag-group">Recent and modern features</div></summary>
                     <ol>
@@ -285,6 +286,17 @@
                         <li>Associates a button with an element; command specifies an action, such as show-modal on a dialog.</li>
                         <li>Example: <code>&lt;button commandfor=&quot;finestra&quot; command=&quot;show-modal&quot;&gt;Apri&lt;/button&gt;</code></li>
                         <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor">MDN</a>.</li>
+                        <li>Try the <a href="/resources/snippet-library/#declarative-dialog">declarative modal</a> with <code>closedby</code>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>closedby<span class="tag-description">Actions that can dismiss a dialog</span><div class="tag-group">Recent and modern features</div></summary>
+                    <ol>
+                        <li><code>any</code> also allows a click outside. <code>closerequest</code> allows platform requests such as Esc and is the modal default. <code>none</code> leaves dismissal to controls provided by the page author.</li>
+                        <li>Example: <code>&lt;dialog closedby="any"&gt;…&lt;/dialog&gt;</code></li>
+                        <li>Always offer a close button, as in the <a href="/resources/snippet-library/#declarative-dialog">modal snippet</a>. In older browsers, clicking outside may leave the dialog open.</li>
+                        <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -1396,8 +1408,8 @@
                         </summary>
                         <ol>
                             <li>What it is: The &lt;dialog&gt; tag represents a dialog window or an interactive panel, such as a modal or a pop-up box.</li>
-                            <li>What it's for: It creates native browser modals, which handle focus and the darkened backdrop automatically when opened with the showModal() method.</li>
-                            <li>When to use it: Use it for pop-ups, confirmations or modal forms, opening and closing it through JavaScript (show/showModal/close) rather than rebuilding all of that by hand.</li>
+                            <li>What it's for: It creates native browser modals, which handle focus and the darkened backdrop automatically when opened with <code>showModal()</code> or with a button that uses <code>command="show-modal"</code>.</li>
+                            <li>When to use it: Use it for confirmations or forms. Connect a button with <a href="/resources/html-glossary/?q=commandfor"><code>commandfor</code></a> and choose how users can dismiss it with <a href="/resources/html-glossary/?q=closedby"><code>closedby</code></a>. Use <code>show()</code> for a non-modal dialog.</li>
                         </ol>
                     </details>
 

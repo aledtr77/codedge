@@ -134,6 +134,12 @@
             <li>
               <a href="#validated-contact-form" class="clickable-item">4. Validated form</a>
             </li>
+            <li>
+              <a href="#css-reading-progress" class="clickable-item">CSS reading progress bar</a>
+            </li>
+            <li>
+              <a href="#declarative-dialog" class="clickable-item">Declarative HTML modal</a>
+            </li>
           </ul>
         </details>
       </nav>
@@ -1198,6 +1204,93 @@ function initValidatedContactForm(selector = '[data-contact-form]') {
 initValidatedContactForm();
 &lt;/script&gt;
             </code></pre>
+        </div>
+        <div id="css-reading-progress" class="snippet-box">
+          <div class="title-box">
+            <h3>CSS reading progress bar</h3>
+            <button type="button" class="copy-btn">
+              <i class="fas fa-copy" aria-hidden="true"></i> Copy
+            </button>
+          </div>
+          <p>Scroll inside the panel to try <a href="/resources/css-glossary/?q=animation-timeline"><code>animation-timeline</code></a>. The bar is decorative. It appears when the browser supports scroll timelines and the user allows motion.</p>
+          <pre><code class="language-html">&lt;article class="reading-demo" aria-label="Quick guide" tabindex="0"&gt;
+  &lt;div class="reading-demo__bar" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;section&gt;&lt;h2&gt;Introduction&lt;/h2&gt;&lt;p&gt;Define the outcome you want.&lt;/p&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Setup&lt;/h2&gt;&lt;p&gt;Add the markup and stylesheet.&lt;/p&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Verification&lt;/h2&gt;&lt;p&gt;Scroll to the end to check the bar.&lt;/p&gt;&lt;/section&gt;
+&lt;/article&gt;
+
+&lt;style&gt;
+.reading-demo {
+  max-block-size: 15rem;
+  overflow: auto;
+  padding-inline: 1rem;
+  border: 1px solid currentColor;
+}
+
+.reading-demo section {
+  min-block-size: 8rem;
+  display: flow-root;
+}
+
+.reading-demo__bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(nearest block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-demo__bar {
+      display: block;
+      position: sticky;
+      inset-block-start: 0;
+      block-size: .25rem;
+      background: #168375;
+      transform-origin: left center;
+      animation: reading-demo-fill auto linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+}
+
+@keyframes reading-demo-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+&lt;/style&gt;</code></pre>
+        </div>
+
+        <div id="declarative-dialog" class="snippet-box">
+          <div class="title-box">
+            <h3>Declarative HTML modal</h3>
+            <button type="button" class="copy-btn">
+              <i class="fas fa-copy" aria-hidden="true"></i> Copy
+            </button>
+          </div>
+          <p>Open the dialog with the button and dismiss it with Close, Esc or an outside click. For browsers without <code>commandfor</code>, wire up <code>showModal()</code> and <code>close()</code> in an external script. Outside clicks require <a href="/resources/html-glossary/?q=closedby"><code>closedby</code></a>.</p>
+          <pre><code class="language-html">&lt;div class="dialog-demo"&gt;
+  &lt;button type="button" commandfor="info-dialog" command="show-modal"&gt;
+    Open information
+  &lt;/button&gt;
+
+  &lt;dialog id="info-dialog" closedby="any" aria-labelledby="info-dialog-title"&gt;
+    &lt;h2 id="info-dialog-title"&gt;Information&lt;/h2&gt;
+    &lt;p&gt;The document is ready to read.&lt;/p&gt;
+    &lt;button type="button" commandfor="info-dialog" command="close" autofocus&gt;
+      Close
+    &lt;/button&gt;
+  &lt;/dialog&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.dialog-demo {
+  min-block-size: 15rem;
+}
+
+.dialog-demo dialog {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 2rem);
+}
+&lt;/style&gt;</code></pre>
         </div>
       </section>
     </main>

@@ -101,6 +101,7 @@
                             <li class="clickable-item">popover</li>
                             <li class="clickable-item">popovertarget</li>
                             <li class="clickable-item">commandfor</li>
+                            <li class="clickable-item">closedby</li>
                             <li class="clickable-item">selectedcontent</li>
                             <li class="clickable-item">inert</li>
                             <li class="clickable-item">loading</li>
@@ -242,7 +243,7 @@
 
             <div>
                 <section>
-                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 15 novembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
+                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 29 dicembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
                 <details>
                     <summary>search<span class="tag-description">Area semantica per la ricerca</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
@@ -285,6 +286,17 @@
                         <li>Associa un pulsante a un elemento; command specifica l’azione, per esempio show-modal su un dialog.</li>
                         <li>Esempio: <code>&lt;button commandfor=&quot;finestra&quot; command=&quot;show-modal&quot;&gt;Apri&lt;/button&gt;</code></li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor">MDN</a>.</li>
+                        <li>Prova <a href="/it/risorse/snippet-library/#declarative-dialog">la modale dichiarativa</a> con <code>closedby</code>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>closedby<span class="tag-description">Azioni che possono chiudere una finestra di dialogo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li><code>any</code> consente anche il clic all’esterno. <code>closerequest</code> consente richieste come Esc ed è il comportamento predefinito di una modale. <code>none</code> lascia la chiusura ai controlli previsti da chi sviluppa la pagina.</li>
+                        <li>Esempio: <code>&lt;dialog closedby="any"&gt;…&lt;/dialog&gt;</code></li>
+                        <li>Offri sempre un pulsante di chiusura, come nello <a href="/it/risorse/snippet-library/#declarative-dialog">snippet della modale</a>. Nei browser meno recenti il clic all’esterno può non chiudere la finestra.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -1494,8 +1506,8 @@
                         </summary>
                         <ol>
                             <li>Cos'è: Il tag &lt;dialog&gt; rappresenta una finestra di dialogo o un pannello interattivo, come una modale o un box a comparsa.</li>
-                            <li>A cosa serve: Serve a creare finestre modali native del browser, che gestiscono automaticamente il focus e lo sfondo oscurato quando aperte con il metodo showModal().</li>
-                            <li>Quando usarlo: Utilizzarlo per popup, conferme o form modali, aprendolo e chiudendolo via JavaScript (show/showModal/close) invece di ricostruire tutto a mano.</li>
+                            <li>A cosa serve: Serve a creare finestre modali native del browser, che gestiscono automaticamente il focus e lo sfondo oscurato quando aperte con <code>showModal()</code> o con un pulsante che usa <code>command="show-modal"</code>.</li>
+                            <li>Quando usarlo: Usalo per conferme o moduli. Collega un pulsante con <a href="/it/risorse/glossario-html/?q=commandfor"><code>commandfor</code></a> e imposta la modalità di chiusura con <a href="/it/risorse/glossario-html/?q=closedby"><code>closedby</code></a>. Per una finestra non modale puoi usare <code>show()</code>.</li>
                         </ol>
                     </details>
 
