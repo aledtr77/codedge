@@ -70,7 +70,7 @@
         <!-- Campo di ricerca locale per filtrare il glossario -->
         <div class="search-container">
             <label class="sr-only" for="search">Cerca nel glossario CSS</label>
-            <input type="text" id="search" placeholder="Cerca un tag...">
+            <input type="text" id="search" placeholder="Cerca una proprietà…">
             <!-- Sottotitolo che descrive rapidamente il contenuto della pagina -->
             <h1 class="glossari_resize">Proprietà, selettori e layout spiegati in modo semplice</h1>
         </div>
@@ -102,12 +102,28 @@
                             <li class="clickable-item">Anchor positioning</li>
                             <li class="clickable-item">animation-timeline</li>
                             <li class="clickable-item">light-dark()</li>
+                            <li class="clickable-item">:has()</li>
+                            <li class="clickable-item">@layer</li>
+                            <li class="clickable-item">subgrid</li>
+                            <li class="clickable-item">color-mix()</li>
+                            <li class="clickable-item">oklch()</li>
+                            <li class="clickable-item">dvh, svh, lvh</li>
+                            <li class="clickable-item">text-wrap</li>
+                            <li class="clickable-item">View transitions</li>
                             <li class="clickable-item">sibling-index()</li>
                             <li class="clickable-item">sibling-count()</li>
                             <li class="clickable-item">progress()</li>
                             <li class="clickable-item">interpolate-size</li>
                             <li class="clickable-item">calc-size()</li>
                             <li class="clickable-item">contrast-color()</li>
+                            <li class="clickable-item">if()</li>
+                            <li class="clickable-item">@function</li>
+                            <li class="clickable-item">attr()</li>
+                            <li class="clickable-item">random()</li>
+                            <li class="clickable-item">field-sizing</li>
+                            <li class="clickable-item">text-box</li>
+                            <li class="clickable-item">corner-shape</li>
+                            <li class="clickable-item">::details-content</li>
                             <li class="clickable-item">::search-text</li>
                             <li class="clickable-item">::highlight()</li>
                             <li class="clickable-item">:open</li>
@@ -298,14 +314,14 @@
             </aside>
             <div>
                 <section>
-                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 29 dicembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">CSS reference</a>. Per una panoramica, guarda il recap di <a href="https://www.youtube.com/watch?v=khHRu8zbnCA">Edoardo Midali</a>.</p>
+                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 30 dicembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">CSS reference</a>. Per una panoramica, guarda il video <a href="https://www.youtube.com/watch?v=khHRu8zbnCA">Le novità HTML e CSS spiegate</a> di Edoardo Midali.</p>
                 <details>
                     <summary>@scope<span class="tag-description">Limita le regole a un sottoalbero</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
                         <li>Definisce un ambito per i selettori, con un limite opzionale; non equivale all’isolamento dello Shadow DOM.</li>
                         <li>Esempio: <code>@scope (.card) to (.nested-card) { p { color: navy; } }</code></li>
-                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope">MDN</a>.</li>
                         <li>La regola parte da <code>.card</code> e si ferma prima dei sottoalberi che iniziano da <code>.nested-card</code>.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -360,8 +376,8 @@
                     <ol>
                         <li>Collega la posizione di un elemento a un’ancora, utile per tooltip e menu; verifica il supporto delle singole proprietà.</li>
                         <li>Esempio: <code>.tip { position: absolute; inset-block-start: 100%; inset-inline-start: 0; } @supports (position-area: bottom) and (position-anchor: --trigger) and (anchor-name: --trigger) { .trigger { anchor-name: --trigger; } .tip { inset: auto; position-anchor: --trigger; position-area: bottom; } }</code></li>
-                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning">MDN</a>.</li>
                         <li>Per la posizione di base, racchiudi pulsante e pannello in un contenitore con <code>position: relative</code>. L’anchor positioning è tra le funzionalità seguite da <a href="https://web.dev/blog/interop-2026">Interop 2026</a>.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -370,8 +386,8 @@
                     <ol>
                         <li>Può collegare l’avanzamento di un’animazione allo scroll con scroll() o view(); controlla la compatibilità e rispetta prefers-reduced-motion.</li>
                         <li>Esempio: <code>@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .progress { animation: grow auto linear both; animation-timeline: scroll(); } } }</code></li>
-                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline">MDN</a>.</li>
                         <li><code>scroll()</code> segue la posizione nel contenitore che scorre. <code>view()</code> segue il passaggio dell’elemento nell’area visibile. Prova lo <a href="/it/risorse/snippet-library/#css-reading-progress">snippet della barra di lettura</a>.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -381,6 +397,86 @@
                         <li>Sceglie tra due colori in base allo schema di colori usato dall’elemento; richiede un color-scheme appropriato.</li>
                         <li>Esempio: <code>:root { color-scheme: light dark; color: light-dark(#222, #eee); }</code></li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>:has()<span class="tag-description">Seleziona un elemento in base a ciò che contiene</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Applica lo stile a un elemento quando al suo interno, o subito dopo, c’è qualcosa che corrisponde al selettore. Prima serviva JavaScript.</li>
+                        <li>Esempio: <code>.field:has(input:user-invalid) { border-color: crimson; }</code></li>
+                        <li>Qui il bordo del campo diventa rosso quando l’input che contiene non è valido.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>@layer<span class="tag-description">Ordina le regole in livelli</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Raggruppa le regole in livelli e ne decide la precedenza: vince il livello dichiarato per ultimo, anche se il suo selettore è meno specifico.</li>
+                        <li>Esempio: <code>@layer reset, components; @layer components { .button { color: navy; } }</code></li>
+                        <li>Le regole normali scritte fuori dai livelli prevalgono su quelle dentro un livello.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>subgrid<span class="tag-description">Usa le righe o le colonne della griglia esterna</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Una griglia dentro un’altra può riusare le tracce di quella esterna. Serve, per esempio, ad allineare titoli, testi e pulsanti di schede diverse.</li>
+                        <li>Esempio: <code>.cards { display: grid; grid-template-columns: repeat(3, 1fr); } .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; }</code></li>
+                        <li>Ogni scheda occupa tre righe della griglia esterna: una per il titolo, una per il testo e una per il pulsante.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>color-mix()<span class="tag-description">Mescola due colori</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Crea un colore mescolandone altri due nelle proporzioni che indichi. Con una sola tinta di base puoi ottenere varianti più chiare o più scure.</li>
+                        <li>Esempio: <code>.button:hover { background: color-mix(in oklab, royalblue 85%, black); }</code></li>
+                        <li>Qui il pulsante si scurisce un po’ al passaggio del mouse.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>oklch()<span class="tag-description">Colore descritto da luminosità, intensità e tinta</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>I tre valori indicano luminosità, intensità del colore e tinta in gradi. A parità di luminosità, tinte diverse appaiono chiare in modo simile, più che con hsl().</li>
+                        <li>Esempio: <code>.badge { background: oklch(60% 0.15 250); }</code></li>
+                        <li>Cambia solo il terzo numero per provare un’altra tinta. Controlla comunque il contrasto con il testo.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>dvh, svh, lvh<span class="tag-description">Altezza dello schermo sui telefoni</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Sul telefono le barre del browser compaiono e spariscono. <code>svh</code> misura lo schermo con le barre visibili, <code>lvh</code> con le barre nascoste, <code>dvh</code> segue lo spazio disponibile in quel momento.</li>
+                        <li>Esempio: <code>.hero { min-height: 100vh; min-height: 100dvh; }</code></li>
+                        <li>La prima dichiarazione resta valida nei browser che non conoscono <code>dvh</code>.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>text-wrap<span class="tag-description">Decide come va a capo il testo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Con <code>balance</code> le righe di un titolo hanno lunghezze simili. Con <code>pretty</code> il browser cerca di evitare una parola sola nell’ultima riga di un paragrafo.</li>
+                        <li>Esempio: <code>h2 { text-wrap: balance; }</code></li>
+                        <li>Senza supporto il testo va a capo come sempre. Usa <code>balance</code> sui testi brevi, come i titoli.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>View transitions<span class="tag-description">Passaggio animato da una pagina all’altra</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Il browser anima il passaggio fra due pagine dello stesso sito, senza JavaScript. La regola va messa in entrambe le pagine.</li>
+                        <li>Esempio: <code>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</code></li>
+                        <li>Senza supporto la nuova pagina si apre normalmente. La media query evita l’animazione a chi ha chiesto meno movimento.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -407,7 +503,7 @@
                 <details>
                     <summary>progress()<span class="tag-description">Posizione di un valore in un intervallo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
-                        <li>Restituisce un rapporto numerico. Puoi combinarlo con le funzioni tra fratelli per calcolare un avanzamento da 0 a 1, anche se la funzione accetta qualunque intervallo compatibile.</li>
+                        <li>Dice a che punto si trova un valore fra un inizio e una fine, con un numero da 0 a 1: a metà strada vale 0,5. Il risultato non esce da questi limiti.</li>
                         <li>Esempio: <code>.cards &gt; li { opacity: 1; opacity: calc(.6 + .4 * progress(sibling-index(), 1, max(2, sibling-count()))); }</code></li>
                         <li>Il limite minimo di 2 mantiene distinto l’inizio dalla fine anche con un solo elemento.</li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/progress">MDN</a>.</li>
@@ -441,6 +537,86 @@
                         <li>Esempio: <code>.badge { background: #193550; color: white; color: contrast-color(#193550); }</code></li>
                         <li>Scegli un colore di base leggibile per lo stesso sfondo.</li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>if()<span class="tag-description">Sceglie un valore in base a una condizione</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Dentro una proprietà, sceglie il valore in base a una media query, a una style query o al supporto di una funzione. <code>else</code> indica il valore da usare negli altri casi.</li>
+                        <li>Esempio: <code>.badge { padding: .5rem; padding: if(media(width &lt; 40rem): .25rem; else: .5rem); }</code></li>
+                        <li>La prima dichiarazione serve ai browser che non conoscono <code>if()</code>.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/if">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>@function<span class="tag-description">Crea una funzione CSS personalizzata</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Dai un nome a un calcolo che ripeti spesso e richiamalo dove serve. Il nome inizia con due trattini e <code>result</code> contiene il valore restituito.</li>
+                        <li>Esempio: <code>@function --half(--size) { result: calc(var(--size) / 2); } .thumb { height: 4rem; height: --half(8rem); }</code></li>
+                        <li>La prima altezza serve ai browser che non riconoscono la funzione.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>attr()<span class="tag-description">Legge un valore da un attributo HTML</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Prende un valore scritto nell’HTML, per esempio <code>data-value="70%"</code>, e lo usa nel CSS. <code>type()</code> dice al browser che tipo di valore aspettarsi.</li>
+                        <li>Esempio: <code>.bar { width: 0%; width: attr(data-value type(&lt;percentage&gt;), 0%); }</code></li>
+                        <li>Dentro <code>content</code> funziona da molti anni. Nelle altre proprietà il supporto è recente.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>random()<span class="tag-description">Valore casuale in un intervallo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Il browser sceglie un valore fra il minimo e il massimo. Un terzo valore, facoltativo, indica il passo: <code>random(0, 100, 10)</code> restituisce solo multipli di 10.</li>
+                        <li>Esempio: <code>.star { left: 50%; left: random(0%, 100%); }</code></li>
+                        <li>Usalo per effetti decorativi. La prima dichiarazione vale dove la funzione manca.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>field-sizing<span class="tag-description">Il campo cresce con il testo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Con <code>content</code> un campo si adatta a ciò che la persona scrive, senza JavaScript.</li>
+                        <li>Esempio: <code>textarea { field-sizing: content; min-height: 4lh; max-height: 12lh; }</code></li>
+                        <li>Le due altezze, misurate in righe di testo, evitano un campo troppo piccolo o troppo grande.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>text-box<span class="tag-description">Toglie lo spazio sopra e sotto il testo</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Ogni riga ha un po’ di spazio vuoto sopra le maiuscole e sotto la linea di base. Questa proprietà lo toglie, così il testo di un pulsante risulta davvero centrato.</li>
+                        <li>Esempio: <code>.button { text-box: trim-both cap alphabetic; }</code></li>
+                        <li>Senza supporto resta il piccolo spazio abituale.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>corner-shape<span class="tag-description">Cambia la forma degli angoli</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Gli angoli possono essere tondi, tagliati, incavati o a <code>squircle</code>, una via di mezzo fra quadrato e cerchio.</li>
+                        <li>Esempio: <code>.card { border-radius: 2rem; corner-shape: squircle; }</code></li>
+                        <li>Funziona solo insieme a <code>border-radius</code>, che decide quanto è grande l’angolo. Senza supporto l’angolo resta tondo.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>::details-content<span class="tag-description">Contenuto di un elemento details</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Seleziona la parte di <code>&lt;details&gt;</code> che si apre e si chiude, esclusa la riga del titolo. Permette di darle uno sfondo o un’animazione senza aggiungere un contenitore.</li>
+                        <li>Esempio: <code>details::details-content { opacity: 0; transition: opacity .2s; } details[open]::details-content { opacity: 1; }</code></li>
+                        <li>Senza supporto il contenuto compare subito.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -483,8 +659,6 @@
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length">MDN</a>.</li>
                     </ol>
                 </details>
-
-
 
                 <!-- Dettaglio espandibile che contiene la definizione iniziale del glossario -->
                 <details>

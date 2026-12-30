@@ -102,6 +102,8 @@
                             <li class="clickable-item">popovertarget</li>
                             <li class="clickable-item">commandfor</li>
                             <li class="clickable-item">closedby</li>
+                            <li class="clickable-item">until-found</li>
+                            <li class="clickable-item">details name</li>
                             <li class="clickable-item">selectedcontent</li>
                             <li class="clickable-item">inert</li>
                             <li class="clickable-item">loading</li>
@@ -243,7 +245,7 @@
 
             <div>
                 <section>
-                <p class="glossary-update-note">A selection of modern features, checked on December 29, 2026. Support varies across browsers and versions: each entry links to MDN. Reference: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
+                <p class="glossary-update-note">A selection of modern features, checked on December 30, 2026. Support varies across browsers and versions: each entry links to MDN. Reference: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
                 <details>
                     <summary>search<span class="tag-description">Semantic search area</span><div class="tag-group">Recent and modern features</div></summary>
                     <ol>
@@ -285,8 +287,8 @@
                     <ol>
                         <li>Associates a button with an element; command specifies an action, such as show-modal on a dialog.</li>
                         <li>Example: <code>&lt;button commandfor=&quot;finestra&quot; command=&quot;show-modal&quot;&gt;Apri&lt;/button&gt;</code></li>
-                        <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor">MDN</a>.</li>
                         <li>Try the <a href="/resources/snippet-library/#declarative-dialog">declarative modal</a> with <code>closedby</code>.</li>
+                        <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -301,10 +303,31 @@
                 </details>
 
                 <details>
+                    <summary>until-found<span class="tag-description">Hidden content that can still be found</span><div class="tag-group">Recent and modern features</div></summary>
+                    <ol>
+                        <li>A value of the <code>hidden</code> attribute. The content stays hidden, but Find in Page and direct links can reach it: the browser then reveals it.</li>
+                        <li>Example: <code>&lt;section id="returns" hidden="until-found"&gt;You have 30 days to return it.&lt;/section&gt;</code></li>
+                        <li>Useful for collapsed answers and extra details. With plain <code>hidden</code>, the search would not find them.</li>
+                        <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>details name<span class="tag-description">Only one panel open at a time</span><div class="tag-group">Recent and modern features</div></summary>
+                    <ol>
+                        <li>When several <code>&lt;details&gt;</code> share the same <code>name</code>, opening one closes the others. It is an accordion without JavaScript.</li>
+                        <li>Example: <code>&lt;details name="faq"&gt;&lt;summary&gt;Delivery&lt;/summary&gt;…&lt;/details&gt;&lt;details name="faq"&gt;&lt;summary&gt;Returns&lt;/summary&gt;…&lt;/details&gt;</code></li>
+                        <li>If people need to compare two answers, keep the panels independent.</li>
+                        <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
                     <summary>selectedcontent<span class="tag-description">Selected content in a customizable select</span><div class="tag-group">Recent and modern features</div></summary>
                     <ol>
                         <li>Mirrors the selected option in a customizable select button. Support varies, so keep a working fallback.</li>
                         <li>Example: <code>&lt;select&gt;&lt;button&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;&lt;option&gt;Uno&lt;/option&gt;&lt;/select&gt;</code></li>
+                        <li>To turn on the customisable select, set <code>appearance: base-select</code> in the CSS on both <code>select</code> and <code>::picker(select)</code>.</li>
                         <li>Compatibility and details: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/selectedcontent">MDN</a>.</li>
                     </ol>
                 </details>

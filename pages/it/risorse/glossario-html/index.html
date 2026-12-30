@@ -71,7 +71,7 @@
         <div class="search-container">
             <!-- Input con id "search": usato dal JS per filtrare o cercare i tag -->
             <label class="sr-only" for="search">Cerca nel glossario HTML</label>
-            <input type="text" id="search" placeholder="Cerca un tag...">
+            <input type="text" id="search" placeholder="Cerca un tag…">
             <!-- Titolo della sezione di ricerca -->
             <h1 class="glossari_resize">Tag e attributi spiegati in modo semplice</h1>
         </div>
@@ -102,6 +102,8 @@
                             <li class="clickable-item">popovertarget</li>
                             <li class="clickable-item">commandfor</li>
                             <li class="clickable-item">closedby</li>
+                            <li class="clickable-item">until-found</li>
+                            <li class="clickable-item">details name</li>
                             <li class="clickable-item">selectedcontent</li>
                             <li class="clickable-item">inert</li>
                             <li class="clickable-item">loading</li>
@@ -243,7 +245,7 @@
 
             <div>
                 <section>
-                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 29 dicembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
+                <p class="glossary-update-note">Selezione di funzionalità moderne, verificata il 30 dicembre 2026. Il supporto varia tra browser e versioni: ogni voce rimanda a MDN. Riferimento: <a href="https://html.spec.whatwg.org/">HTML Living Standard</a>.</p>
                 <details>
                     <summary>search<span class="tag-description">Area semantica per la ricerca</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
@@ -285,8 +287,8 @@
                     <ol>
                         <li>Associa un pulsante a un elemento; command specifica l’azione, per esempio show-modal su un dialog.</li>
                         <li>Esempio: <code>&lt;button commandfor=&quot;finestra&quot; command=&quot;show-modal&quot;&gt;Apri&lt;/button&gt;</code></li>
-                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor">MDN</a>.</li>
                         <li>Prova <a href="/it/risorse/snippet-library/#declarative-dialog">la modale dichiarativa</a> con <code>closedby</code>.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor">MDN</a>.</li>
                     </ol>
                 </details>
 
@@ -301,10 +303,31 @@
                 </details>
 
                 <details>
+                    <summary>until-found<span class="tag-description">Contenuto nascosto ma trovabile</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Valore dell’attributo <code>hidden</code>. Il contenuto resta nascosto, ma la ricerca nella pagina e i link diretti lo trovano: in quel momento il browser lo mostra.</li>
+                        <li>Esempio: <code>&lt;section id="resi" hidden="until-found"&gt;Hai 30 giorni per il reso.&lt;/section&gt;</code></li>
+                        <li>Utile per risposte e approfondimenti chiusi. Con il semplice <code>hidden</code> la ricerca non li troverebbe.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
+                    <summary>details name<span class="tag-description">Un solo riquadro aperto alla volta</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
+                    <ol>
+                        <li>Quando più <code>&lt;details&gt;</code> hanno lo stesso <code>name</code>, aprirne uno chiude gli altri. È una fisarmonica senza JavaScript.</li>
+                        <li>Esempio: <code>&lt;details name="faq"&gt;&lt;summary&gt;Spedizione&lt;/summary&gt;…&lt;/details&gt;&lt;details name="faq"&gt;&lt;summary&gt;Resi&lt;/summary&gt;…&lt;/details&gt;</code></li>
+                        <li>Se le persone devono confrontare due risposte, lascia i riquadri indipendenti.</li>
+                        <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details">MDN</a>.</li>
+                    </ol>
+                </details>
+
+                <details>
                     <summary>selectedcontent<span class="tag-description">Contenuto selezionato in una select personalizzabile</span><div class="tag-group">Novità e funzionalità moderne</div></summary>
                     <ol>
                         <li>Riflette l’opzione selezionata nel pulsante di una select personalizzabile. Il supporto varia: conserva un’alternativa funzionante.</li>
                         <li>Esempio: <code>&lt;select&gt;&lt;button&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;&lt;option&gt;Uno&lt;/option&gt;&lt;/select&gt;</code></li>
+                        <li>Per attivare la select personalizzabile, imposta nel CSS <code>appearance: base-select</code> sia sulla <code>select</code> sia su <code>::picker(select)</code>.</li>
                         <li>Compatibilità e dettagli: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/selectedcontent">MDN</a>.</li>
                     </ol>
                 </details>
