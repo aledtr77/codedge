@@ -166,6 +166,28 @@ function withoutReorderings(differences, a, b) {
   return differences.filter((d) => !isReorder(d.slot));
 }
 
+// A fixed pause is a guess about the speed of the machine: the windows of the
+// DevTools guide measure their page again once its image is in, and a slow
+// runner read them before that. Ready means nothing loading and 300 ms without
+// a change. A page that never rests is read as it is after five seconds.
+const settled = (page) => page.evaluate(() => new Promise((done) => {
+  let quiet;
+  const finish = () => {
+    clearTimeout(quiet);
+    clearTimeout(limit);
+    observer.disconnect();
+    done();
+  };
+  const restart = () => {
+    clearTimeout(quiet);
+    quiet = setTimeout(() => (document.querySelector('[aria-busy="true"]') ? restart() : finish()), 300);
+  };
+  const observer = new MutationObserver(restart);
+  observer.observe(document, { attributes: true, characterData: true, childList: true, subtree: true });
+  const limit = setTimeout(finish, 5000);
+  restart();
+}));
+
 async function textAfterSwap(page, from) {
   await page.goto(urlFor(from), { waitUntil: 'networkidle' });
   const before = await page.getAttribute('html', 'lang');
@@ -173,13 +195,13 @@ async function textAfterSwap(page, from) {
   // The swap is a fetch away; <html lang> flips just before it hands over to
   // the components that re-localise themselves.
   await page.waitForFunction((was) => document.documentElement.lang !== was, before, { timeout: 5000 });
-  await page.waitForTimeout(300);
+  await settled(page);
   return page.evaluate(readVisibleSlots);
 }
 
 async function textOnLoad(page, route) {
   await page.goto(urlFor(route), { waitUntil: 'networkidle' });
-  await page.waitForTimeout(300);
+  await settled(page);
   return page.evaluate(readVisibleSlots);
 }
 
