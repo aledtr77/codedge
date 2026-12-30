@@ -80,6 +80,24 @@ async function withPage(fn, options = {}) {
   }
 }
 
+// The Copy buttons of the snippet library hand over the snippet itself. The
+// description above it may hold inline code, which once got copied instead.
+for (const route of ['/it/risorse/snippet-library/', '/resources/snippet-library/']) {
+  await withPage(async (page) => {
+    await page.goto(BASE + route, { waitUntil: 'load' });
+    const wrong = [];
+    for (const id of await page.locator('.snippet-box').evaluateAll((boxes) => boxes.map((box) => box.id))) {
+      const box = page.locator(`#${id}`);
+      await box.locator('.copy-btn').first().click();
+      await box.locator('[data-copied]').waitFor();
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      const code = await box.locator('pre code').first().textContent();
+      if (copied.trim() !== code.trim()) wrong.push(id);
+    }
+    record(`${route} — Copy takes the whole snippet`, wrong.length ? wrong.join(', ') : null);
+  }, { permissions: ['clipboard-read', 'clipboard-write'] });
+}
+
 // 1-3. Every sampled page: it paints, it paints something, and nothing on it
 // throws or 404s on the way.
 for (const route of PAGES) {

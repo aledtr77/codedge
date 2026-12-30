@@ -11,7 +11,8 @@ export function initSnippets() {
     for (const sel of ancestorPriority) {
       const anc = btn.closest(sel);
       if (anc) {
-        const c = anc.querySelector('pre code, code');
+        // The description above the snippet can hold inline code of its own.
+        const c = anc.querySelector('pre code') || anc.querySelector('code');
         if (c) return c;
       }
     }
@@ -53,9 +54,9 @@ export function initSnippets() {
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      const copied = document.execCommand('copy');
       document.body.removeChild(ta);
-      return true;
+      return copied;
     } catch (e) {
       console.warn('copy fallback failed', e);
       return false;
@@ -90,8 +91,8 @@ export function initSnippets() {
 
         if (!btn.dataset._origHtml) btn.dataset._origHtml = btn.innerHTML;
         const iconHTML = btn.querySelector('i') ? btn.querySelector('i').outerHTML : '';
-        btn.innerHTML = iconHTML + ' ' + t('code.copiedBang');
-        btn.setAttribute('data-copied', 'true');
+        btn.innerHTML = iconHTML + ' ' + t(ok ? 'code.copiedBang' : 'code.copyFailed');
+        if (ok) btn.setAttribute('data-copied', 'true');
 
         setTimeout(() => {
           if (btn.dataset._origHtml) {
@@ -249,6 +250,7 @@ export function initSnippets() {
         const btn = box.querySelector('.toggle-code-btn');
         if (btn) {
           btn.classList.remove('active');
+          btn.setAttribute('aria-expanded', 'false');
           btn.innerHTML = `<i class="fas fa-code"></i> ${t('code.showCode')}`;
         }
       });
