@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
-import { minify } from 'html-minifier-terser';
+import { minify } from '@swc/html';
 import { imagetools } from 'vite-imagetools';
 import seoJsonLdPlugin from './scripts/seo-jsonld-plugin.mjs';
 import { chromeI18nPlugin, hreflangPlugin } from './scripts/i18n-plugin.mjs';
@@ -43,19 +43,16 @@ function scanEntries(dir) {
 }
 
 const htmlMinifyOptions = {
-  collapseWhitespace: true,
+  collapseWhitespaces: 'conservative',
   removeComments: true,
   // Keep the contact fallback clickable even when Cloudflare obfuscation is enabled.
-  ignoreCustomComments: [/^email_off$/, /^\/email_off$/],
-  removeRedundantAttributes: true,
-  removeEmptyAttributes: true,
-  collapseBooleanAttributes: true,
-  minifyJS: false,
-  minifyCSS: true,
-  useShortDoctype: true,
-  keepClosingSlash: true,
-  sortAttributes: true,
-  sortClassName: true
+  preserveComments: ['^\\s*/?email_off\\s*$'],
+  // Inline scripts keep their exact bytes: the CSP hashes are taken over them.
+  minifyJs: false,
+  minifyJson: false,
+  minifyCss: true,
+  tagOmission: false,
+  quotes: true
 };
 
 // Hiding the body until the styles land is a DEV-ONLY need, and the two builds
@@ -511,11 +508,7 @@ export default defineConfig(({ command }) => {
     name: 'html-minifier',
     transformIndexHtml: {
       order: 'post',
-      handler: async (html) => {
-        if (command !== 'build') return html;
-        try { return await minify(html, htmlMinifyOptions); }
-        catch (e) { console.error('[html-minifier] failed to minify', e); return html; }
-      }
+      handler: async (html) => (await minify(html, htmlMinifyOptions)).code
     }
   };
 
