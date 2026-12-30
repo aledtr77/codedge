@@ -306,7 +306,8 @@ async function playDevToolsWindows(route, turn) {
       await lab.ask(say('prezzo - sconto', 'price - discount'), '15');
       await lab.tab('Sources');
       await lab.root.getByRole('button', { name: /^Step out/ }).click();
-      assert.match(await lab.root.locator('.dt-code .is-paused').textContent(), /^13/);
+      // The panel moves to the caller's line only once the page answers.
+      await lab.root.locator('.dt-code .is-paused', { hasText: /^13/ }).waitFor();
       await lab.root.getByRole('button', { name: /^Resume/ }).click();
       await lab.root.locator('.dt-paused').waitFor({ state: 'detached' });
     },
